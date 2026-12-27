@@ -255,7 +255,7 @@ Der Kontostand SenseNova -Token-Plans wird nur von der SenseNova Konsole angezei
 
 **Welche Verbindungen:** der integrierte `sensenova` Anbieter und OpenAI- oder Anthropic-kompatible benutzerdefinierte Verbindungen, deren `providerSpecificData.baseUrl` Host `token.sensenova.cn` (`open-sse/services/usage/sensenovaTokenPlan.ts`) ist.
 
-**Aufbewahrung des Tokens:** Es gibt kein Dashboard-Feld dafür. Schreiben Sie es über die Anbieterverbindung API, die eine Verwaltungsauthentifizierung ( [MANAGEMENT-AUTH.md](./MANAGEMENT-AUTH.md) ) erfordert und `providerSpecificData` mit den bereits gespeicherten Schlüsseln zusammenführt:
+**Speicherung des Tokens:** Es gibt kein Dashboard-Feld dafür. Schreiben Sie es über die Anbieterverbindung API, die eine Verwaltungsauthentifizierung ( [MANAGEMENT-AUTH.md](./MANAGEMENT-AUTH.md) ) erfordert und `providerSpecificData` mit den bereits gespeicherten Schlüsseln zusammenführt:
 
 ```bash
 curl -X PUT http://localhost:20128/api/providers/<connection-id> \
@@ -346,7 +346,7 @@ Antwort:
 
 Der Zugriff auf Nutzungsdaten erfolgt über das Dashboard oder MCP Tools, nicht über direkte REST Exportendpunkte. Verfügbare Analysen:
 
-- **`/api/usage/analytics`** aggregierte — -Nutzungsmetriken (Gruppierung nach Modell, Anbieter, Schlüssel)
+- **`/api/usage/analytics`** aggregierte — -Nutzungsmetriken (gruppiert nach Modell, Anbieter, Schlüssel)
 - **`/api/usage/quota`** aktueller — Kontingentstatus pro API Schlüssel
 - **`/api/usage/history`** — -Anforderungsverlaufsprotokolle
 
@@ -382,7 +382,7 @@ Die Aufbewahrung des Nutzungsverlaufs wird über die Datenbankeinstellungen im U
 
 Standardmäßig wird der Nutzungsverlauf für gespeichert** 90 Tage** .
 
-Snapshots von Anbieterkontingenten werden separat gelöscht, mit einer integrierten Frist von 90 Tagen. Ein gespeicherter Wert ersetzt ihn:** Kontingent-Snapshots (Tage)** in den Datenbankeinstellungen akzeptiert 1 bis 365 und `retention.quotaSnapshots` in der API akzeptiert 1 bis 3650. Bei jedem Speichern auf dieser Dashboard-Seite wird auch der im Feld angezeigte Wert gespeichert.
+Snapshots von Anbieterkontingenten werden separat gelöscht, mit einer integrierten Frist von 90 Tagen. Ein gespeicherter Wert ersetzt ihn:** Kontingent-Snapshots (Tage)** in den Datenbankeinstellungen akzeptiert 1 bis 365 und `retention.quotaSnapshots` in der API akzeptiert 1 bis 3650. Beim Speichern der Datenbankeinstellungen im Dashboard wird auch der in diesem Feld angezeigte Wert gespeichert.
 
 ### Aufräumen
 

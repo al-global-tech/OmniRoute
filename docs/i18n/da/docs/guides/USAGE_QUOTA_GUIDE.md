@@ -382,14 +382,14 @@ Opbevaring af brugshistorik konfigureres via databaseindstillingerne i UI eller 
 
 Som standard bevares brugshistorik for** 90 dage** .
 
-Udbyderkvote-øjebliksbilleder fejes separat med en indbygget cut-off på 90 dage. En gemt værdi erstatter den:** Kvote-øjebliksbilleder (dage)** i Databaseindstillinger accepterer 1 til 365, og `retention.quotaSnapshots` i API accepterer 1 til 3650. Enhver lagring på denne dashboard-side gemmer også værdien vist i feltet.
+Udbyderkvote-øjebliksbilleder fejes separat med en indbygget cut-off på 90 dage. En gemt værdi erstatter den:** Kvote-øjebliksbilleder (dage)** i databaseindstillingerne accepterer 1 til 365, og `retention.quotaSnapshots` i API accepterer 1 til 3650. Hvis du gemmer databaseindstillingerne i dashboardet, gemmes også værdien vist i det felt.
 
 ### Oprydning
 
 Gamle poster ryddes op af `src/lib/db/cleanup.ts`:
 
 - Udløst af baggrunds cron-processen
-- Sletter poster fra `usage_history` ældre end den konfigurerede `usageHistory` retentionsindstilling
+- Sletter poster fra `usage_history` der er ældre end den konfigurerede `usageHistory` retentionsindstilling
 - Holder rækkerne en kørende ugentlig USD grænse eller input/output -token-grænse, der stadig tæller, selv når tilbageholdelsesindstillingen er kortere end den pågældende grænses vindue
 
 ### Opbevaringsvurdering

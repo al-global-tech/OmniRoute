@@ -121,47 +121,29 @@ Nessun addebito storico speech/image viene inventato o riempito. La fatturazione
 
 ## Dashboard: la pagina Costi
 
-La pagina **Costi** si trova in `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-La sua vista principale è la scheda **Panoramica dei costi**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-che carica tutti i dati da `GET /api/usage/analytics`.
+IL** Costi** la pagina vive su `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). La sua vista principale è la** Panoramica dei costi** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), che carica tutto da `GET /api/usage/analytics`.
 
 Cosa mostra:
 
-- **Riquadri di spesa** — spesa stimata per _Oggi (1g)_, _7g_, _30g_ e per
-  l'intervallo selezionato. Selettore dell'intervallo: `7d`, `30d`, `90d`, `all`.
-- **Metriche principali** — richieste nell'intervallo, provider attivi, modelli attivi,
-  costo medio per richiesta.
-- **Esplora costi** — una tabella ordinabile e filtrabile, raggruppata per **provider**,
-  **modello**, **chiave API**, **account** o **livello di servizio**, con costo,
-  richieste, token, costo medio per richiesta e percentuale sul totale.
-- **Utilizzo dei token** — token totali / di input / di output e rapporto input:output.
-- **Efficienza dell'instradamento** — numero di fallback, tasso di fallback e copertura
-  del modello richiesto.
-- **Previsione mensile** — proietta la spesa di fine mese a partire dalla media
-  giornaliera recente.
-- **Confronto tra periodi** — variazione percentuale tra la prima e la seconda metà
-  dell'intervallo.
-- **Grafici** — andamento giornaliero dei costi, quota per provider (grafico a torta),
-  provider principali, modelli principali, costo per chiave API, costo per account,
-  andamento settimanale dell'utilizzo e una mappa di calore delle attività.
-- **Esportazione** — scarica l'intervallo corrente in formato **CSV** o **JSON** (i
-  pulsanti vengono visualizzati quando sono presenti dati di costo diversi da zero).
+- **Spendi le tessere** — spesa stimata per _Oggi (1d)_, _7d_, _30d_ e la finestra selezionata. Selettore intervallo: `7d`, `30d`, `90d`, `all`.
+- **Metriche del titolo** richieste — in finestra, fornitori attivi, modelli attivi, costo medio per richiesta.
+- **Esploratore dei costi** — una tabella sortable/filterable raggruppata per** fornitore** ,** modello** ,** tasto API** ,** account** , O** livello di servizio** , con costo, richieste, token, cost/request medio e percentuale di quota totale.
+- **Utilizzo dei gettoni** — token totali/input/output e rapporto input:output.
+- **Efficienza del percorso** — conteggio di fallback, tasso di fallback e copertura del modello richiesto.
+- **Previsioni mensili** — la spesa di questo mese finora, più la media giornaliera recente per ogni giorno rimasto nel mese.
+- **Confronto di periodi** — % di variazione tra la prima e la seconda metà della finestra.
+- **Grafici** tendenza dei costi giornalieri —, quota fornitore (torta), fornitori principali, modelli principali, costo per chiave API, costo per account, modello di utilizzo settimanale e mappa termica delle attività.
+- **Esportare** — scarica la finestra corrente come**CSV** O**JSON** (i pulsanti compaiono quando sono presenti dati a costo diverso da zero).
 
-Quando non è presente traffico con tariffazione, le righe mostrano l'etichetta
-"Legacy / Gratuito" invece di `$0`, in linea con il modello di monitoraggio dei risparmi.
+Quando non è presente traffico a pagamento, le righe vengono visualizzate come etichetta "Legacy/Free" anziché `$0`, riflettendo il modello di monitoraggio del risparmio.
 
-### Sottopagine correlate dei Costi
+### Sottopagine relative ai costi correlati
 
-L'area Costi include inoltre (tutte sotto `/dashboard/costs/`):
+L'area Costi ospita anche (tutti sotto `/dashboard/costs/`):
 
-- **Prezzi** (`/dashboard/costs/pricing`) — visualizza e sostituisce i prezzi per
-  modello (mostra la scheda Prezzi condivisa).
-- **Budget** (`/dashboard/costs/budget`) — imposta limiti di spesa per ambito (mostra
-  la scheda Budget condivisa).
-- **Condivisione quota** (`/dashboard/costs/quota-share`) — pool di quote condivise e
-  viste del tasso di consumo.
+- **Prezzi** (`/dashboard/costs/pricing`) — visualizza e sovrascrive i prezzi per modello (visualizza la scheda Prezzi condivisa).
+- **Bilancio** (`/dashboard/costs/budget`) — imposta i limiti di spesa per ambito (visualizza la scheda Budget condivisa).
+- **Quota quota** (`/dashboard/costs/quota-share`) — pool con quote condivise e visualizzazioni della velocità di combustione.
 
 ---
 
@@ -225,7 +207,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Colonne: gruppo, richieste, token in/out, costo (USD) e% del totale. Alla fine viene stampata una riga del totale generale (soppressa con `--quiet` o `--output json`).
@@ -234,10 +216,10 @@ Colonne: gruppo, richieste, token in/out, costo (USD) e% del totale. Alla fine v
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -258,7 +240,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` legge `GET /api/pricing/defaults`. Per modificare invece i prezzi dei singoli modelli, utilizzare il** Prezzi** pagina dashboard o `PATCH /api/pricing`.

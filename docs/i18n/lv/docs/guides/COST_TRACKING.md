@@ -118,43 +118,29 @@ Neviens vēsturisks speech/image lādiņš nav izdomāts vai aizpildīts. Pakalp
 
 ## Informācijas panelis: lapa Izmaksas
 
-Lapa **Izmaksas** atrodas ceļā `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Tās galvenais skats ir cilne **Izmaksu pārskats**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-kas ielādē visus datus no `GET /api/usage/analytics`.
+The** Izmaksas** lapa dzīvo `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Tās galvenais skats ir** Izmaksu pārskats** cilne (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), kas ielādē visu no `GET /api/usage/analytics`.
 
-Tajā tiek rādīts:
+Ko tas parāda:
 
-- **Izdevumu elementi** — aptuvenie izdevumi periodiem _Šodien (1d)_, _7d_, _30d_ un atlasītajam
-  periodam. Diapazona atlasītājs: `7d`, `30d`, `90d`, `all`.
-- **Galvenie rādītāji** — pieprasījumu skaits periodā, aktīvie nodrošinātāji, aktīvie modeļi un vidējās
-  izmaksas par pieprasījumu.
-- **Izmaksu pārlūks** — kārtojama un filtrējama tabula, kas grupēta pēc **nodrošinātāja**, **modeļa**,
-  **API atslēgas**, **konta** vai **pakalpojuma līmeņa** un ietver izmaksas, pieprasījumus, tokenus, vidējās
-  izmaksas par pieprasījumu un procentuālo daļu no kopējā apjoma.
-- **Tokenu lietojums** — kopējais / ievades / izvades tokenu skaits un ievades:izvades attiecība.
-- **Maršrutēšanas efektivitāte** — rezerves maršrutēšanas reižu skaits, tās īpatsvars un pieprasītā modeļa pārklājums.
-- **Mēneša prognoze** — prognozē izdevumus mēneša beigās, izmantojot neseno dienas vidējo rādītāju.
-- **Periodu salīdzinājums** — procentuālās izmaiņas starp perioda pirmo un otro pusi.
-- **Diagrammas** — izmaksu tendence pa dienām, nodrošinātāju daļas (sektoru diagramma), galvenie nodrošinātāji, populārākie modeļi, izmaksas
-  pēc API atslēgas, izmaksas pēc konta, nedēļas lietojuma modelis un aktivitātes siltumkarte.
-- **Eksportēšana** — pašreizējā perioda datu lejupielāde **CSV** vai **JSON** formātā (pogas tiek parādītas,
-  tiklīdz ir izmaksu dati, kas nav nulle).
+- **Tērēt flīzes** — aptuvenie tēriņi _šodien (1d)_, _7d_, _30d_ un atlasītajā logā. Diapazona atlasītājs: `7d`, `30d`, `90d`, `all`.
+- **Virsraksta metrika** — pieprasījumi logā, aktīvie pakalpojumu sniedzēji, aktīvie modeļi, vidējā maksa par pieprasījumu.
+- **Izmaksu pētnieks** — sortable/filterable tabula, kas sagrupēta pēc** pakalpojumu sniedzējs** ,** modelis** ,**API atslēga** ,** kontu** , vai** pakalpojumu līmenis** , ar izmaksām, pieprasījumiem, marķieriem, vidējo cost/request un kopējo procentuālo daļu.
+- **Token izmantošana** — kopējais / ievades / izvades marķieri un ievades: izvades attiecība.
+- **Maršrutēšanas efektivitāte** — atkāpšanās skaits, atkāpšanās līmenis un pieprasītā modeļa pārklājums.
+- **Mēneša prognoze** — līdz šim šī mēneša tēriņus, kā arī pēdējo dienas vidējo rādītāju katrai mēnesī atlikušajai dienai.
+- **Periodu salīdzinājums** — % izmaiņas starp loga pirmo un otro pusi.
+- **Diagrammas** — dienas izmaksu tendence, pakalpojumu sniedzēja daļa (pīrāgs), populārākie pakalpojumu sniedzēji, labākie modeļi, izmaksas pēc API atslēgas, izmaksas pēc konta, iknedēļas lietošanas modelis un aktivitāšu siltuma karte.
+- **Eksportēt** — lejupielādēt pašreizējo logu kā**CSV** vai**JSON** (pogas parādās, ja ir dati par izmaksām, kas nav nulles).
 
-Ja nav trafika ar noteiktu cenu, rindās `$0` vietā tiek rādīta etiķete "Mantots / Bezmaksas",
-atspoguļojot ietaupījumu uzskaites modeli.
+Ja nav maksas datplūsmas, rindas tiek renderētas kā apzīmējums “Mantojums/bezmaksas”, nevis `$0`, atspoguļojot taupīšanas izsekošanas modeli.
 
-### Saistītās Izmaksu apakšlapas
+### Saistīto izmaksu apakšlapas
 
-Izmaksu sadaļā ir pieejamas arī šādas lapas (visas zem `/dashboard/costs/`):
+Izmaksu apgabalā atrodas arī (visi zem `/dashboard/costs/`):
 
-- **Cenu noteikšana** (`/dashboard/costs/pricing`) — katra modeļa cenu skatīšana un pārrakstīšana (attēlo
-  koplietoto cenu noteikšanas cilni).
-- **Budžets** (`/dashboard/costs/budget`) — izdevumu ierobežojumu iestatīšana katram tvērumam (attēlo koplietoto
-  Budžeta cilni).
-- **Kvotas koplietošana** (`/dashboard/costs/quota-share`) — koplietoto kvotu kopas un izlietojuma ātruma
-  skati.
+- **Cenu noteikšana** (`/dashboard/costs/pricing`) — skatīt un ignorēt katra modeļa cenas (renderē koplietoto cilni Cenas).
+- **Budžets** (`/dashboard/costs/budget`) — iestata tēriņu ierobežojumus katrai jomai (renderē koplietojamo cilni Budžets).
+- **Kvotas daļa** (`/dashboard/costs/quota-share`) — koplietojamo kvotu kopas un degšanas ātruma skati.
 
 ---
 
@@ -218,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Kolonnas: grupa, pieprasījumi, marķieri in/out, izmaksas (USD) un % no kopsummas. Beigās tiek izdrukāta kopējā summa (nospiesta ar `--quiet` vai `--output json`).
@@ -227,10 +213,10 @@ Kolonnas: grupa, pieprasījumi, marķieri in/out, izmaksas (USD) un % no kopsumm
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -251,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` skan `GET /api/pricing/defaults`. Lai rediģētu atsevišķu modeļu cenas, izmantojiet** Cenu noteikšana** informācijas paneļa lapa vai `PATCH /api/pricing`.

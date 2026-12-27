@@ -120,48 +120,29 @@ Hech qanday tarixiy speech/image to'lovi ixtiro qilinmagan yoki to'ldirilmagan. 
 
 ## Boshqaruv paneli: Xarajatlar sahifasi
 
-**Xarajatlar** sahifasi `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`) manzilida joylashgan.
-Uning asosiy ko‘rinishi **Xarajatlar sharhi** ichki sahifasi
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`) bo‘lib,
-barcha ma’lumotlarni `GET /api/usage/analytics` orqali yuklaydi.
+The** Xarajatlar** sahifa `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`) da yashaydi. Uning asosiy ko'rinishi - bu** Xarajatlarga umumiy nuqtai** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), bu `GET /api/usage/analytics` dan hamma narsani yuklaydi.
 
-Unda quyidagilar ko‘rsatiladi:
+U nimani ko'rsatadi:
 
-- **Xarajat kartochkalari** — _Bugun (1d)_, _7d_, _30d_ va tanlangan vaqt
-  oralig‘i uchun taxminiy xarajat. Oraliq selektori: `7d`, `30d`, `90d`, `all`.
-- **Asosiy ko‘rsatkichlar** — vaqt oralig‘idagi so‘rovlar, faol provayderlar, faol modellar,
-  har bir so‘rov uchun o‘rtacha xarajat.
-- **Xarajatlar tahlilchisi** — **provayder**, **model**, **API kaliti**,
-  **hisob**, yoki **xizmat darajasi** bo‘yicha guruhlangan, saralash va filtrlash mumkin bo‘lgan
-  jadval; unda xarajat, so‘rovlar, tokenlar, o‘rtacha xarajat/so‘rov va umumiy miqdordagi
-  ulush % ko‘rsatiladi.
-- **Tokenlardan foydalanish** — jami / kirish / chiqish tokenlari va kirish:chiqish nisbati.
-- **Marshrutlash samaradorligi** — zaxira yo‘nalishga o‘tishlar soni, zaxira yo‘nalishga
-  o‘tish darajasi va so‘ralgan modellar qamrovi.
-- **Oylik prognoz** — so‘nggi kunlik o‘rtacha qiymat asosida oy oxiridagi xarajatni
-  prognoz qiladi.
-- **Davrlarni taqqoslash** — vaqt oralig‘ining birinchi va ikkinchi yarmi o‘rtasidagi
-  % o‘zgarish.
-- **Diagrammalar** — kunlik xarajat tendensiyasi, provayderlar ulushi (doiraviy diagramma),
-  yetakchi provayderlar, yetakchi modellar, API kaliti bo‘yicha xarajat, hisob bo‘yicha
-  xarajat, haftalik foydalanish namunasi va faollik issiqlik xaritasi.
-- **Eksport** — joriy vaqt oralig‘ini **CSV** yoki **JSON** formatida yuklab olish
-  (tugmalar xarajat qiymati noldan katta bo‘lganda paydo bo‘ladi).
+- **Plitkalarni sarflang** — _Today (1k)_, _7d_, _30d_ va tanlangan oyna uchun taxminiy sarf. Diapazon selektori: `7d`, `30d`, `90d`, `all`.
+- **Sarlavha ko'rsatkichlari** oynadagi — so'rovlari, faol provayderlar, faol modellar, har bir so'rov uchun o'rtacha narx.
+- **Xarajat Explorer** tomonidan guruhlangan — a sortable/filterable jadvali** provayder** ,** model** ,**API kaliti** ,** hisob** , yoki** xizmat ko'rsatish darajasi** , xarajat, soʻrovlar, tokenlar, avg cost/request va umumiy ulush % bilan.
+- **Tokendan foydalanish** — jami / kirish / chiqish tokenlari va kirish: chiqish nisbati.
+- **Marshrutlash samaradorligi** — qaytarilish soni, qaytarilish darajasi va talab qilingan model qamrovi.
+- **Oylik prognoz** — shu oyning hozirgacha sarflagan miqdori va oyda qolgan har bir kun uchun oxirgi kunlik o'rtacha.
+- **Davrni taqqoslash** oynaning birinchi va ikkinchi yarmi o'rtasidagi — % o'zgarishi.
+- **Grafiklar** — kunlik xarajat tendentsiyasi, provayder ulushi (pirojnoe), eng yaxshi provayderlar, top modellar, API kaliti bo‘yicha narx, hisob bo‘yicha xarajat, haftalik foydalanish tartibi va faoliyat issiqlik xaritasi.
+- **Eksport** — sifatida joriy oynani yuklab oling**CSV** yoki**JSON** (tugmalar nol bo'lmagan xarajat ma'lumotlari mavjud bo'lganda paydo bo'ladi).
 
-Tariflangan trafik mavjud bo‘lmaganda, tejamkorlikni kuzatish modelini aks ettirish uchun
-qatorlarda `$0` o‘rniga "Eski / Bepul" yorlig‘i ko‘rsatiladi.
+Narxli trafik bo'lmasa, qatorlar `$0` o'rniga "Eski / Bepul" yorlig'i sifatida ko'rsatiladi, bu tejash kuzatuvchisi modelini aks ettiradi.
 
-### Xarajatlarga oid ichki sahifalar
+### Tegishli xarajatlar pastki sahifalari
 
-Xarajatlar bo‘limida quyidagi sahifalar ham mavjud (barchasi `/dashboard/costs/` ostida):
+Xarajatlar maydonida ham mezbonlar (barchasi `/dashboard/costs/` ostida):
 
-- **Narxlash** (`/dashboard/costs/pricing`) — har bir model uchun narxlarni ko‘rish va
-  qayta belgilash (umumiy Narxlash ichki sahifasini ko‘rsatadi).
-- **Budjet** (`/dashboard/costs/budget`) — har bir qamrov uchun xarajat limitlarini
-  belgilash (umumiy Budjet ichki sahifasini ko‘rsatadi).
-- **Kvotani ulashish** (`/dashboard/costs/quota-share`) — umumiy kvota havzalari va
-  sarflanish tezligi ko‘rinishlari.
+- **Narxlash** (`/dashboard/costs/pricing`) — har bir model narxlarini ko'rish va bekor qilish (birgalikda Narxlar yorlig'ini ko'rsatadi).
+- **Byudjet** (`/dashboard/costs/budget`) — har bir soha boʻyicha xarajat chegaralarini oʻrnatadi (umumiy Budjet yorligʻini koʻrsatadi).
+- **Kvota ulushi** (`/dashboard/costs/quota-share`) — umumiy kvotali hovuzlar va koʻrish tezligi.
 
 ---
 
@@ -225,7 +206,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Ustunlar: guruh, so'rovlar, tokenlar in/out, xarajat (USD) va jami %. Oxirida umumiy chiziq bosiladi ( `--quiet` yoki `--output json` bilan bosiladi).
@@ -234,10 +215,10 @@ Ustunlar: guruh, so'rovlar, tokenlar in/out, xarajat (USD) va jami %. Oxirida um
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -258,7 +239,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` `GET /api/pricing/defaults` ni o'qiydi. Buning o'rniga individual model narxlarini tahrirlash uchun foydalaning** Narxlash** asboblar paneli sahifasi yoki `PATCH /api/pricing`.

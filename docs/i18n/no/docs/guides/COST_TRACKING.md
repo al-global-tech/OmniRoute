@@ -116,49 +116,31 @@ Ingen historisk speech/image ladning er oppfunnet eller gjenfylt. Leverandørfak
 
 ---
 
-## Kontrollpanel: Kostnader-siden
+## Dashboard: siden Kostnader
 
-**Kostnader**-siden ligger på `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Hovedvisningen er fanen **Kostnadsoversikt**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-som laster inn alt fra `GET /api/usage/analytics`.
+De** Kostnader** siden bor på `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Dens hovedsyn er** Kostnadsoversikt** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), som laster alt fra `GET /api/usage/analytics`.
 
-Dette vises:
+Hva den viser:
 
-- **Kostnadsfliser** — estimert forbruk for _I dag (1d)_, _7d_, _30d_ og den valgte
-  perioden. Periodevelger: `7d`, `30d`, `90d`, `all`.
-- **Hovedmålinger** — forespørsler i perioden, aktive leverandører, aktive modeller og
-  gjennomsnittlig kostnad per forespørsel.
-- **Kostnadsutforsker** — en sorterbar og filtrerbar tabell gruppert etter **leverandør**,
-  **modell**, **API-nøkkel**, **konto** eller **tjenestenivå**, med kostnad, forespørsler,
-  tokener, gjennomsnittlig kostnad per forespørsel og prosentandel av totalen.
-- **Tokenbruk** — totalt antall tokener / inndatatokener / utdatatokener og forholdet
-  mellom inndata og utdata.
-- **Rutingseffektivitet** — antall reserveløsninger, reservefrekvens og dekning for
-  forespurte modeller.
-- **Månedsprognose** — beregner forventet forbruk ved månedsslutt basert på det nylige
-  daglige gjennomsnittet.
-- **Periodesammenligning** — prosentvis endring mellom første og andre halvdel av perioden.
-- **Diagrammer** — daglig kostnadsutvikling, leverandørandel (sektordiagram), viktigste
-  leverandører, viktigste modeller, kostnad per API-nøkkel, kostnad per konto, ukentlig
-  bruksmønster og et aktivitetsvarmekart.
-- **Eksport** — last ned gjeldende periode som **CSV** eller **JSON** (knappene vises
-  når det finnes kostnadsdata som ikke er null).
+- **Bruk fliser** — beregnet forbruk for _Today (1d)_, _7d_, _30d_ og det valgte vinduet. Områdevelger: `7d`, `30d`, `90d`, `all`.
+- **Overskriftsberegninger** — -forespørsler i vinduet, aktive leverandører, aktive modeller, gjennomsnittlig kostnad per forespørsel.
+- **Kostnadsutforsker** — en sortable/filterable -tabell gruppert etter** leverandør** ,** modell** ,**API nøkkel** ,** konto** , eller** tjenestenivå** , med kostnad, forespørsler, tokens, gjennomsnittlig cost/request og andel av total %.
+- **Tokenbruk** — total / input / output tokens og input:output ratio.
+- **Rutingeffektivitet** — fallback count, fallback rate og forespurt modelldekning.
+- **Månedlig prognose** — forbruket denne måneden så langt, pluss det siste daglige gjennomsnittet for hver dag som er igjen i måneden.
+- **Periode sammenligning** — % endring mellom første og andre halvdel av vinduet.
+- **Diagrammer** — daglig kostnadstrend, leverandørandel (pai), toppleverandører, toppmodeller, kostnad etter API nøkkel, kostnad etter konto, ukentlig bruksmønster og et aktivitetsvarmekart.
+- **Eksport** — last ned gjeldende vindu som**CSV** eller**JSON** (knappene vises når det er kostnadsdata som ikke er null).
 
-Når det ikke finnes prissatt trafikk, vises radene med etiketten «Eldre / Gratis» i stedet for `$0`,
-i tråd med modellen for sporing av besparelser.
+Når det ikke er priset trafikk, gjengis rader som en "Legacy / Free"-etikett i stedet for `$0`, noe som gjenspeiler sparesporingsmodellen.
 
-### Relaterte undersider for Kostnader
+### Undersider for relaterte kostnader
 
-Kostnader-området inneholder også (alle under `/dashboard/costs/`):
+Kostnadsområdet er også vert for (alle under `/dashboard/costs/`):
 
-- **Prissetting** (`/dashboard/costs/pricing`) — vis og overstyr priser per modell (viser
-  den delte Prissetting-fanen).
-- **Budsjett** (`/dashboard/costs/budget`) — angi forbruksgrenser per omfang (viser den
-  delte Budsjett-fanen).
-- **Kvotedeling** (`/dashboard/costs/quota-share`) — delte kvotepuljer og visninger av
-  forbruksrate.
+- **Prissetting** (`/dashboard/costs/pricing`) — vise og overstyre priser per modell (gjengir den delte priskategorien).
+- **Budsjett** (`/dashboard/costs/budget`) — angi forbruksgrenser per omfang (gjengir den delte Budsjett-fanen).
+- **Kvoteandel** (`/dashboard/costs/quota-share`) — delte kvotepooler og visninger med brennhastighet.
 
 ---
 
@@ -222,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Kolonner: gruppe, forespørsler, tokens in/out, kostnad (USD) og % av totalt. En totaltotallinje skrives ut på slutten (undertrykt med `--quiet` eller `--output json`).
@@ -231,10 +213,10 @@ Kolonner: gruppe, forespørsler, tokens in/out, kostnad (USD) og % av totalt. En
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -255,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` leser `GET /api/pricing/defaults`. For å redigere individuelle modellpriser i stedet, bruk** Prissetting** dashbordside eller `PATCH /api/pricing`.

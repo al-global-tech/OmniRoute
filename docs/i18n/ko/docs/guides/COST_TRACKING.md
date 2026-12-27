@@ -119,43 +119,29 @@ CLI, CSV/JSON 내보내기, API 키별 예산에 사용됩니다.
 
 ## 대시보드: 비용 페이지
 
-**비용** 페이지는 `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`)에 있습니다.
-기본 화면은 **비용 개요** 탭
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`)이며,
-`GET /api/usage/analytics`에서 모든 데이터를 불러옵니다.
+그만큼** 소송 비용** 페이지는 `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`)에 있습니다. 그 주요 관점은** 비용 개요** tab(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`): `GET /api/usage/analytics` 에서 모든 것을 로드합니다.
 
-표시되는 내용:
+그것이 보여주는 것:
 
-- **지출 타일** — _오늘(1일)_, _7일_, _30일_ 및 선택한 기간의 예상 지출입니다.
-  기간 선택기: `7d`, `30d`, `90d`, `all`.
-- **주요 지표** — 기간 내 요청 수, 활성 제공자 수, 활성 모델 수, 요청당 평균
-  비용입니다.
-- **비용 탐색기** — **제공자**, **모델**, **API 키**, **계정** 또는 **서비스 티어**별로
-  그룹화된 정렬 및 필터링 가능한 테이블로, 비용, 요청 수, 토큰 수, 요청당 평균
-  비용 및 전체 대비 비율(%)을 표시합니다.
-- **토큰 사용량** — 전체 / 입력 / 출력 토큰 및 입력:출력 비율입니다.
-- **라우팅 효율성** — 폴백 횟수, 폴백 비율 및 요청 모델 적용률입니다.
-- **월간 예측** — 최근 일평균을 기반으로 월말 지출을 예측합니다.
-- **기간 비교** — 기간의 전반부와 후반부 사이의 변화율(%)입니다.
-- **차트** — 일별 비용 추이, 제공자 비중(원형), 상위 제공자, 상위 모델, API 키별
-  비용, 계정별 비용, 주간 사용 패턴 및 활동 히트맵입니다.
-- **내보내기** — 현재 기간의 데이터를 **CSV** 또는 **JSON**으로 다운로드합니다(비용
-  데이터가 0이 아닌 경우 버튼이 표시됨).
+- **타일 사용** _오늘(1일)_, _7일_, _30일_ 및 선택한 기간에 대한 — 예상 지출입니다. 범위 선택기: `7d`, `30d`, `90d`, `all`.
+- **헤드라인 지표** 기간 내 — 요청, 활성 공급자, 활성 모델, 요청당 평균 비용.
+- **비용 탐색기** — 그룹화된 sortable/filterable 테이블** 공급자** ,** 모델** ,**API 키** ,** 계정** , 또는** 서비스 계층** , 비용, 요청, 토큰, 평균 cost/request 및 총 점유율 %가 포함됩니다.
+- **토큰 사용** — 총계/입력/출력 토큰 및 입력:출력 비율.
+- **라우팅 효율성** — 대체 횟수, 대체 비율 및 요청된 모델 적용 범위.
+- **월별 예측** — 이번 달 지금까지의 지출에 이번 달 남은 날짜의 최근 일일 평균을 더한 값입니다.
+- **기간 비교** — % 창의 전반부와 후반부 사이의 변화입니다.
+- **차트** — 일일 비용 추세, 공급자 점유율(파이), 상위 공급자, 상위 모델, API 키별 비용, 계정별 비용, 주간 사용 패턴 및 활동 히트맵.
+- **내보내다** — 현재 창을 다음으로 다운로드**CSV** 또는**JSON** (0이 아닌 비용 데이터가 있으면 버튼이 나타납니다).
 
-가격이 책정된 트래픽이 없는 경우 절감액 추적기 모델을 반영하여 행에 `$0` 대신
-"레거시 / 무료" 레이블이 표시됩니다.
+가격이 책정된 트래픽이 없는 경우 행은 저축 추적 모델을 반영하여 `$0` 대신 "레거시/무료" 라벨로 렌더링됩니다.
 
 ### 관련 비용 하위 페이지
 
-비용 영역에는 다음 페이지도 있습니다(모두 `/dashboard/costs/` 아래에 위치):
+Costs 영역은 또한 다음을 호스팅합니다(모두 `/dashboard/costs/` 아래에 있음):
 
-- **가격** (`/dashboard/costs/pricing`) — 모델별 가격을 확인하고 재정의합니다(공유
-  가격 탭을 렌더링).
-- **예산** (`/dashboard/costs/budget`) — 범위별 지출 한도를 설정합니다(공유
-  예산 탭을 렌더링).
-- **할당량 공유** (`/dashboard/costs/quota-share`) — 공유 할당량 풀 및 소진율
-  보기입니다.
+- **가격** (`/dashboard/costs/pricing`) — 모델별 가격을 보고 재정의합니다(공유 가격 탭 렌더링).
+- **예산** (`/dashboard/costs/budget`) — 범위별 지출 한도를 설정합니다(공유 예산 탭을 렌더링함).
+- **할당량 공유** (`/dashboard/costs/quota-share`) — 공유 할당량 풀 및 연소율 보기.
 
 ---
 
@@ -219,7 +205,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 열: 그룹, 요청, 토큰 in/out, 비용(USD) 및 전체 대비 %. 총합계 줄이 끝에 인쇄됩니다( `--quiet` 또는 `--output json` 로 억제됨).
@@ -228,10 +214,10 @@ omniroute cost --api-key <key> --limit 50
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -252,7 +238,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` `GET /api/pricing/defaults` 읽습니다. 대신 개별 모델 가격을 편집하려면** 가격** 대시보드 페이지 또는 `PATCH /api/pricing`.

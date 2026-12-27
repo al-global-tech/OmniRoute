@@ -728,7 +728,7 @@ Atau gunakan Papan Pemuka:** Pembekal → [Penyedia] → Model Tersuai** .
 Nota:
 
 - pembekal OpenRouter dan OpenAI/Anthropic-compatible diuruskan daripada** Model Tersedia** sahaja. Tambah, import dan autosegerakkan secara manual semua mendarat dalam senarai model tersedia yang sama, jadi tiada bahagian Model Tersuai yang berasingan untuk pembekal tersebut.
-- The** Model Tersuai** seksyen bertujuan untuk pembekal yang tidak mendedahkan import model tersedia terurus.
+- The** Model Tersuai** bahagian bertujuan untuk pembekal yang tidak mendedahkan import model tersedia terurus.
 
 ### Anthropic terbina dalam dengan titik akhir Mesej tersuai
 
@@ -765,7 +765,7 @@ Kekunci ini dimasukkan ke dalam `providerSpecificData` sambungan (contohnya mela
 
 - `toolNameMaxLength` (integer, 1–1024) — untuk sambungan serasi format sembang OpenAI yang get laluannya menolak nama alat yang panjang. Nama yang lebih panjang dihantar sebagai alias pendek dan dipulihkan dalam respons. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go dan Muse Code sudah pun menamakan alias lebih daripada 64 aksara tanpa tetapan. Nilai sambungan menggantikan lalai Azure OpenAI / Azure AI Foundry (sambungan Azure di belakang get laluan yang lebih ketat) dan menetapkan had untuk nod serasi tersuai; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go dan Muse Code mengekalkan had pendaftaran mereka dan mengabaikannya.
 - `quotaEndpoint` — titik akhir quota/credits laluan, baca untuk jalur kuota papan pemuka dan penghalaan sedar kuota. Berfungsi pada kedua-dua sambungan serasi OpenAI dan Anthropic; bentuk penuh didokumenkan dalam `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: tetapkannya kepada `"openai-format"` untuk mengekalkan penanda `cache_control` pelanggan dalam permintaan format OpenAI, untuk huluan yang menerimanya seperti proksi yang serasi LiteLLM atau Anthropic. Ia dimatikan secara lalai. Sambungan serasi OpenAI juga mempunyainya dalam papan pemuka, sebagai** Laluan kawalan cache** dalam dialog Tambah dan Edit sambungan. Pilihan itu tidak mencukupi dengan sendirinya. Dengan** Kawalan Cache Pelanggan** pada automatik (lalai), penanda disimpan hanya untuk permintaan Kod Claude, dan hanya apabila sambungan juga menetapkan `cache.supportsPromptCaching` kepada `true`, seperti dalam contoh di bawah. Untuk menyimpannya untuk setiap pelanggan, pilih** Sentiasa Pelihara** sebaliknya. `PUT` menggantikan keseluruhan objek `cache`, jadi hantar kedua-dua kekunci.
+- `cache.cacheControlPassthrough`: tetapkannya kepada `"openai-format"` untuk mengekalkan penanda `cache_control` pelanggan dalam permintaan format OpenAI, untuk huluan yang menerimanya seperti proksi yang serasi LiteLLM atau Anthropic. Ia dimatikan secara lalai. Sambungan serasi OpenAI juga mempunyainya dalam papan pemuka, sebagai** Laluan kawalan cache** dalam dialog Tambah dan Edit sambungan. Pilihan itu tidak mencukupi dengan sendirinya. Dengan** Kawalan Cache Pelanggan** pada automatik (lalai), penanda disimpan hanya untuk permintaan Kod Claude, dan hanya apabila sambungan juga menetapkan `cache.supportsPromptCaching` kepada `true`, seperti dalam contoh di bawah. Untuk mengekalkannya bagi setiap pelanggan, biarkan laluan lalu dihidupkan dan tetapkan** Kawalan Cache Pelanggan** kepada** Sentiasa Pelihara** . `PUT` menggantikan keseluruhan objek `cache`, jadi hantar kedua-dua kekunci.
 
 ```json
 {
@@ -803,7 +803,7 @@ OMNIROUTE_PEER_MAX_HOPS=4
 
 Hanya permintaan yang dihantar kepada URL rakan setara yang dibenarkan secara eksplisit menerima pengepala `X-OmniRoute-Peer-Trace`. Gerbang menolak ID instance berulang atau belanjawan hop yang habis dengan HTTP `508 Loop Detected`; pembekal huluan biasa tidak menerima metadata rakan sebaya.
 
-Peer chaining bukanlah replikasi pangkalan data atau failover hos. Setiap gerbang menyimpan keadaan SQLite bebas, cache, kaunter kadar dan sesi. Gunakan proksi terbalik yang disemak kesihatan atau failover klien untuk ketersediaan active/passive atau active/active, dan jangan sekali-kali memasang satu pangkalan data SQLite ke dalam berbilang tika OmniRoute yang sedang berjalan.
+Peer chaining bukanlah replikasi pangkalan data atau failover hos. Setiap gerbang menyimpan keadaan SQLite bebas, cache, kaunter kadar dan sesi. Gunakan proksi terbalik atau failover pelanggan yang disemak kesihatan untuk ketersediaan active/passive atau active/active, dan jangan sekali-kali memasang satu pangkalan data SQLite ke dalam berbilang tika OmniRoute yang sedang berjalan.
 
 ### Laluan Penyedia Khusus
 
@@ -1089,17 +1089,17 @@ curl -X POST http://localhost:20128/api/db-backups/import \
 
 Halaman tetapan disusun ke dalam** 7 tab** untuk navigasi mudah:
 
-| Tab             | Kandungan                                                                                                                                                             |
+| Tab             | kandungan                                                                                                                                                             |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Umum**        | Alat storan sistem, tingkah laku lalai, keterlihatan terowong Endpoint                                                                                                |
 | **Penampilan**  | Kawalan tema (light/dark/system), keterlihatan bar sisi, togol panel untuk kad terowong Cloudflare/Tailscale/ngrok                                                    |
-| **AI**          | Belanjawan pemikiran (laluan / jalur automatik / — tersuai / adaptif lihat [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), gesaan sistem global, statistik cache segera |
+| **AI**          | Belanjawan pemikiran (laluan / jalur automatik / — tersuai / suai lihat [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), gesaan sistem global, statistik cache segera    |
 | **Keselamatan** | tetapan Login/Password, Kawalan Akses IP, pengesahan API untuk `/models`, Penyekatan Penyedia, pengawal suntikan segera                                               |
 | **Penghalaan**  | Strategi penghalaan global (Isi Dahulu / Round Robin / P2C / Rawak / Paling Kurang Digunakan / Kos Dioptimumkan), alias model kad bebas, rantai sandaran, lalai kombo |
-| **Ketahanan**   | Permintaan baris gilir, penyejukan sambungan, konfigurasi pemutus penyedia dan gelagat tunggu untuk penyejukan                                                        |
+| **Ketahanan**   | Minta baris gilir, penyejukan sambungan, konfigurasi pemutus penyedia dan gelagat tunggu untuk penyejukan                                                             |
 | **Maju**        | Konfigurasi proksi global (HTTP/SOCKS5), penggantian proksi setiap pembekal                                                                                           |
 
-Umum tidak lagi menduplikasi pengelogan baca sahaja dan nota cache. Tetapan pengekalan dan pengoptimuman pangkalan data diteruskan melalui `/api/settings/database`; pembersihan cache manual menggunakan `DELETE /api/cache`. Had baris log permintaan dan proksi dikawal oleh `CALL_LOGS_TABLE_MAX_ROWS` dan `PROXY_LOGS_TABLE_MAX_ROWS`.
+Umum tidak lagi menduplikasi pengelogan baca sahaja dan nota cache. Pengekalan pangkalan data dan tetapan pengoptimuman diteruskan melalui `/api/settings/database`; pembersihan cache manual menggunakan `DELETE /api/cache`. Had baris log permintaan dan proksi dikawal oleh `CALL_LOGS_TABLE_MAX_ROWS` dan `PROXY_LOGS_TABLE_MAX_ROWS`.
 
 ---
 
@@ -1110,7 +1110,7 @@ Akses melalui** Kos → papan pemuka** .
 | Tab                 | Tujuan                                                                                                      |
 | ------------------- | ----------------------------------------------------------------------------------------------------------- |
 | **Bajet**           | Tetapkan had perbelanjaan setiap kunci API dengan belanjawan daily/weekly/monthly dan penjejakan masa nyata |
-| **penentuan harga** | Lihat dan edit masukan harga model kos — setiap token input/output 1K setiap pembekal                       |
+| **penetapan harga** | Lihat dan edit masukan harga model kos — setiap token input/output 1K setiap pembekal                       |
 
 ```bash
 # API: Set a budget
@@ -1139,10 +1139,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` ialah laluan Deepgram asli dan memerlukan kunci API Deepgram. Jika hanya OpenRouter dikonfigurasikan, gunakan `openrouter/deepgram/nova-3`.
+Awalan memilih pembekal. Apabila pembekal itu tidak mempunyai kunci, permintaan pergi ke penyedia bersambung pertama yang menyenaraikan model yang sama, jadi `deepgram/nova-3` melalui OpenRouter jika hanya OpenRouter mempunyai kunci.
 
 **Ucapan-ke-Teks (transkripsi)** pembekal:
 
@@ -1200,7 +1200,7 @@ Lumpuhkan** Penaakulan token penimbal** apabila penyedia huluan memerlukan had `
 
 Akses melalui** Papan pemuka → Kesihatan** . Gambaran keseluruhan kesihatan sistem masa nyata dengan 6 kad:
 
-| Kad                    | Apa yang Ditunjukkan                                           |
+| Kad                    | Apa yang Ditunjukkannya                                        |
 | ---------------------- | -------------------------------------------------------------- |
 | **Status Sistem**      | Masa aktif, versi, penggunaan memori, direktori data           |
 | **Kesihatan Pembekal** | Keadaan masa jalan pemutus litar pembekal global               |
@@ -1244,19 +1244,19 @@ Penghala automatik diterangkan sepenuhnya dalam [AUTO-COMBO.md](../routing/AUTO-
 
 ---
 
-## 🔌 Penyepaduan MCP & A2A
+## 🔌 MCP & A2A Integrasi
 
-OmniRoute ialah **pelayan MCP** (Protokol Konteks Model) dan juga **pelayan A2A** (JSON-RPC 2.0 Ejen-ke-Ejen). Mana-mana IDE atau hos ejen yang serasi dengan MCP boleh memanggil alat OmniRoute secara terus — tiada pembalut tambahan diperlukan.
+OmniRoute adalah kedua-duanya** pelayan MCP** (Protokol Konteks Model) dan a** pelayan A2A** (Ejen-ke-Ejen JSON-RPC 2.0). Mana-mana IDE atau hos ejen yang serasi dengan MCP boleh menghubungi alat OmniRoute secara terus — tiada pembungkus tambahan diperlukan.
 
-### Pengangkutan MCP
+### MCP mengangkut
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **HTTP Boleh Distrim**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (untuk pemalam IDE yang mengutamakan stdio)
+- **HTTP boleh distrim** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (untuk pemalam IDE yang lebih suka stdio)
 
 ### Sambungkan Claude Desktop
 
-Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) atau fail yang setara pada Windows/Linux:
+Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) atau yang setara dengan Windows/Linux:
 
 ```json
 {
@@ -1269,13 +1269,13 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) a
 }
 ```
 
-### Sambungkan Cursor / Continue / VS Code MCP
+### Sambung Cursor / Teruskan / VS Kod MCP
 
-Gunakan URL SSE `http://localhost:20128/api/mcp/sse` dan kunci API Bearer yang dijana dalam **Papan Pemuka → Kunci API**.
+Gunakan SSE URL `http://localhost:20128/api/mcp/sse` dan kunci API Pembawa yang dijana dalam** Papan pemuka → API Kekunci** .
 
 ### Skop
 
-MCP kini mentakrifkan 32 skop bernama. Setiap kunci Bearer boleh dihadkan kepada skop tertentu — lihat [MCP-SERVER.md](../frameworks/MCP-SERVER.md) untuk inventori skop dan alat yang berwibawa serta [A2A-SERVER.md](../frameworks/A2A-SERVER.md) untuk skema JSON-RPC.
+MCP mentakrifkan skop bernama. Setiap kunci Pembawa boleh dihadkan kepada skop tertentu — lihat [MCP-SERVER.md](../frameworks/MCP-SERVER.md) untuk skop berwibawa dan inventori alat dan [A2A-SERVER.md](../frameworks/A2A-SERVER.md) untuk skema JSON-RPC.
 
 ---
 
@@ -1364,7 +1364,7 @@ Lihat [API_REFERENCE.md](../reference/API_REFERENCE.md) untuk katalog titik akhi
 
 ## 💻 Dalaman CLI
 
-OmniRoute menghantar CLI dalaman (`omniroute …`) untuk persediaan, diagnostik dan kawalan masa jalan. ini adalah** berasingan daripada halaman "CLI Tools" dalam papan pemuka** , yang mengkonfigurasi CLIs pihak ketiga (Claude Code, Cursor, Codex, Cline, …) supaya mereka boleh bercakap dengan OmniRoute.
+OmniRoute menghantar CLI dalaman (`omniroute …`) untuk persediaan, diagnostik dan kawalan masa jalan. Ini adalah** berasingan daripada halaman "CLI Tools" dalam papan pemuka** , yang mengkonfigurasi CLIs pihak ketiga (Claude Code, Cursor, Codex, Cline, …) supaya mereka boleh bercakap dengan OmniRoute.
 
 ```bash
 omniroute setup                    # Interactive wizard (password, providers, combos)

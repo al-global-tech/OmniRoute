@@ -116,45 +116,31 @@ Ko si idiyele speech/image itan ti o ṣẹda tabi ti o kun. Idiyele olupese j�
 
 ---
 
-## Pátákó ìṣàkóso: ojú-ewé Àwọn Ìnáwó
+## Dasibodu: oju-iwe Awọn idiyele
 
-Ojú-ewé **Àwọn Ìnáwó** wà ní `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Ìwòye pàtàkì rẹ̀ ni táàbù **Àkópọ̀ Àwọn Ìnáwó**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-èyí tí ń gba gbogbo nǹkan láti `GET /api/usage/analytics`.
+Awọn** Awọn idiyele** oju ewe ngbe ni `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Awọn oniwe-akọkọ wiwo ni awọn** Iye owo Akopọ** taabu (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), eyiti o gbe ohun gbogbo lati `GET /api/usage/analytics`.
 
-Ohun tí ó ń ṣàfihàn:
+Ohun ti o fihan:
 
-- **Àwọn àpótí ìnáwó** — ìṣírò iye ìnáwó fún _Òní (1d)_, _7d_, _30d_, àti àkókò
-  tí a yàn. Olùyan ààlà àkókò: `7d`, `30d`, `90d`, `all`.
-- **Àwọn òṣùwọ̀n pàtàkì** — àwọn ìbéèrè láàárín àkókò náà, àwọn olùpèsè tó ń ṣiṣẹ́, àwọn àwòṣe tó ń ṣiṣẹ́, ìpíndọ́gba
-  ìnáwó fún ìbéèrè kọ̀ọ̀kan.
-- **Olùṣàwárí Ìnáwó** — tábìlì tí a lè tò tàbí ṣàsẹ̀, tí a sì pín sí ẹgbẹ́ nípasẹ̀ **olùpèsè**, **àwòṣe**,
-  **kọ́kọ́rọ́ API**, **àkọọ́lẹ̀**, tàbí **ìpele iṣẹ́**, pẹ̀lú ìnáwó, àwọn ìbéèrè, àwọn token, ìpíndọ́gba
-  ìnáwó/ìbéèrè, àti ìdá ọgọ́rùn-ún nínú àpapọ̀.
-- **Lílo token** — àpapọ̀ / àwọlé / àbájáde àwọn token àti ìpín àwọlé:sí-àbájáde.
-- **Ìmúṣẹ́ dáradára ti ìdarí ọ̀nà** — iye ìpadàsẹ́yìn, òṣùwọ̀n ìpadàsẹ́yìn, àti ìbúdó àwòṣe tí a béèrè.
-- **Àsọtẹ́lẹ̀ oṣooṣù** — ń ṣírò ìnáwó ìparí oṣù láti inú ìpíndọ́gba ojoojúmọ́ láìpẹ́.
-- **Ìfiwéra àkókò** — ìyípadà % láàárín ìdajì àkọ́kọ́ àti ìdajì kejì àkókò náà.
-- **Àwọn àwòrán** — ìtẹ̀sí ìnáwó ojoojúmọ́, ìpín olùpèsè (àwòrán páì), àwọn olùpèsè tó ga jù, àwọn àwòṣe tó ga jù, ìnáwó
-  nípa kọ́kọ́rọ́ API, ìnáwó nípa àkọọ́lẹ̀, àpẹẹrẹ lílo ọ̀sọ̀ọ̀sẹ̀, àti àwòrán gbígbóná ìgbòkègbodò.
-- **Ìkójáde** — ṣe ìgbàsílẹ̀ àkókò lọ́wọ́lọ́wọ́ gẹ́gẹ́ bí **CSV** tàbí **JSON** (àwọn bọ́tìnì náà yóò hàn
-  nígbà tí dátà ìnáwó bá ju òdo lọ).
+- **Na tiles** — ti pinnu inawo fun _Loni (1d)_, _7d_, _30d_, ati ferese ti o yan. Aṣayan ibiti: `7d`, `30d`, `90d`, `all`.
+- **Awọn metiriki akọle** awọn ibeere — ni window, awọn olupese ti nṣiṣe lọwọ, awọn awoṣe ti nṣiṣe lọwọ, iye owo apapọ fun ibeere.
+- **Iye owo Explorer** — a sortable/filterable tabili ti a ṣe akojọpọ nipasẹ** olupese** ,** awoṣe** ,** bọtini API** ,** iroyin** , tabi** ipele iṣẹ** , pẹlu iye owo, awọn ibeere, awọn ami ami, avg cost/request, ati ipin-ti-apapọ %.
+- **Lilo tokini** — lapapọ / titẹ sii / awọn ami iṣejade ati titẹ sii: ipin abajade.
+- **Iṣiṣẹ ipa ọna** — fallback kika, oṣuwọn ifẹhinti, ati agbegbe awoṣe ti o beere.
+- **Asọtẹlẹ oṣooṣu** — inawo ti oṣu yii titi di isisiyi, pẹlu aropin ojoojumọ aipẹ fun ọjọ kọọkan ti o ku ninu oṣu.
+- **Ifiwera akoko** — % yipada laarin akọkọ ati idaji keji ti awọn window.
+- **Awọn aworan atọka** — aṣa iye owo ojoojumọ, ipin olupese (paii), awọn olupese oke, awọn awoṣe oke, idiyele nipasẹ bọtini API, idiyele nipasẹ akọọlẹ, ilana lilo ọsẹ, ati maapu igbona iṣẹ kan.
+- **Si ilẹ okeere** — ṣe igbasilẹ window lọwọlọwọ bi**CSV** tabi**JSON** (awọn bọtini han ni kete ti kii-odo iye owo data).
 
-Nígbà tí kò bá sí ìṣàn-lọ́nà tí a fi iye owó lé lórí, àwọn ìlà yóò fi àmì "Ogún / Ọ̀fẹ́" hàn dípò `$0`,
-ní ìbámu pẹ̀lú àwòṣe olùtọpa ìfipamọ́.
+Nigbati ko ba si ijabọ idiyele, awọn ori ila ṣe bi aami “Legacy / Free” dipo `$0`, ti n ṣe afihan awoṣe olutọpa ifowopamọ.
 
-### Àwọn ojú-ewé kékeré tó ní í ṣe pẹ̀lú Àwọn Ìnáwó
+### Awọn idiyele ti o jọmọ awọn oju-iwe kekere
 
-Agbègbè Àwọn Ìnáwó tún ní àwọn wọ̀nyí (gbogbo wọn wà lábẹ́ `/dashboard/costs/`):
+Agbegbe Awọn idiyele tun gbalejo (gbogbo labẹ `/dashboard/costs/`):
 
-- **Ìfowópamọ́** (`/dashboard/costs/pricing`) — wo kí o sì ṣàtúnṣe iye owó fún àwòṣe kọ̀ọ̀kan (ń ṣàfihàn
-  táàbù Ìfowópamọ́ tí a jọ ń lò).
-- **Ètò Ìnáwó** (`/dashboard/costs/budget`) — ṣètò òpin ìnáwó fún ààlà kọ̀ọ̀kan (ń ṣàfihàn
-  táàbù Ètò Ìnáwó tí a jọ ń lò).
-- **Pípín Ìpín Lílo** (`/dashboard/costs/quota-share`) — àwọn àkójọpọ̀ ìpín lílo tí a jọ ń lò àti àwọn ìwòye
-  òṣùwọ̀n lílo.
+- **Ifowoleri** (`/dashboard/costs/pricing`) Wiwo — ki o fagilee awọn idiyele awoṣe kọọkan (ṣe taabu Ifowoleri pín).
+- **Isuna** (`/dashboard/costs/budget`) — ṣeto fun-dopin inawo ifilelẹ lọ (jigbe awọn pín Isuna taabu).
+- **Pipin ipin** (`/dashboard/costs/quota-share`) — pín-koota adagun ati iná-oṣuwọn wiwo.
 
 ---
 
@@ -218,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Awọn ọwọn: ẹgbẹ, awọn ibeere, awọn ami in/out, iye owo (USD), ati% ti lapapọ. Laini lapapọ nla ti wa ni titẹ ni ipari (ti tẹmọlẹ pẹlu `--quiet` tabi `--output json`).
@@ -227,10 +213,10 @@ Awọn ọwọn: ẹgbẹ, awọn ibeere, awọn ami in/out, iye owo (USD), ati%
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -241,7 +227,7 @@ omniroute usage budget set <amount> [--scope global] [--period monthly]
 omniroute usage budget reset [scope]
 ```
 
-Ṣiṣe `omniroute usage agy` sori ẹrọ nibiti o ti wọle si Antigravity CLI. O dari [ijabọ ipin abinibi](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22) lati `agy usage`. Mejeeji `--json` ati `--output json` da esi JSON abinibi pada. Iroyin naa jẹ ti akọọlẹ ti o wọle si CLI agbegbe yẹn. Fun awọn iwọntunwọnsi kirẹditi ti o ra, ṣii [panẹli `/credits`](https://antigravity.google/docs/cli/commands/credits/) abinibi . Kirẹditi lilo ni ijade ni. Mu [`useG1Credits`](https://antigravity.google/docs/cli/credits/#settings-configuration) ṣiṣẹ ninu awọn eto Antigravity CLI fun akọọlẹ ti ara ẹni ti o yẹ lati na awọn kirẹditi lẹhin ipin eto rẹ ti pari.
+Ṣiṣe `omniroute usage agy` sori ẹrọ nibiti o ti wọle si Antigravity CLI. O dari [ijabọ ipin abinibi](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22) lati `agy usage`. Mejeeji `--json` ati `--output json` da esi JSON abinibi pada. Ijabọ naa jẹ ti akọọlẹ ti o wọle si CLI agbegbe yẹn. Fun awọn iwọntunwọnsi kirẹditi ti o ra, ṣii [panẹli `/credits`](https://antigravity.google/docs/cli/commands/credits/) abinibi . Kirẹditi lilo ti wa ni ijade. Mu [`useG1Credits`](https://antigravity.google/docs/cli/credits/#settings-configuration) ṣiṣẹ ninu awọn eto Antigravity CLI fun akọọlẹ ti ara ẹni ti o yẹ lati na awọn kirẹditi lẹhin ipin eto rẹ ti pari.
 
 ### `omniroute pricing`
 
@@ -251,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` ka `GET /api/pricing/defaults`. Lati ṣatunkọ awọn idiyele awoṣe kọọkan dipo, lo awọn** Ifowoleri** oju-iwe dasibodu tabi `PATCH /api/pricing`.

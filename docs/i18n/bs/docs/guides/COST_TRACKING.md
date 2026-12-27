@@ -109,43 +109,29 @@ Nikakva istorijska speech/image naplata nije izmišljena ili zatrpana. Naplata p
 
 ## Kontrolna tabla: stranica Troškovi
 
-Stranica **Troškovi** (Costs) se nalazi na `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Njen glavni prikaz je kartica **Pregled troškova** (Cost Overview)
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-koja učitava sve iz `GET /api/usage/analytics`.
+The** Troškovi** stranica živi na `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Njegov glavni pogled je** Pregled troškova** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), koji učitava sve iz `GET /api/usage/analytics`.
 
-Šta prikazuje:
+Šta pokazuje:
 
-- **Pločice potrošnje** — procijenjena potrošnja za _Danas (1d)_, _7d_, _30d_ i odabrani
-  period. Birač raspona: `7d`, `30d`, `90d`, `all`.
-- **Glavne metrike** — zahtjevi u periodu, aktivni provajderi, aktivni modeli, prosječni
-  trošak po zahtjevu.
-- **Istraživač troškova** (Cost Explorer) — tabela koja se može sortirati/filtrirati, grupisana po **provajderu**, **modelu**,
-  **API ključu**, **nalogu** ili **nivou usluge**, sa troškovima, zahtjevima, tokenima, prosječnim
-  troškom po zahtjevu i udjelom u ukupnom iznosu u %.
-- **Upotreba tokena** — ukupni / ulazni / izlazni tokeni i odnos ulaz:izlaz.
-- **Efikasnost rutiranja** — broj rezervnih opcija (fallback), stopa rezervnih opcija i pokrivenost traženih modela.
-- **Mjesečna prognoza** — projektuje potrošnju na kraju mjeseca na osnovu nedavnog dnevnog prosjeka.
-- **Poređenje perioda** — % promjene između prve i druge polovine perioda.
-- **Grafikoni** — dnevni trend troškova, udio provajdera (kružni), top provajderi, top modeli, troškovi
-  po API ključu, troškovi po nalogu, obrazac sedmične upotrebe i toplotna mapa aktivnosti.
-- **Izvoz** — preuzimanje trenutnog perioda kao **CSV** ili **JSON** (dugmad se pojavljuju
-  kada postoje podaci o troškovima koji nisu nula).
+- **Trošite pločice** — procijenjena potrošnja za _Danas (1d)_, _7d_, _30d_ i odabrani prozor. Selektor opsega: `7d`, `30d`, `90d`, `all`.
+- **metrika naslova** — zahtjevi u prozoru, aktivni provajderi, aktivni modeli, prosječna cijena po zahtjevu.
+- **Cost Explorer** — sortable/filterable tablica grupirana po** provajdera** ,** model** ,**API ključ** ,** račun** , ili** servisni nivo** , sa troškovima, zahtjevima, tokenima, prosječnim cost/request, i udjelom u ukupnom %.
+- **Upotreba tokena** — ukupni / ulazni / izlazni tokeni i omjer ulaza i izlaza.
+- **Efikasnost rutiranja** — rezervni broj, stopa zamjene i pokrivenost traženog modela.
+- **Mjesečna prognoza** — potrošnju ovog mjeseca do sada, plus nedavni dnevni prosjek za svaki preostali dan u mjesecu.
+- **Poređenje perioda** — % promjene između prve i druge polovine prozora.
+- **Charts** — dnevni trend troškova, udio provajdera (pita), vrhunski provajderi, vrhunski modeli, cijena prema API ključu, cijena po računu, sedmični obrazac korištenja i toplotna mapa aktivnosti.
+- **Izvoz** — preuzmi trenutni prozor kao**CSV** ili**JSON** (dugmad se pojavljuju kada postoje podaci o troškovima koji nisu nula).
 
-Kada nema naplativog saobraćaja, redovi se prikazuju kao oznaka "Legacy / Free" umjesto `$0`,
-što odražava model praćenja ušteda.
+Kada nema saobraćaja po cijeni, redovi se prikazuju kao oznaka "Legacy / Free" umjesto `$0`, odražavajući model praćenja štednje.
 
-### Povezane podstranice Troškova
+### Podstranice povezanih troškova
 
-Oblast Troškovi takođe sadrži (sve pod `/dashboard/costs/`):
+Područje Troškovi također sadrži (sve pod `/dashboard/costs/`):
 
-- **Cijene** (Pricing) (`/dashboard/costs/pricing`) — pregled i nadjačavanje cijena po modelu (renderuje
-  dijeljenu karticu Cijene).
-- **Budžet** (Budget) (`/dashboard/costs/budget`) — postavljanje ograničenja potrošnje po opsegu (renderuje
-  dijeljenu karticu Budžet).
-- **Dijeljenje kvota** (Quota Share) (`/dashboard/costs/quota-share`) — bazeni dijeljenih kvota i prikazi
-  stope potrošnje.
+- **Pricing** (`/dashboard/costs/pricing`) — prikaz i nadjačavanje cijena po modelu (otvara zajedničku karticu Cijene).
+- **Budžet** (`/dashboard/costs/budget`) — postavlja ograničenja potrošnje po opsegu (prikazuje dijeljenu karticu Budžet).
+- **Quota Share** (`/dashboard/costs/quota-share`) — skupovi zajedničkih kvota i pregledi stope sagorevanja.
 
 ---
 
@@ -209,7 +195,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Kolone: grupa, zahtjevi, tokeni in/out, cijena (USD) i % od ukupnog iznosa. Na kraju se ispisuje ukupna linija (potisnuta sa `--quiet` ili `--output json`).
@@ -218,10 +204,10 @@ Kolone: grupa, zahtjevi, tokeni in/out, cijena (USD) i % od ukupnog iznosa. Na k
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -242,7 +228,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` čita `GET /api/pricing/defaults`. Da biste umjesto toga uredili pojedinačne cijene modela, koristite** Pricing** stranica kontrolne table ili `PATCH /api/pricing`.

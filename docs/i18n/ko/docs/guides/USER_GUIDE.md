@@ -755,7 +755,7 @@ prefix: "<prefix>" is a reserved provider prefix — choose a different prefix (
 
 - `toolNameMaxLength` (정수, 1–1024) — - 게이트웨이가 긴 도구 이름을 거부하는 OpenAI 채팅 형식 호환 연결용. 더 긴 이름은 짧은 별칭으로 전송되고 응답으로 복원됩니다. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go 및 Muse Code는 이미 설정 없이 64자 이상의 별칭 이름을 지정했습니다. 연결 값은 Azure OpenAI / Azure AI Foundry 기본값(더 엄격한 게이트웨이 뒤의 Azure 연결)을 대체하고 사용자 지정 호환 노드에 대한 제한을 설정합니다. OpenAI, Mistral, NVIDIA, OpenCode Zen/Go 및 Muse Code는 레지스트리 제한을 유지하고 이를 무시합니다.
 - `quotaEndpoint` — 게이트웨이의 quota/credits 엔드포인트, 대시보드 할당량 스트립 및 할당량 인식 라우팅을 읽어보세요. OpenAI 및 Anthropic 호환 연결 모두에서 작동합니다. 전체 모양은 `open-sse/services/usage/openaiCompatible.ts` 에 문서화되어 있습니다.
-- `cache.cacheControlPassthrough`: set it to `"openai-format"` to keep client `cache_control` markers in OpenAI-format requests, for upstreams that accept them such as LiteLLM or Anthropic-compatible proxies. It is off by default. OpenAI-compatible connections also have it in the dashboard, as **Cache control passthrough** in the Add and Edit connection dialogs. That option is not enough on its own. With **Client Cache Control** on automatic (the default), markers are kept only for Claude Code requests, and only when the connection also sets `cache.supportsPromptCaching` to `true`, as in the example below. To keep them for every client, choose **Always Preserve** instead. `PUT` replaces the whole `cache` object, so send both keys.
+- `cache.cacheControlPassthrough`: set it to `"openai-format"` to keep client `cache_control` markers in OpenAI-format requests, for upstreams that accept them such as LiteLLM or Anthropic-compatible proxies. It is off by default. OpenAI-compatible connections also have it in the dashboard, as **Cache control passthrough** in the Add and Edit connection dialogs. That option is not enough on its own. With **Client Cache Control** on automatic (the default), markers are kept only for Claude Code requests, and only when the connection also sets `cache.supportsPromptCaching` to `true`, as in the example below. To keep them for every client, leave the passthrough on and set **Client Cache Control** to **Always Preserve**. `PUT` replaces the whole `cache` object, so send both keys.
 
 ```json
 {
@@ -1129,10 +1129,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` 는 기본 Deepgram 경로이며 Deepgram API 키가 필요합니다. OpenRouter 만 구성된 경우 `openrouter/deepgram/nova-3` 사용하세요.
+접두사는 공급자를 선택합니다. 해당 공급자에 키가 없으면 요청은 동일한 모델을 나열하는 첫 번째 연결된 공급자로 이동하므로 OpenRouter 에만 키가 있는 경우 `deepgram/nova-3` OpenRouter 거칩니다.
 
 **음성-텍스트(녹화)** 공급자:
 
@@ -1180,7 +1180,7 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 
 글로벌 콤보 기본값은 다음에서 설정할 수 있습니다.** 대시보드 → 설정 → 라우팅 → 콤보 기본값** . 콤보 대상 시간 초과는 기본적으로 현재 요청 시간 초과를 상속합니다. 사용** 대상 시간 초과(초)** 콤보 기본값 또는 개별 콤보는 대상당 제한이 짧을수록 더 빠른 폴백을 트리거해야 하는 경우에만 가능합니다.
 
-제로 레이턴시 콤보 최적화가 선택되어 있습니다. 떠나다** 지연 시간 없는 최적화** 대기 시간 기능이 폴백 대상을 경주하거나, TTFT 기록을 기반으로 대상을 건너뛰거나, 폴백 요청을 압축하는 것을 방지하기 위해 비활성화됩니다. 이를 활성화하면 구성된 헤징, 예측적 TTFT 건너뛰기 및 사전 대응적 폴백 압축이 가능해 routing/request 충실도를 교환하여 꼬리 지연 시간을 줄일 수 있습니다.
+제로 레이턴시 콤보 최적화가 선택되어 있습니다. 떠나다** 지연 시간 없는 최적화** 대기 시간 기능이 폴백 대상을 경주하거나, TTFT 기록을 기반으로 대상을 건너뛰거나, 폴백 요청을 압축하는 것을 방지하기 위해 비활성화됩니다. 이를 활성화하면 구성된 헤징, 예측적 TTFT 건너뛰기 및 사전 폴백 압축을 통해 routing/request 충실도를 교환하여 더 낮은 꼬리 대기 시간을 얻을 수 있습니다.
 
 장애를 입히다** 추론 토큰 버퍼** 업스트림 공급자가 엄격한 `max_tokens` / `maxOutputTokens` 제한을 요구하는 경우. 활성화되면 콤보 라우팅은 알려진 출력 한도가 있는 모델에 대한 추론 모델 헤드룸만 추가하고 안전한 버퍼링 값이 해당 한도를 초과하는 경우 클라이언트 토큰 제한을 변경하지 않고 그대로 둡니다. 클라이언트 제한이 이미 알려진 한도보다 높은 경우, OmniRoute 업스트림 요청을 보내기 전에 이를 해당 한도로 제한합니다.
 
@@ -1236,17 +1236,17 @@ curl -X POST http://localhost:20128/v1/chat/completions \
 
 ## 🔌 MCP 및 A2A 통합
 
-OmniRoute는 **MCP 서버**(Model Context Protocol)이자 **A2A 서버**(Agent-to-Agent JSON-RPC 2.0)입니다. MCP 호환 IDE 또는 에이전트 호스트에서 추가 래퍼 없이 OmniRoute 도구를 직접 호출할 수 있습니다.
+OmniRoute 는 둘 다**MCP 서버** (모델 컨텍스트 프로토콜) 및**A2A 서버** (에이전트 간 JSON-RPC 2.0). 모든 MCP 호환 IDE 또는 에이전트 호스트는 추가 래퍼가 필요 없이 OmniRoute 도구를 직접 — 호출할 수 있습니다.
 
-### MCP 전송 방식
+### MCP 수송
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **스트리밍 가능 HTTP**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp`(stdio를 선호하는 IDE 플러그인용)
+- **스트리밍 가능한 HTTP** : `http://localhost:20128/api/mcp/stream`
+- **스튜디오** : `omniroute --mcp` (stdio를 선호하는 IDE 플러그인용)
 
-### Claude Desktop 연결
+### Claude 데스크탑 연결
 
-`~/Library/Application Support/Claude/claude_desktop_config.json`(macOS) 또는 Windows/Linux의 해당 파일을 편집합니다.
+`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) 또는 Windows/Linux 에서 이에 상응하는 항목을 편집합니다.
 
 ```json
 {
@@ -1259,13 +1259,13 @@ OmniRoute는 **MCP 서버**(Model Context Protocol)이자 **A2A 서버**(Agent-t
 }
 ```
 
-### Cursor / Continue / VS Code MCP 연결
+### Cursor 연결 / 계속 / VS 코드 MCP
 
-SSE URL `http://localhost:20128/api/mcp/sse`과 **Dashboard → API Keys**에서 생성한 Bearer API 키를 사용합니다.
+다음에서 생성된 SSE URL `http://localhost:20128/api/mcp/sse` 및 Bearer API 키를 사용하세요.** 대시보드 → API 키** .
 
 ### 범위
 
-MCP는 현재 이름이 지정된 32개의 범위를 정의합니다. 각 Bearer 키를 특정 범위로 제한할 수 있습니다. 공식 범위 및 도구 목록은 [MCP-SERVER.md](../frameworks/MCP-SERVER.md)를, JSON-RPC 스키마는 [A2A-SERVER.md](../frameworks/A2A-SERVER.md)를 참조하세요.
+MCP 명명된 범위를 정의합니다. 각 Bearer 키는 특정 범위 — 로 제한될 수 있습니다. 권위 있는 범위 및 도구 인벤토리는 [MCP-SERVER.md](../frameworks/MCP-SERVER.md) 참조하고 JSON-RPC 스키마는 [A2A-SERVER.md](../frameworks/A2A-SERVER.md) 참조하세요.
 
 ---
 

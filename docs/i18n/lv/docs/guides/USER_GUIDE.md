@@ -732,12 +732,12 @@ Vai izmantojiet informācijas paneli:** Providers → [Provider] → Custom Mode
 
 Piezīmes:
 
-- OpenRouter un OpenAI/Anthropic-compatible pakalpojumu sniedzēji tiek pārvaldīti no** Pieejamie modeļi** tikai. Manuāli pievienojiet, importējiet un sinhronizējiet visu, kas atrodas tajā pašā pieejamo modeļu sarakstā, tāpēc šiem pakalpojumu sniedzējiem nav atsevišķas pielāgoto modeļu sadaļas.
+- OpenRouter un OpenAI/Anthropic-compatible pakalpojumu sniedzēji tiek pārvaldīti no** Pieejamie modeļi** tikai. Manuāla pievienošana, importēšana un automātiska sinhronizēšana visu zemi vienā pieejamo modeļu sarakstā, tāpēc šiem pakalpojumu sniedzējiem nav atsevišķas pielāgoto modeļu sadaļas.
 - The** Pielāgoti modeļi** sadaļa ir paredzēta pakalpojumu sniedzējiem, kuri neatklāj pārvaldīto pieejamo modeļu importēšanu.
 
 ### Iebūvēts Anthropic ar pielāgotu ziņojumu galapunktu
 
-Lai nosūtītu iebūvēto**Anthropic** API atslēgas savienojums caur vārteju, rediģējiet savienojumu, izvēlieties** Papildu: ignorēt bāzes URL** un ievadiet vārtejas pilno ziņojumu galapunktu, piemēram `https://gateway.example/v1/messages?deployment=blue`. OmniRoute izmanto šo URL pieprasījumiem un savienojuma pārbaudei. Tas pievieno `beta=true` tikai tad, ja vaicājumam nav `beta` parametra, un pārējā vaicājuma daļa tiek atstāta uzrakstīta, tāpēc parakstīts URL turpina darboties. URL, kas netiek parsēts vai kas nav `http` vai `https`, neizpilda pieprasījumu, nevis atgriežas uz `api.anthropic.com`.
+Lai nosūtītu iebūvēto**Anthropic** API atslēgas savienojums, izmantojot vārteju, rediģējiet savienojumu, izvēlieties** Papildu: ignorēt bāzes URL** un ievadiet vārtejas pilno ziņojumu galapunktu, piemēram `https://gateway.example/v1/messages?deployment=blue`. OmniRoute izmanto šo URL pieprasījumiem un savienojuma pārbaudei. Tas pievieno `beta=true` tikai tad, ja vaicājumam nav `beta` parametra, un pārējā vaicājuma daļa tiek atstāta uzrakstīta, tāpēc parakstīts URL turpina darboties. URL, kas netiek parsēts vai kas nav `http` vai `https`, neizpilda pieprasījumu, nevis atgriežas uz `api.anthropic.com`.
 
 Galapunkts attiecas tikai uz API taustiņiem. Claude OAuth marķieris (`sk-ant-oat…`) šajā savienojumā saglabā paša Anthropic galapunktu. Iestatīšanas pilnvaras pieder Claude koda nodrošinātājam, skatiet [sadaļu Claude kods ar `claude setup-token` pilnvaru](../providers/CLAUDE_CODE_SETUP_TOKEN.md).
 
@@ -770,7 +770,7 @@ Izvēlieties atšķirīgu prefiksu (`mygw`, `acme-proxy`). Ja pieprasījumi piel
 
 - `toolNameMaxLength` (vesels skaitlis, 1–1024) — ar OpenAI tērzēšanas formātu saderīgiem savienojumiem, kuru vārteja noraida garus rīku nosaukumus. Garāki vārdi tiek nosūtīti kā īsi aizstājvārdi un atjaunoti atbildē. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go un Muse Code jau ir aizstājvārdi, kas pārsniedz 64 rakstzīmes bez iestatījuma. Savienojuma vērtība aizstāj Azure OpenAI /Azure AI Foundry noklusējuma (Azure savienojums aiz stingrākas vārtejas) un nosaka ierobežojumu pielāgotam saderīgam mezglam; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go un Muse Code saglabā savu reģistra ierobežojumu un ignorē to.
 - `quotaEndpoint` — vārtejas quota/credits galapunkts, izlasiet informācijas paneļa kvotu joslu un kvotām atbilstošu maršrutēšanu. Darbojas gan ar OpenAI, gan ar Anthropic saderīgajiem savienojumiem; pilna forma ir dokumentēta `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: iestatiet to uz `"openai-format"`, lai saglabātu klienta `cache_control` marķierus OpenAI formāta pieprasījumos augšējiem avotiem, kas tos pieņem, piemēram, LiteLLM vai ar Anthropic saderīgiem starpniekserveriem. Pēc noklusējuma tas ir izslēgts. Ar OpenAI saderīgiem savienojumiem tas ir pieejams arī informācijas panelī, kā** Kešatmiņas kontroles caurlaide** savienojuma pievienošanas un rediģēšanas dialoglodziņos. Ar šo iespēju vien nepietiek. Ar** Klienta kešatmiņas kontrole** automātiskā režīmā (noklusējums) marķieri tiek saglabāti tikai Claude koda pieprasījumiem un tikai tad, ja savienojums arī iestata `cache.supportsPromptCaching` uz `true`, kā parādīts tālāk esošajā piemērā. Lai tos paturētu katram klientam, izvēlieties** Vienmēr saglabājiet** vietā. `PUT` aizstāj visu `cache` objektu, tāpēc nosūtiet abas atslēgas.
+- `cache.cacheControlPassthrough`: iestatiet to uz `"openai-format"`, lai saglabātu klienta `cache_control` marķierus OpenAI formāta pieprasījumos augšējiem avotiem, kas tos pieņem, piemēram, LiteLLM vai ar Anthropic saderīgiem starpniekserveriem. Pēc noklusējuma tas ir izslēgts. Ar OpenAI saderīgiem savienojumiem tas ir pieejams arī informācijas panelī, kā** Kešatmiņas kontroles caurlaide** savienojuma pievienošanas un rediģēšanas dialoglodziņos. Ar šo iespēju vien nepietiek. Ar** Klienta kešatmiņas kontrole** automātiskā režīmā (noklusējums) marķieri tiek saglabāti tikai Claude koda pieprasījumiem un tikai tad, ja savienojums arī iestata `cache.supportsPromptCaching` uz `true`, kā parādīts tālāk esošajā piemērā. Lai tos saglabātu katram klientam, atstājiet caurlaidi ieslēgtu un iestatiet** Klienta kešatmiņas kontrole** uz** Vienmēr saglabājiet** . `PUT` aizstāj visu `cache` objektu, tāpēc nosūtiet abas atslēgas.
 
 ```json
 {
@@ -1097,7 +1097,7 @@ Iestatījumu lapa ir sakārtota šādi** 7 cilnes** ērtai navigācijai:
 | Tab              | Saturs                                                                                                                                                                                                         |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Ģenerālis**    | Sistēmas krātuves rīki, noklusējuma darbība, galapunkta tuneļa redzamība                                                                                                                                       |
-| **Izskats**      | Motīvu vadīklas (light/dark/system), sānjoslas redzamība, paneļa pārslēgi Cloudflare/Tailscale/ngrok tuneļa kartēm                                                                                             |
+| **Izskats**      | Motīvu vadīklas (light/dark/system), sānjoslas redzamība, paneļa pārslēgšanas slēdži Cloudflare/Tailscale/ngrok tuneļa kartēm                                                                                  |
 | **AI**           | Pārdomāts budžets (passthrough / auto-stripp / custom / adaptive — sk. [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), globāla sistēmas uzvedne, tūlītēja kešatmiņas statistika                                  |
 | **Drošība**      | Login/Password iestatījumi, IP piekļuves kontrole, API autentifikācija `/models`, pakalpojumu sniedzēja bloķēšana, tūlītējas iesmidzināšanas aizsargs                                                          |
 | **Maršrutēšana** | Globālā maršrutēšanas stratēģija (Fill First / Round Robin / P2C / Nejaušs / Vismazāk lietots / Optimizēts izmaksas), aizstājējzīmju modeļu aizstājvārdi, atkāpšanās ķēdes, kombinētie noklusējuma iestatījumi |
@@ -1144,10 +1144,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` ir vietējais Deepgram maršruts, un tam ir nepieciešama Deepgram API atslēga. Ja ir konfigurēts tikai OpenRouter, izmantojiet `openrouter/deepgram/nova-3`.
+Prefikss izvēlas pakalpojumu sniedzēju. Ja šim pakalpojumu sniedzējam nav atslēgas, pieprasījums tiek nosūtīts pirmajam pievienotajam pakalpojumu sniedzējam, kas norāda to pašu modeli, tāpēc `deepgram/nova-3` pāriet caur OpenRouter, ja tikai OpenRouter ir atslēga.
 
 **Runa tekstā (transkripcija)** pakalpojumu sniedzēji:
 
@@ -1197,7 +1197,7 @@ Var iestatīt globālos kombinētos noklusējuma iestatījumus** Informācijas p
 
 Nulles latentuma kombinēto optimizāciju var izvēlēties. Aiziet** Nulles latentuma optimizācija** atspējoti, lai novērstu šo latentuma funkciju sacīkšu ar atkāpšanās mērķiem, mērķu izlaišanu, pamatojoties uz TTFT vēsturi, vai atkāpšanās pieprasījumu saspiešanu; Iespējojot to, tiek nodrošināta konfigurēta riska ierobežošana, paredzamās TTFT izlaišanas un proaktīva atkāpšanās saspiešana, lai routing/request precizitāti mainītu uz mazāku aizture latentumu.
 
-Atspējot** Pamatojuma pilnvaras buferis** kad augšupējie pakalpojumu sniedzēji pieprasa stingrus `max_tokens` / `maxOutputTokens` ierobežojumus. Ja tas ir iespējots, kombinētā maršrutēšana tikai palielina argumentācijas modeļa brīvību modeļiem ar zināmu izvades ierobežojumu un atstāj klienta pilnvaras ierobežojumu nemainīgu, ja drošā bufera vērtība pārsniegtu šo ierobežojumu. Ja klienta ierobežojums jau pārsniedz zināmo maksimālo robežu, OmniRoute piespiež to līdz šim ierobežojumam pirms augšupējā pieprasījuma nosūtīšanas.
+Atspējot** Pamatojuma pilnvaras buferis** kad augšupējie pakalpojumu sniedzēji pieprasa stingrus `max_tokens` / `maxOutputTokens` ierobežojumus. Ja tas ir iespējots, kombinētā maršrutēšana tikai palielina argumentācijas modeļa brīvību modeļiem ar zināmu izvades ierobežojumu un atstāj klienta pilnvaras ierobežojumu nemainīgu, ja drošā bufera vērtība pārsniegtu šo ierobežojumu. Ja klienta ierobežojums jau pārsniedz zināmo ierobežojumu, OmniRoute piespiež to līdz šim ierobežojumam pirms augšupējā pieprasījuma nosūtīšanas.
 
 ---
 
@@ -1249,19 +1249,19 @@ Automātiskais maršrutētājs ir pilnībā aprakstīts [AUTO-COMBO.md](../routi
 
 ---
 
-## 🔌 MCP & A2A integrācija
+## 🔌 MCP un A2A integrācija
 
-OmniRoute ir gan **MCP serveris** (Model Context Protocol), gan **A2A serveris** (Agent-to-Agent JSON-RPC 2.0). Jebkurš MCP saderīgs IDE vai aģenta saimnieks var tieši izsaukt OmniRoute rīkus — nav nepieciešama papildu iesaiņošana.
+OmniRoute ir gan an**MCP serveris** (Model Context Protocol) un an**A2A serveris** (Agent-to-Agent JSON-RPC 2.0). Jebkurš ar MCP saderīgs IDE vai aģenta resursdators var izsaukt OmniRoute rīkus tieši — nav nepieciešams papildu iesaiņojums.
 
-### MCP pārvadātāji
+### MCP transports
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **Streamable HTTP**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (IDE spraudņiem, kuri dod priekšroku stdio)
+- **Straumējama HTTP** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` ( IDE spraudņiem, kas dod priekšroku stdio)
 
-### Savienojums ar Claude Desktop
+### Pievienojiet Claude Desktop
 
-Rediģējiet `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) vai atbilstošo failu operētājsistēmā Windows/Linux:
+Rediģējiet `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) vai ekvivalentu Windows/Linux:
 
 ```json
 {
@@ -1274,13 +1274,13 @@ Rediģējiet `~/Library/Application Support/Claude/claude_desktop_config.json` (
 }
 ```
 
-### Savienojums ar Cursor / Continue / VS Code MCP
+### Savienot Cursor / Turpināt / VS Kods MCP
 
-Izmantojiet SSE URL `http://localhost:20128/api/mcp/sse` un Bearer API atslēgu, kas ģenerēta sadaļā **Dashboard → API Keys**.
+Izmantojiet SSE URL `http://localhost:20128/api/mcp/sse` un Nesēja API atslēgu, kas ģenerēta** Informācijas paneļa → API taustiņi** .
 
-### Pielāgošanas līmeņi
+### Darbības jomas
 
-MCP pašlaik definē 32 nosauktus pielāgošanas līmeņus. Katru Bearer atslēgu var ierobežot līdz konkrētiem līmeņiem — skatiet [MCP-SERVER.md](../frameworks/MCP-SERVER.md) par autoritatīvo pielāgošanas līmeņu un rīku inventāru un [A2A-SERVER.md](../frameworks/A2A-SERVER.md) par JSON-RPC shēmu.
+MCP definē nosauktos tvērumus. Katra nesēja atslēga var tikt ierobežota līdz noteiktiem tvērumiem — skatiet [MCP-SERVER.md](../frameworks/MCP-SERVER.md) autoritatīvo tvērumu un rīku krājumu un [A2A-SERVER.md](../frameworks/A2A-SERVER.md) JSON-RPC shēmai.
 
 ---
 

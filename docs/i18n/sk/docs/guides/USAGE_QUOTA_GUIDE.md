@@ -382,7 +382,7 @@ Uchovávanie histórie používania sa konfiguruje cez Nastavenia databázy v UI
 
 V predvolenom nastavení sa história používania uchováva pre** 90 dní** .
 
-Snímky kvóty poskytovateľa sa odstraňujú oddelene, so vstavaným limitom 90 dní. Uložená hodnota ju nahradí:** Snímky kvóty (dni)** v Nastaveniach databázy akceptuje 1 až 365 a `retention.quotaSnapshots` v API akceptuje 1 až 3650. Akékoľvek uloženie na stránke dashboardu tiež uloží hodnotu zobrazenú v poli.
+Snímky kvóty poskytovateľa sa odstraňujú oddelene, so vstavaným limitom 90 dní. Uložená hodnota ju nahradí:** Snímky kvóty (dni)** v nastaveniach databázy akceptuje 1 až 365 a `retention.quotaSnapshots` v API akceptuje 1 až 3650. Uložením nastavení databázy na dashboard sa uloží aj hodnota zobrazená v tomto poli.
 
 ### Upratovanie
 
@@ -390,7 +390,7 @@ Staré záznamy vyčistí `src/lib/db/cleanup.ts`:
 
 - Spúšťané procesom cron na pozadí
 - Odstráni záznamy zo `usage_history` staršie ako nakonfigurované nastavenie uchovávania `usageHistory`
-- Ponecháva riadky v spustenom týždennom limite USD na kľúč alebo limite tokenov input/output, aj keď je nastavenie uchovávania kratšie ako okno tohto limitu
+- Ponecháva riadky na spustený týždenný limit USD na kľúč alebo limit tokenov input/output, aj keď je nastavenie uchovávania kratšie ako okno tohto limitu
 
 ### Odhad skladovania
 

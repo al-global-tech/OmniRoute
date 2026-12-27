@@ -382,7 +382,7 @@ Kullanım geçmişinin saklanması, UI Veritabanı Ayarları veya `/api/settings
 
 Varsayılan olarak kullanım geçmişi saklanır** 90 gün** .
 
-Provider quota snapshots are swept separately, with a built-in cutoff of 90 days. A saved value replaces it: **Quota Snapshots (days)** in the Database Settings accepts 1 to 365, and `retention.quotaSnapshots` in the API accepts 1 to 3650. Any save on that dashboard page also stores the value shown in the field.
+Provider quota snapshots are swept separately, with a built-in cutoff of 90 days. A saved value replaces it: **Quota Snapshots (days)** in the Database Settings accepts 1 to 365, and `retention.quotaSnapshots` in the API accepts 1 to 3650. Saving the Database Settings in the dashboard also stores the value shown in that field.
 
 ### Temizlemek
 
@@ -396,7 +396,7 @@ Eski kayıtlar `src/lib/db/cleanup.ts` tarafından temizlenir:
 
 | Talep oranı     | 30 günlük depolama | 90 günlük depolama |
 | --------------- | ------------------ | ------------------ |
-| 100 req/day     | ~ 3MB              | ~ 9 MB             |
+| 100 req/day     | ~ 3MB              | ~ 9MB              |
 | 1,000 req/day   | ~ 30MB             | ~ 90MB             |
 | 10,000 req/day  | ~ 300MB            | ~ 900MB            |
 | 100,000 req/day | ~ 3GB              | ~ 9GB              |
@@ -482,7 +482,7 @@ GET /api/usage/analytics?groupBy=apiKey
 
 - Anahtarın `quotaLimit` ayarını kontrol edin
 - `quotaWindow` doğru ayarlandığını doğrulayın
-- Her istekte oluşturulması gereken `quotaSnapshots` kayıtlarını arayın —
+- Her istekte oluşturulması gereken — `quotaSnapshots` kayıtlarını arayın
 
 ---
 

@@ -116,45 +116,31 @@ Ingen historisk speech/image laddning är uppfunnen eller återfylld. Leverantö
 
 ---
 
-## Instrumentpanel: sidan Kostnader
+## Dashboard: sidan Kostnader
 
-Sidan **Kostnader** finns på `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Dess huvudvy är fliken **Kostnadsöversikt**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-som läser in allt från `GET /api/usage/analytics`.
+De** Kostnader** sidan bor på `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Dess huvudvy är** Kostnadsöversikt** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), som laddar allt från `GET /api/usage/analytics`.
 
-Det här visas:
+Vad det visar:
 
-- **Utgiftspaneler** — uppskattade utgifter för _I dag (1d)_, _7d_, _30d_ och det valda
-  intervallet. Intervallväljare: `7d`, `30d`, `90d`, `all`.
-- **Övergripande mätvärden** — förfrågningar under intervallet, aktiva leverantörer, aktiva modeller och genomsnittlig
-  kostnad per förfrågan.
-- **Kostnadsutforskaren** — en sorterbar och filtrerbar tabell grupperad efter **leverantör**, **modell**,
-  **API-nyckel**, **konto** eller **tjänstenivå**, med kostnad, förfrågningar, tokens, genomsnittlig
-  kostnad/förfrågan och procentuell andel av totalen.
-- **Tokenanvändning** — totalt antal tokens samt antal indata- och utdatokens, och förhållandet indata:utdata.
-- **Routningseffektivitet** — antal reservväxlingar, reservväxlingsfrekvens och täckning för begärda modeller.
-- **Månadsprognos** — beräknar utgifterna vid månadens slut utifrån det senaste dagsgenomsnittet.
-- **Periodjämförelse** — procentuell förändring mellan intervallets första och andra hälft.
-- **Diagram** — daglig kostnadstrend, leverantörsandel (cirkeldiagram), främsta leverantörer, främsta modeller, kostnad
-  per API-nyckel, kostnad per konto, veckovis användningsmönster och en aktivitetsvärmekarta.
-- **Export** — ladda ned det aktuella intervallet som **CSV** eller **JSON** (knapparna visas
-  när det finns kostnadsdata som inte är noll).
+- **Spendera brickor** — uppskattade utgifter för _Idag (1d)_, _7d_, _30d_ och det valda fönstret. Områdesväljare: `7d`, `30d`, `90d`, `all`.
+- **Rubrikstatistik** — -förfrågningar i fönstret, aktiva leverantörer, aktiva modeller, genomsnittlig kostnad per förfrågan.
+- **Kostnadsutforskare** — en sortable/filterable tabell grupperad efter** leverantör** ,** modell** ,**API nyckel** ,** konto** , eller** servicenivå** , med kostnad, förfrågningar, tokens, avg cost/request och andel av totalt %.
+- **Tokenanvändning** — total / input / output tokens och input:output-förhållande.
+- **Routing effektivitet** — reservantal, reservfrekvens och efterfrågad modelltäckning.
+- **Månadsprognos** — utgifterna för den här månaden hittills, plus det senaste dagliga genomsnittet för varje dag kvar av månaden.
+- **Periodjämförelse** — % förändring mellan första och andra halvan av fönstret.
+- **Diagram** — daglig kostnadstrend, leverantörsandel (paj), toppleverantörer, toppmodeller, kostnad per API nyckel, kostnad per konto, veckovis användningsmönster och en aktivitetsvärmekarta.
+- **Exportera** — ladda ner det aktuella fönstret som**CSV** eller**JSON** (knapparna visas när det finns kostnadsdata som inte är noll).
 
-När det inte finns någon prissatt trafik visas raderna med etiketten ”Äldre/gratis” i stället för `$0`,
-vilket återspeglar modellen för besparingsspårning.
+När det inte finns någon prissatt trafik renderas rader som en "Legacy / Free"-etikett istället för `$0`, vilket återspeglar sparspårningsmodellen.
 
-### Relaterade undersidor för Kostnader
+### Relaterade kostnader undersidor
 
-Området Kostnader innehåller även följande (alla under `/dashboard/costs/`):
+Kostnadsområdet innehåller också (alla under `/dashboard/costs/`):
 
-- **Prissättning** (`/dashboard/costs/pricing`) — visa och åsidosätt priser per modell (renderar
-  den delade fliken Prissättning).
-- **Budget** (`/dashboard/costs/budget`) — ange utgiftsgränser per omfång (renderar den delade
-  fliken Budget).
-- **Kvotdelning** (`/dashboard/costs/quota-share`) — pooler med delade kvoter och vyer över
-  förbrukningstakt.
+- **Prissättning** (`/dashboard/costs/pricing`) — visa och åsidosätta priser per modell (återger den delade prisfliken).
+- **Budget** (`/dashboard/costs/budget`) — ange utgiftsgränser per omfattning (återger den delade budgetfliken).
+- **Kvotandel** (`/dashboard/costs/quota-share`) — pooler med delad kvot och vyer med burn-rate.
 
 ---
 
@@ -218,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Kolumner: grupp, förfrågningar, tokens in/out, kostnad (USD) och % av totalt. En total rad skrivs ut i slutet (undertryckt med `--quiet` eller `--output json`).
@@ -227,10 +213,10 @@ Kolumner: grupp, förfrågningar, tokens in/out, kostnad (USD) och % av totalt. 
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -251,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` läser `GET /api/pricing/defaults`. För att redigera individuella modellpriser istället, använd** Prissättning** instrumentpanelsida eller `PATCH /api/pricing`.

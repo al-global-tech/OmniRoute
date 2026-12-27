@@ -382,7 +382,7 @@ Ang pagpapanatili ng kasaysayan ng paggamit ay na-configure sa pamamagitan ng Mg
 
 Bilang default, ang kasaysayan ng paggamit ay pinapanatili para sa** 90 araw** .
 
-Ang mga snapshot ng quota ng provider ay hiwalay na winalis, na may built-in na cutoff na 90 araw. Pinapalitan ito ng naka-save na halaga:** Quota Snapshots (mga araw)** sa Mga Setting ng Database ay tumatanggap ng 1 hanggang 365, at `retention.quotaSnapshots` sa API ay tumatanggap ng 1 hanggang 3650. Ang anumang pag-save sa pahina ng dashboard na iyon ay nag-iimbak din ng halaga na ipinapakita sa field.
+Ang mga snapshot ng quota ng provider ay hiwalay na winalis, na may built-in na cutoff na 90 araw. Pinapalitan ito ng naka-save na halaga:** Quota Snapshots (mga araw)** sa Mga Setting ng Database ay tumatanggap ng 1 hanggang 365, at `retention.quotaSnapshots` sa API ay tumatanggap ng 1 hanggang 3650. Ang pag-save ng Mga Setting ng Database sa dashboard ay nag-iimbak din ng value na ipinapakita sa field na iyon.
 
 ### Paglilinis
 

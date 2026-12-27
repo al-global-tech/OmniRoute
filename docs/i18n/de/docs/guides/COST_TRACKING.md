@@ -121,45 +121,31 @@ Es wird keine historische speech/image Ladung erfunden oder aufgefüllt. Die Rec
 
 ---
 
-## Dashboard: die Kostenseite
+## Dashboard: die Seite „Kosten“.
 
-Die Seite **Kosten** befindet sich unter `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Ihre Hauptansicht ist der Tab **Kostenübersicht**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-der alle Daten über `GET /api/usage/analytics` lädt.
+Der** Kosten** Seite lebt bei `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Seine Hauptansicht ist die** Kostenübersicht** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), das alles von `GET /api/usage/analytics` lädt.
 
-Angezeigte Inhalte:
+Was es zeigt:
 
-- **Ausgabenkacheln** — geschätzte Ausgaben für _Heute (1d)_, _7d_, _30d_ und den ausgewählten
-  Zeitraum. Zeitraumsauswahl: `7d`, `30d`, `90d`, `all`.
-- **Hauptmetriken** — Anfragen im Zeitraum, aktive Anbieter, aktive Modelle, durchschnittliche
-  Kosten pro Anfrage.
-- **Kosten-Explorer** — eine sortier- und filterbare Tabelle, gruppiert nach **Anbieter**, **Modell**,
-  **API-Schlüssel**, **Konto** oder **Service-Tarif**, mit Kosten, Anfragen, Tokens, durchschnittlichen
-  Kosten pro Anfrage und prozentualem Anteil an den Gesamtkosten.
-- **Token-Nutzung** — Gesamt-, Eingabe- und Ausgabe-Tokens sowie das Verhältnis von Eingabe zu Ausgabe.
-- **Routing-Effizienz** — Anzahl der Fallbacks, Fallback-Rate und Abdeckung der angeforderten Modelle.
-- **Monatliche Prognose** — prognostiziert die Ausgaben bis zum Monatsende anhand des jüngsten Tagesdurchschnitts.
-- **Zeitraumvergleich** — prozentuale Veränderung zwischen der ersten und zweiten Hälfte des Zeitraums.
-- **Diagramme** — täglicher Kostenverlauf, Anbieteranteil (Kreisdiagramm), Top-Anbieter, Top-Modelle, Kosten
-  nach API-Schlüssel, Kosten nach Konto, wöchentliches Nutzungsmuster und eine Aktivitäts-Heatmap.
-- **Export** — lädt den aktuellen Zeitraum als **CSV** oder **JSON** herunter (die Schaltflächen werden angezeigt,
-  sobald Kostendaten ungleich null vorhanden sind).
+- **Plättchen ausgeben** — geschätzte Ausgaben für _Today (1d)_, _7d_, _30d_ und das ausgewählte Fenster. Bereichsauswahl: `7d`, `30d`, `90d`, `all`.
+- **Schlagzeilenkennzahlen** — -Anfragen im Fenster, aktive Anbieter, aktive Modelle, durchschnittliche Kosten pro Anfrage.
+- **Kosten-Explorer** — eine sortable/filterable Tabelle, gruppiert nach** Anbieter** ,** Modell** ,**API Taste** ,** Konto** , oder** Serviceebene** , mit Kosten, Anfragen, Token, durchschnittlichem cost/request und Anteil am Gesamtvolumen %.
+- **Token-Nutzung** — Gesamt-/Input-/Output-Tokens und Input-Output-Verhältnis.
+- **Routing-Effizienz** — Fallback-Anzahl, Fallback-Rate und Abdeckung des angeforderten Modells.
+- **Monatliche Prognose** — die bisherigen Ausgaben dieses Monats sowie der aktuelle Tagesdurchschnitt für jeden verbleibenden Tag im Monat.
+- **Periodenvergleich** — % Änderung zwischen der ersten und zweiten Hälfte des Fensters.
+- **Diagramme** Täglicher — -Kostentrend, Anbieteranteil (Kuchen), Top-Anbieter, Top-Modelle, Kosten nach API Schlüssel, Kosten nach Konto, wöchentliches Nutzungsmuster und eine Aktivitäts-Heatmap.
+- **Export** — lädt das aktuelle Fenster herunter als**CSV** oder**JSON** (Die Schaltflächen werden angezeigt, sobald Kostendaten ungleich Null vorliegen.)
 
-Wenn kein Traffic mit Preisinformationen vorhanden ist, zeigen Zeilen anstelle von `$0` die Kennzeichnung „Legacy / Kostenlos“ an,
-entsprechend dem Modell des Einsparungs-Trackers.
+Wenn kein kostenpflichtiger Datenverkehr vorhanden ist, werden Zeilen als „Legacy/Free“-Label anstelle von `$0` gerendert, was das Savings-Tracker-Modell widerspiegelt.
 
-### Zugehörige Kosten-Unterseiten
+### Verwandte Kosten-Unterseiten
 
-Der Kostenbereich enthält außerdem folgende Seiten (alle unter `/dashboard/costs/`):
+Im Bereich „Kosten“ finden Sie außerdem (alle unter `/dashboard/costs/`):
 
-- **Preisgestaltung** (`/dashboard/costs/pricing`) — Preise pro Modell anzeigen und überschreiben (rendert
-  den gemeinsamen Preisgestaltungs-Tab).
-- **Budget** (`/dashboard/costs/budget`) — Ausgabenlimits pro Geltungsbereich festlegen (rendert den gemeinsamen
-  Budget-Tab).
-- **Kontingentfreigabe** (`/dashboard/costs/quota-share`) — gemeinsam genutzte Kontingentpools und Ansichten
-  der Verbrauchsrate.
+- **Preise** (`/dashboard/costs/pricing`) — zeigt die Preise pro Modell an und überschreibt sie (rendert die gemeinsame Registerkarte „Preise“).
+- **Budget** (`/dashboard/costs/budget`) — legt Ausgabenlimits pro Bereich fest (rendert die Registerkarte „Gemeinsames Budget“).
+- **Quotenanteil** (`/dashboard/costs/quota-share`) — Shared-Quota-Pools und Burn-Rate-Ansichten.
 
 ---
 
@@ -223,7 +209,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Spalten: Gruppe, Anfragen, Token in/out, Kosten (USD) und % der Gesamtmenge. Am Ende wird eine Gesamtsummenzeile gedruckt (unterdrückt mit `--quiet` oder `--output json`).
@@ -232,10 +218,10 @@ Spalten: Gruppe, Anfragen, Token in/out, Kosten (USD) und % der Gesamtmenge. Am 
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -256,7 +242,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` liest `GET /api/pricing/defaults`. Um stattdessen einzelne Modellpreise zu bearbeiten, verwenden Sie die** Preise** Dashboard-Seite oder `PATCH /api/pricing`.

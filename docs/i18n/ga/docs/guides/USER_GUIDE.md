@@ -761,7 +761,7 @@ Téann na heochracha seo isteach i `providerSpecificData` naisc (mar shampla tr�
 
 - `toolNameMaxLength` (slánuimhir, 1–1024) — le haghaidh naisc atá comhoiriúnach le formáid comhrá OpenAI a ndiúltaíonn a ngeata ainmneacha uirlisí fada. Seoltar ainmneacha níos faide mar ailiasanna gearra agus cuirtear ar ais iad sa fhreagra. OpenAI, Azure OpenAI, Teilgcheárta Azure AI, Mistral, NVIDIA, OpenCode Zen/Go agus Cód Muse cheana féin ainmneacha níos mó ná 64 carachtair gan aon socrú. Cuirtear luach nasc in ionad an réamhshocraithe Azure OpenAI / Azure AI Teilgcheárta (nasc Azure taobh thiar de gheata níos déine) agus socraíonn sé an teorainn le haghaidh nód comhoiriúnach saincheaptha; Coinníonn OpenAI, Mistral, NVIDIA, OpenCode Zen/Go agus Cód Muse a dteorainn clárlainne agus déan neamhaird de.
 - `quotaEndpoint` — críochphointe quota/credits an gheata, léigh le haghaidh stiall cuóta an deais agus ródú feasach ar chuóta. Oibreacha ar naisc atá comhoiriúnach le OpenAI agus Antraipeach; tá an cruth iomlán doiciméadaithe i `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: socraigh go `"openai-format"` é chun marcóirí `cache_control` cliant a choinneáil in iarratais i bhformáid OpenAI, le haghaidh seoltaí in aghaidh srutha a ghlacann leo amhail seachvótálaithe LiteLLM nó Antraipeacha-comhoiriúnach. Tá sé múchta de réir réamhshocraithe. Tá naisc atá comhoiriúnach le OpenAI ar an deais freisin, mar** Pasfhocal rialaithe taisce** sa Cuir agus Cuir in Eagar dialóga nasc. Ní leor an rogha sin ina aonar. Le** Rialú Taisce Cliant** ar uathoibríoch (an réamhshocraithe), marcóirí a choinneáil ach amháin le haghaidh iarratais Cód Claude, agus ach amháin nuair a leagann an nasc freisin `cache.supportsPromptCaching` go `true`, mar atá sa sampla thíos. Chun iad a choinneáil do gach cliant, roghnaigh** Caomhnaigh i gcónaí** ina ionad. Tagann `PUT` in ionad an réad `cache` iomlán, mar sin seol an dá eochair.
+- `cache.cacheControlPassthrough`: socraigh go `"openai-format"` é chun marcóirí `cache_control` cliant a choinneáil in iarratais i bhformáid OpenAI, le haghaidh seoltaí in aghaidh srutha a ghlacann leo amhail seachvótálaithe LiteLLM nó Antraipeacha-comhoiriúnach. Tá sé múchta de réir réamhshocraithe. Tá naisc atá comhoiriúnach le OpenAI ar an deais freisin, mar** Pasfhocal rialaithe taisce** sa Cuir agus Cuir in Eagar dialóga nasc. Ní leor an rogha sin ina aonar. Le** Rialú Taisce Cliant** ar uathoibríoch (an réamhshocraithe), marcóirí a choinneáil ach amháin le haghaidh iarratais Cód Claude, agus ach amháin nuair a leagann an nasc freisin `cache.supportsPromptCaching` go `true`, mar atá sa sampla thíos. Chun iad a choinneáil do gach cliant, fág an pasfhocal ar aghaidh agus socraigh** Rialú Taisce Cliant** chuig** Caomhnaigh i gcónaí** . Tagann `PUT` in ionad an réad `cache` iomlán, mar sin seol an dá eochair.
 
 ```json
 {
@@ -1091,11 +1091,11 @@ Eagraítear leathanach na socruithe isteach** 7 cluaisín** le haghaidh nasclean
 | **Dealramh**      | Rialuithe téama (light/dark/system), infheictheacht an bharra taoibh, scoránaigh painéil le haghaidh cártaí tolláin Cloudflare/Tailscale/ngrok                                                  |
 | **AI**            | Buiséad machnaimh (pas tríd / auto-stiall / saincheaptha / oiriúnaitheach — féach [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), leid córais dhomhanda, stats taisce pras                        |
 | **Slándáil**      | socruithe Login/Password, Rialú Rochtana IP, API auth le haghaidh `/models`, Blocáil Soláthraí, garda pras-instealladh                                                                          |
-| **Ródú**          | Straitéis ródaithe dhomhanda (Líon an Chéad Bhabhta / Babhta Robin / P2C / Randamach / Is Lú Úsáidte / Optamaithe Costas), ailiasanna samhail saoróg, slabhraí cúl-ais, mainneachtainí teaglama |
+| **Ródú**          | Straitéis ródaithe dhomhanda (Líon An Chéad Bhabhta / Babhta Robin / P2C / Randamach / Is Lú Úsáidte / Optamaithe Costas), ailiasanna samhail saoróg, slabhraí cúl-ais, mainneachtainí teaglama |
 | **Athléimneacht** | Iarratas scuaine, fuarú nasc, cumraíocht an soláthróir breaker, agus fanacht-le-fuarú iompar                                                                                                    |
 | **Casta**         | Sáraíonn cumraíocht seachfhreastalaí dhomhanda (HTTP/SOCKS5), seachfhreastalaí in aghaidh an tsoláthraí                                                                                         |
 
-Ní dhúblaíonn Ginearálta logáil inléite amháin agus nótaí taisce a thuilleadh. Leantar le socruithe coinneála agus barrfheabhsú bunachar sonraí trí `/api/settings/database`; Úsáideann imréitigh taisce láimhe `DELETE /api/cache`. Is iad `CALL_LOGS_TABLE_MAX_ROWS` agus `PROXY_LOGS_TABLE_MAX_ROWS` a rialaíonn caipíní ró loga iarratais agus seachfhreastalaí.
+Ní dhúblaíonn Ginearálta logáil inléite amháin agus nótaí taisce a thuilleadh. Leantar le socruithe coinneála bunachar sonraí agus barrfheabhsú trí `/api/settings/database`; Úsáideann imréitigh taisce láimhe `DELETE /api/cache`. Is iad `CALL_LOGS_TABLE_MAX_ROWS` agus `PROXY_LOGS_TABLE_MAX_ROWS` a rialaíonn caipíní ró loga iarratais agus seachfhreastalaí.
 
 ---
 
@@ -1135,10 +1135,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-Is é `deepgram/nova-3` an bealach Deepgram dúchais agus tá eochair Deepgram API ag teastáil uaidh. Mura bhfuil ach OpenRouter cumraithe, úsáid `openrouter/deepgram/nova-3`.
+Roghnaíonn an réimír an soláthraí. Nuair nach bhfuil eochair ag an soláthraí sin, téann an t-iarratas chuig an gcéad soláthraí nasctha a liostaíonn an tsamhail chéanna, mar sin téann `deepgram/nova-3` trí OpenRouter mura bhfuil ach eochair ag OpenRouter.
 
 **Óráid go Téacs (trascríobh)** soláthraithe:
 
@@ -1184,7 +1184,7 @@ Cumraigh in aghaidh na teaglama cothromú i** Painéal na nIonstraimí → combo
 | **Is Lú-Úsáidte**     | Bealaí chuig an tsamhail leis an líon is lú iarratas le déanaí (úsáidtear méadracht teaglama) |
 | **Costas-Optamaithe** | Bealaí chuig an tsamhail is saoire atá ar fáil (úsáidí tábla praghsála)                       |
 
-Is féidir mainneachtainí teaglama domhanda a shocrú isteach** Socruithe Deais → → Routing → Teaglama Réamhshocruithe** . Faightear teorainn ama an iarratais reatha mar oidhreacht réamhshocraithe. Úsáid** Sprioc-am istigh (soicindí)** maidir le mainneachtainí teaglama nó teaglama aonair ach amháin nuair ba cheart go spreagfadh teorainn in aghaidh an sprice níos giorra cúlú níos tapúla.
+Is féidir mainneachtainí teaglama domhanda a shocrú isteach** Socruithe Deais → → Ródú → Réamhshocruithe Teaglama** . Faightear teorainn ama an iarratais reatha mar oidhreacht réamhshocraithe. Úsáid** Sprioc-am istigh (soicindí)** maidir le mainneachtainí teaglama nó teaglama aonair ach amháin nuair ba cheart go spreagfadh teorainn in aghaidh an sprice níos giorra cúlú níos tapúla.
 
 Is rogha an diúltaithe iad optamaithe teaglama nialais-latency. Fág** Optimizations nialais-latency** díchumasaithe chun na gnéithe latency seo a chosc ó spriocanna aisghabhála rásaíochta, gan bacadh le spriocanna bunaithe ar stair TTFT, nó iarratais chúltaca a chomhbhrú; ag cur ar a chumas fálaithe cumraithe, scipeanna tuarthacha TTFT, agus comhbhrú réamhghníomhach aisiompaithe chun dílseacht routing/request a thrádáil le haghaidh latency eireaball níos ísle.
 
@@ -1240,19 +1240,19 @@ Tá cur síos iomlán ar an ródaire uathoibríoch in [AUTO-COMBO.md](../routing
 
 ---
 
-## 🔌 Comhtháthú MCP & A2A
+## Comhtháthú 🔌 MCP & A2A
 
-Is **freastalaí MCP** (Model Context Protocol) agus **freastalaí A2A** (Agent-to-Agent JSON-RPC 2.0) é OmniRoute araon. Is féidir le haon IDE nó óstach gníomhaíochta atá comhoiriúnach le MCP uirlisí OmniRoute a ghairm go díreach — gan aon choró sa bhreis ag teastáil.
+Tá OmniRoute araon an** freastalaí MCP** (Prótacal Comhthéacs Samhail) agus an**A2A freastalaí** (Gníomhaire-go-Gníomhaire JSON-RPC 2.0). Is féidir le haon IDE nó gníomhaire óstach MCP-comhoiriúnach glaoch ar uirlisí OmniRoute go díreach — gan aon fhillteán breise ag teastáil.
 
-### Aistrithe MCP
+### MCP iompair
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **HTTP In-shreafa**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (do phlocáin IDE a roghnaíonn stdio)
+- **HTTP sruthaithe** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (le haghaidh breiseán IDE ar fearr leo stdio)
 
-### Ceangal le Claude Desktop
+### Ceangail Claude Deasc
 
-Cuir `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) nó an comhionann ar Windows/Linux in eagar:
+Cuir `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) nó a choibhéis in eagar ar Windows/Linux:
 
 ```json
 {
@@ -1265,13 +1265,13 @@ Cuir `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) n
 }
 ```
 
-### Ceangal le Cursor / Continue / VS Code MCP
+### Ceangail Cursor / Leanúint ar aghaidh / VS Cód MCP
 
-Úsáid an URL SSE `http://localhost:20128/api/mcp/sse` agus eochair API Bearer a ghintear i **Painéal → Eochracha API**.
+Úsáid an SSE URL `http://localhost:20128/api/mcp/sse` agus eochair Bearer API a ghintear i** Méarchlár → API eochracha** .
 
 ### Scóip
 
-Sainmhíníonn MCP faoi láthair 32 scóip ainmnithe. Is féidir gach eochair Bearer a theorannú do scóip shonracha — féach [MCP-SERVER.md](../frameworks/MCP-SERVER.md) le haghaidh an iontrála údarásach scóip agus uirlisí agus [A2A-SERVER.md](../frameworks/A2A-SERVER.md) le haghaidh an scéim JSON-RPC.
+sainmhíníonn MCP scóip ainmnithe. Is féidir gach eochair Iompróir a theorannú do scóip shonracha — féach [MCP-SERVER.md](../frameworks/MCP-SERVER.md) le haghaidh raon feidhme údarásach agus fardal uirlisí agus [A2A-SERVER.md](../frameworks/A2A-SERVER.md) don scéimre JSON-RPC.
 
 ---
 

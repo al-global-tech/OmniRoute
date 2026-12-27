@@ -124,47 +124,31 @@ Nie wymyślono ani nie uzupełniono żadnych historycznych opłat speech/image. 
 
 ---
 
-## Dashboard: strona Costs
+## Panel: strona Koszty
 
-Strona **Costs** jest pod `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Główny widok to zakładka **Cost Overview**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-która ładuje wszystko z `GET /api/usage/analytics`.
+The** Koszty** strona znajduje się w `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Jego głównym widokiem jest** Przegląd kosztów** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), która ładuje wszystko z `GET /api/usage/analytics`.
 
 Co pokazuje:
 
-- **Kafelki wydatków** — szacowany wydatek za _Today (1d)_, _7d_, _30d_ oraz wybrany
-  zakres. Selektor zakresu: `7d`, `30d`, `90d`, `all`.
-- **Metryki nagłówkowe** — żądania w oknie, aktywni providerzy, aktywne modele, średni
-  koszt na żądanie.
-- **Cost Explorer** — sortowalna/filtrowalna tabela grupowana po **provider**, **model**,
-  **API key**, **account** lub **service tier**, z kosztem, żądaniami, tokenami, średnim
-  kosztem/żądanie oraz udziałem w całości w %.
-- **Zużycie tokenów** — tokeny total / input / output oraz stosunek input:output.
-- **Efektywność routingu** — liczba fallbacków, wskaźnik fallback oraz pokrycie
-  żądanego modelu.
-- **Prognoza miesięczna** — projekcja wydatku na koniec miesiąca ze średniej dziennej.
-- **Porównanie okresów** — zmiana % między pierwszą a drugą połową okna.
-- **Wykresy** — dzienny trend kosztów, udział providerów (pie), top providerzy, top
-  modele, koszt wg klucza API, koszt wg konta, tygodniowy wzorzec użycia oraz heatmapa
-  aktywności.
-- **Eksport** — pobranie bieżącego okna jako **CSV** lub **JSON** (przyciski pojawiają
-  się, gdy są niezerowe dane kosztowe).
+- **Wydaj płytki** — szacowane wydatki na _Dzisiaj (1d)_, _7d_, _30d_ i wybrane okno. Selektor zakresu: `7d`, `30d`, `90d`, `all`.
+- **Metryki nagłówka** żądania — w oknie, aktywni dostawcy, aktywne modele, średni koszt na żądanie.
+- **Eksplorator kosztów** — tabela sortable/filterable pogrupowana według** dostawca** ,** model** ,** klucz API** ,** konto** , Lub** poziom usług** , z kosztami, żądaniami, tokenami, średnim cost/request i procentowym udziałem w sumie.
+- **Użycie tokena** — tokeny sumy/wejścia/wyjścia i stosunek wejścia do wyjścia.
+- **Wydajność routingu** liczba rezerw —, częstotliwość awarii i zasięg żądanego modelu.
+- **Prognoza miesięczna** — dotychczasowe wydatki w tym miesiącu plus ostatnia średnia dzienna dla każdego pozostałego dnia miesiąca.
+- **Porównanie okresów** — % zmiana pomiędzy pierwszą a drugą połową okna.
+- **Wykresy** trend dziennych kosztów —, udział dostawców (ciasto), najlepsi dostawcy, najlepsze modele, koszt według klucza API, koszt według konta, tygodniowy schemat użytkowania i mapa cieplna aktywności.
+- **Eksport** — pobierz bieżące okno jako**CSV** Lub**JSON** (przyciski pojawiają się, gdy istnieją niezerowe dane o kosztach).
 
-Gdy nie ma wycenionego ruchu, wiersze renderują etykietę „Legacy / Free” zamiast `$0`,
-zgodnie z modelem trackera oszczędności.
+Gdy nie ma ruchu płatnego, wiersze są renderowane jako etykieta „Starsza wersja/Bezpłatna” zamiast `$0`, co odzwierciedla model śledzenia oszczędności.
 
-### Powiązane podstrony Costs
+### Podstrony związane z kosztami
 
-Obszar Costs hostuje też (wszystko pod `/dashboard/costs/`):
+W obszarze Koszty znajdują się również (wszystkie w sekcji `/dashboard/costs/`):
 
-- **Pricing** (`/dashboard/costs/pricing`) — podgląd i nadpisywanie cen per model
-  (renderuje wspólną zakładkę Pricing).
-- **Budget** (`/dashboard/costs/budget`) — limity wydatków per scope (renderuje wspólną
-  zakładkę Budget).
-- **Quota Share** (`/dashboard/costs/quota-share`) — pule shared-quota i widoki
-  burn-rate.
+- **Wycena** (`/dashboard/costs/pricing`) — przeglądanie i zastępowanie cen dla poszczególnych modeli (renderuje udostępnioną kartę Cennik).
+- **Budżet** (`/dashboard/costs/budget`) — ustawia limity wydatków na zakres (renderuje udostępnioną kartę Budżet).
+- **Udział kwotowy** (`/dashboard/costs/quota-share`) — pule współdzielonych przydziałów i widoki szybkości spalania.
 
 ---
 
@@ -228,7 +212,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Kolumny: grupa, żądania, tokeny in/out, koszt (USD) i % sumy. Na końcu drukowana jest całkowita linia sumy (pomijana przez `--quiet` lub `--output json`).
@@ -237,10 +221,10 @@ Kolumny: grupa, żądania, tokeny in/out, koszt (USD) i % sumy. Na końcu drukow
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -261,7 +245,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` czyta `GET /api/pricing/defaults`. Aby zamiast tego edytować ceny poszczególnych modeli, użyj opcji** Wycena** strona panelu kontrolnego lub `PATCH /api/pricing`.

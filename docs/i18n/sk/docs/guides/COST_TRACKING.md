@@ -117,45 +117,31 @@ Toto je len forwardové účtovníctvo. Staré volania OCR/embedding, ktoré nik
 
 ---
 
-## Informačný panel: stránka Náklady
+## Dashboard: stránka Náklady
 
-Stránka **Náklady** sa nachádza na `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Jej hlavným zobrazením je karta **Prehľad nákladov**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-ktorá načítava všetky údaje z `GET /api/usage/analytics`.
+The** náklady** stránka žije na `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Jeho hlavným pohľadom je** Prehľad nákladov** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), ktorý načíta všetko zo `GET /api/usage/analytics`.
 
-Čo zobrazuje:
+Čo ukazuje:
 
-- **Dlaždice výdavkov** — odhadované výdavky za _dnes (1d)_, _7 dní_, _30 dní_ a vybrané
-  obdobie. Výber rozsahu: `7d`, `30d`, `90d`, `all`.
-- **Hlavné metriky** — požiadavky v danom období, aktívni poskytovatelia, aktívne modely, priemerné
-  náklady na požiadavku.
-- **Prieskumník nákladov** — tabuľka s možnosťou zoradenia a filtrovania, zoskupená podľa **poskytovateľa**, **modelu**,
-  **kľúča API**, **účtu** alebo **úrovne služby**, s nákladmi, požiadavkami, tokenmi, priemernými
-  nákladmi na požiadavku a percentuálnym podielom z celku.
-- **Využitie tokenov** — celkový počet/vstupné/výstupné tokeny a pomer vstupných a výstupných tokenov.
-- **Efektívnosť smerovania** — počet záložných prepnutí, miera záložných prepnutí a pokrytie požadovaného modelu.
-- **Mesačná prognóza** — odhaduje výdavky na konci mesiaca podľa nedávneho denného priemeru.
-- **Porovnanie období** — percentuálna zmena medzi prvou a druhou polovicou obdobia.
-- **Grafy** — trend denných nákladov, podiel poskytovateľov (koláčový graf), najpoužívanejší poskytovatelia, najpoužívanejšie modely, náklady
-  podľa kľúča API, náklady podľa účtu, týždenný vzorec používania a teplotná mapa aktivity.
-- **Export** — stiahnutie aktuálneho obdobia vo formáte **CSV** alebo **JSON** (tlačidlá sa zobrazia,
-  keď sú k dispozícii údaje s nenulovými nákladmi).
+- **Stráviť dlaždice** — odhadované výdavky za _Today (1d)_, _7d_, _30d_ a vybraté okno. Selektor rozsahu: `7d`, `30d`, `90d`, `all`.
+- **Metriky nadpisu** — požiadavky v okne, aktívni poskytovatelia, aktívne modely, priemerná cena za požiadavku.
+- **Prieskumník nákladov** — a sortable/filterable tabuľka zoskupená podľa** poskytovateľa** ,** model** ,**API kľúč** ,** účtu** , alebo** úroveň služieb** , s nákladmi, požiadavkami, tokenmi, priem. cost/request a podielom na celkovom %.
+- **Použitie tokenu** — celkové / vstupné / výstupné tokeny a pomer vstup:výstup.
+- **Efektívnosť smerovania** — záložný počet, záložná miera a pokrytie požadovaného modelu.
+- **Mesačná predpoveď** — doterajšie výdavky za tento mesiac plus nedávny denný priemer za každý zostávajúci deň v mesiaci.
+- **Porovnanie období** — % zmeny medzi prvou a druhou polovicou okna.
+- **Grafy** Trend denných nákladov —, podiel poskytovateľa (koláč), top poskytovatelia, top modely, cena podľa kľúča API, cena podľa účtu, týždenný vzor používania a teplotná mapa aktivity.
+- **Exportovať** — stiahnuť aktuálne okno ako**CSV** alebo**JSON** (tlačidlá sa objavia, keď sú k dispozícii nenulové údaje o nákladoch).
 
-Ak neexistuje žiadna spoplatnená prevádzka, v riadkoch sa namiesto `$0` zobrazí štítok „Staršia verzia / Bezplatné“,
-čo zodpovedá modelu sledovania úspor.
+Ak neexistuje žiadna spoplatnená návštevnosť, riadky sa vykreslia ako štítok „Staršie / bezplatné“ namiesto `$0`, čo odráža model sledovania úspor.
 
-### Súvisiace podstránky Náklady
+### Podstránky súvisiace s nákladmi
 
-Oblasť Náklady obsahuje aj nasledujúce stránky (všetky pod `/dashboard/costs/`):
+Oblasť Náklady tiež hostí (všetky pod `/dashboard/costs/`):
 
-- **Ceny** (`/dashboard/costs/pricing`) — zobrazenie a prepísanie cien jednotlivých modelov (vykresľuje
-  zdieľanú kartu Ceny).
-- **Rozpočet** (`/dashboard/costs/budget`) — nastavenie limitov výdavkov pre jednotlivé rozsahy (vykresľuje zdieľanú
-  kartu Rozpočet).
-- **Zdieľanie kvóty** (`/dashboard/costs/quota-share`) — fondy zdieľaných kvót a zobrazenia rýchlosti
-  čerpania.
+- **Stanovenie cien** (`/dashboard/costs/pricing`) — zobrazenie a prepísanie cien za model (vykreslí zdieľanú kartu Ceny).
+- **Rozpočet** (`/dashboard/costs/budget`) — nastaví limity výdavkov podľa rozsahu (vykreslí zdieľanú kartu Rozpočet).
+- **Zdieľanie kvóty** (`/dashboard/costs/quota-share`) — fondy zdieľaných kvót a zobrazenia s rýchlosťou spaľovania.
 
 ---
 
@@ -219,7 +205,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Stĺpce: skupina, požiadavky, tokeny in/out, cena (USD) a % z celkovej sumy. Na konci sa vytlačí riadok celkového súčtu (potlačený pomocou `--quiet` alebo `--output json`).
@@ -228,10 +214,10 @@ Stĺpce: skupina, požiadavky, tokeny in/out, cena (USD) a % z celkovej sumy. Na
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -252,7 +238,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` číta `GET /api/pricing/defaults`. Ak chcete namiesto toho upraviť ceny jednotlivých modelov, použite** Stanovenie cien** stránka dashboard alebo `PATCH /api/pricing`.

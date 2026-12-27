@@ -769,7 +769,7 @@ Aceste chei merg în `providerSpecificData` a unei conexiuni (de exemplu, prin `
 
 - `toolNameMaxLength` (întreg, 1–1024) — pentru conexiuni compatibile cu formatul chat OpenAI al căror gateway respinge numele lungi de instrumente. Numele mai lungi sunt trimise ca aliasuri scurte și restaurate în răspuns. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go și Muse Code numesc deja alias de peste 64 de caractere fără nicio setare. O valoare de conexiune înlocuiește valoarea implicită Azure OpenAI / Azure AI Foundry (o conexiune Azure în spatele unui gateway mai strict) și stabilește limita pentru un nod compatibil personalizat; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go și Muse Code își păstrează limita de registry și o ignoră.
 - `quotaEndpoint` — punctul final quota/credits al gateway-ului, citiți pentru banda de cote din tabloul de bord și rutare în funcție de cotă. Funcționează atât pe conexiuni compatibile cu OpenAI, cât și cu Anthropic; forma completă este documentată în `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: setați-l la `"openai-format"` pentru a păstra marcatorii `cache_control` de client în cererile în format OpenAI, pentru upstream-uri care le acceptă, cum ar fi LiteLLM sau proxy-uri compatibile cu Anthropic. Este dezactivat implicit. Conexiunile compatibile cu OpenAI îl au și în tabloul de bord, așa cum** Cache control passthrough** în casetele de dialog Adăugați și Editați conexiunea. Această opțiune nu este suficientă singură. Cu** Client Cache Control** pe automat (implicit), marcatorii sunt păstrați numai pentru solicitările de cod Claude și numai atunci când conexiunea setează și `cache.supportsPromptCaching` la `true`, ca în exemplul de mai jos. Pentru a le păstra pentru fiecare client, alegeți** Păstrează întotdeauna** în schimb. `PUT` înlocuiește întregul obiect `cache`, deci trimiteți ambele chei.
+- `cache.cacheControlPassthrough`: setați-l la `"openai-format"` pentru a păstra marcatorii `cache_control` de client în cererile în format OpenAI, pentru upstream-uri care le acceptă, cum ar fi LiteLLM sau proxy-uri compatibile cu Anthropic. Este dezactivat implicit. Conexiunile compatibile cu OpenAI îl au și în tabloul de bord, așa cum** Cache control passthrough** în casetele de dialog Adăugați și Editați conexiunea. Această opțiune nu este suficientă singură. Cu** Client Cache Control** pe automat (implicit), marcatorii sunt păstrați numai pentru solicitările de cod Claude și numai atunci când conexiunea setează și `cache.supportsPromptCaching` la `true`, ca în exemplul de mai jos. Pentru a le păstra pentru fiecare client, lăsați accesul activat și setați** Client Cache Control** la** Păstrează întotdeauna** . `PUT` înlocuiește întregul obiect `cache`, deci trimiteți ambele chei.
 
 ```json
 {
@@ -1031,7 +1031,7 @@ OmniRoute implementează rezistența la nivel de furnizor cu cinci componente:
    - **Max solicitări simultane** — Numărul maxim de solicitări simultane per cont
 
 2. **Răcirea conexiunii** — Configurație de tip per-auth pentru o singură conexiune după eșecuri care pot fi reîncercate:
-   - **Răcire de bază** — Fereastra de răcire implicită pentru eșecurile din amonte care pot fi reîncercate
+   - **Cooldown de bază** — Fereastra de răcire implicită pentru eșecurile din amonte care pot fi reîncercate
    - **Utilizați sfaturi de reîncercare în amonte** — Onorează `Retry-After` autorizat sau resetează sugestiile atunci când sunt furnizate
    - **Pași de retragere maximă** — Nivel maxim de retragere exponențială pentru defecțiuni repetate
 3. **Furnizor Circuit Breaker** — Urmărește eșecurile furnizorului de la capăt la capăt, marchează un furnizor degradat la pragul de avertizare configurat și deschide întrerupătorul atunci când este atins pragul de eșec configurat:
@@ -1095,19 +1095,19 @@ Pagina de setări este organizată în** 7 file** pentru navigare usoara:
 
 | Tab            | Cuprins                                                                                                                                                                        |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **General**    | Instrumente de stocare a sistemului, comportament implicit, vizibilitatea tunelului endpoint                                                                                   |
-| **Aspect**     | Comenzi ale temei (light/dark/system), vizibilitate din bara laterală, comutări de panou pentru cardurile de tunel Cloudflare/Tailscale/ngrok                                  |
+| **General**    | Instrumente de stocare a sistemului, comportament implicit, vizibilitate tunel endpoint                                                                                        |
+| **Aspect**     | Controale ale temei (light/dark/system), vizibilitate din bara laterală, comutări de panou pentru cardurile de tunel Cloudflare/Tailscale/ngrok                                |
 | **AI**         | Bugetul de gândire (passthrough / auto-strip / personalizat / adaptiv — vezi [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), prompt de sistem global, prompt statistici cache    |
 | **Securitate** | setări Login/Password, control acces IP, autentificare API pentru `/models`, blocare furnizor, protecție pentru injecție promptă                                               |
 | **Dirijare**   | Strategie de rutare globală (Fill First / Round Robin / P2C / Random / Least Used / Cost Optimized), aliasuri de model cu wildcard, lanțuri de rezervă, setări implicite combo |
 | **Reziliență** | Coada de solicitări, răcirea conexiunii, configurarea întrerupătorului furnizorului și comportamentul de așteptare pentru răcire                                               |
 | **Avansat**    | Configurație globală de proxy (HTTP/SOCKS5), înlocuiri de proxy pentru fiecare furnizor                                                                                        |
 
-General nu mai dublează înregistrările numai pentru citire și notele din cache. Setările de reținere și optimizare a bazei de date sunt menținute prin `/api/settings/database`; ștergerea manuală a memoriei cache folosește `DELETE /api/cache`. Limitele rândurilor de jurnal de solicitare și de proxy sunt controlate de `CALL_LOGS_TABLE_MAX_ROWS` și `PROXY_LOGS_TABLE_MAX_ROWS`.
+General nu mai dublează înregistrările doar pentru citire și notele din cache. Setările de reținere și optimizare a bazei de date sunt menținute prin `/api/settings/database`; ștergerea manuală a memoriei cache folosește `DELETE /api/cache`. Limitele rândurilor de jurnal de solicitare și proxy sunt controlate de `CALL_LOGS_TABLE_MAX_ROWS` și `PROXY_LOGS_TABLE_MAX_ROWS`.
 
 ---
 
-### Managementul costurilor și bugetului
+### Costuri și management bugetar
 
 Acces prin** Tabloul de bord → Costuri** .
 
@@ -1126,7 +1126,7 @@ curl -X POST http://localhost:20128/api/usage/budget \
 curl http://localhost:20128/api/usage/budget
 ```
 
-**Urmărirea costurilor:** Fiecare cerere înregistrează utilizarea token-ului și calculează costul folosind tabelul de prețuri. Vedeți defecțiuni în** Tabloul de bord → Utilizare** după furnizor, model și cheie API.
+**Urmărirea costurilor:** Fiecare solicitare înregistrează utilizarea simbolurilor și calculează costul folosind tabelul de prețuri. Vedeți defecțiuni în** Tabloul de bord → Utilizare** după furnizor, model și cheie API.
 
 ---
 
@@ -1143,10 +1143,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` este ruta nativă Deepgram și are nevoie de o cheie Deepgram API. Dacă este configurat numai OpenRouter, utilizați `openrouter/deepgram/nova-3`.
+Prefixul alege furnizorul. Când furnizorul respectiv nu are cheie, cererea se duce la primul furnizor conectat care listează același model, așa că `deepgram/nova-3` trece prin OpenRouter dacă numai OpenRouter are o cheie.
 
 **Speech-to-Text (transcriere)** furnizori:
 
@@ -1248,19 +1248,19 @@ Routerul automat este descris pe deplin în [AUTO-COMBO.md](../routing/AUTO-COMB
 
 ---
 
-## 🔌 Integrare MCP și A2A
+## 🔌 MCP & A2A Integrare
 
-OmniRoute este atât un **server MCP** (Model Context Protocol), cât și un **server A2A** (JSON-RPC 2.0 între agenți). Orice IDE sau gazdă de agenți compatibilă cu MCP poate apela direct instrumentele OmniRoute — fără a necesita un wrapper suplimentar.
+OmniRoute este atât un** server MCP** (Model Context Protocol) și an** server A2A** (JSON-RPC 2.0 de la agent la agent). Orice gazdă IDE sau agent compatibilă cu MCP poate apela instrumentele OmniRoute direct — nu este nevoie de un wrapper suplimentar.
 
-### Transporturi MCP
+### MCP transporturi
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **HTTP cu streaming**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (pentru pluginurile IDE care preferă stdio)
+- **HTTP care poate fi transmisă în flux** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (pentru pluginurile IDE care preferă stdio)
 
-### Conectarea Claude Desktop
+### Conectați Claude Desktop
 
-Editați `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) sau fișierul echivalent pe Windows/Linux:
+Editați `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) sau echivalentul pe Windows/Linux:
 
 ```json
 {
@@ -1273,13 +1273,13 @@ Editați `~/Library/Application Support/Claude/claude_desktop_config.json` (macO
 }
 ```
 
-### Conectarea Cursor / Continue / VS Code MCP
+### Conectați Cursor / Continuați / VS Cod MCP
 
-Utilizați URL-ul SSE `http://localhost:20128/api/mcp/sse` și o cheie API Bearer generată în **Panou de control → Chei API**.
+Utilizați SSE URL `http://localhost:20128/api/mcp/sse` și o cheie Bearer API generată în** Tabloul de bord → API Keys** .
 
-### Domenii de acces
+### Domenii de aplicare
 
-MCP definește în prezent 32 de domenii de acces denumite. Fiecare cheie Bearer poate fi limitată la anumite domenii de acces — consultați [MCP-SERVER.md](../frameworks/MCP-SERVER.md) pentru lista oficială a domeniilor de acces și a instrumentelor și [A2A-SERVER.md](../frameworks/A2A-SERVER.md) pentru schema JSON-RPC.
+MCP definește domenii numite. Fiecare cheie purtător poate fi limitată la domenii specifice — consultați [MCP-SERVER.md](../frameworks/MCP-SERVER.md) pentru domeniul de aplicare și inventarul de instrumente autorizate și [A2A-SERVER.md](../frameworks/A2A-SERVER.md) pentru schema JSON-RPC.
 
 ---
 

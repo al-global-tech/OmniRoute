@@ -724,7 +724,7 @@ omniroute providers edit <id|name> --default-model <model>
 omniroute providers remove <id|name> --yes
 ```
 
-`providers add/import/auth/edit/remove` sú najprv API, a preto fungujú proti aktívnemu lokálnemu alebo vzdialenému kontextu. Zadávanie poverení by malo používať `--credential-stdin` alebo `--credential-env`; `--dry-run --json` hlási iba redigované presence/shape. `providers available` číta katalóg OmniRoute ; `providers list/test/test-all/validate` si zachovajú svoje lokálne správanie SQLite a nevyžadujú spustenie servera.
+`providers add/import/auth/edit/remove` sú najprv API, a preto fungujú proti aktívnemu lokálnemu alebo vzdialenému kontextu. Zadávanie poverení by malo používať `--credential-stdin` alebo `--credential-env`; `--dry-run --json` hlási iba redigované presence/shape. `providers available` číta katalóg OmniRoute ; `providers list/test/test-all/validate` číta databázu tohto počítača a nevyžaduje spustenie servera. Informácie o vzdialenom serveri nájdete v [časti Príkazy, ktoré zostávajú na vašom počítači](../guides/REMOTE-MODE.md#commands-that-stay-on-your-machine).
 
 V prípade vlastného uzla kompatibilného s OpenAI alebo Anthropic pripojte poverenia k uzlu ID vrátenému `omniroute nodes add` pomocou `omniroute keys add "$NODE_ID" --stdin`. Vyžaduje si to spustený server a overenie správy pre aktívny kontext. CLI používa `POST /api/providers`, ktorý overuje uzol a skopíruje jeho nastavenia koncového bodu do pripojenia. Chýbajúci uzol, zlyhanie autorizácie alebo nedostupný server vráti chybu bez vytvorenia miestneho záložného poverenia.
 
@@ -792,7 +792,7 @@ omniroute completion                   # Generate shell completion
 
 | Vlajka              | Popis                                                       |
 | ------------------- | ----------------------------------------------------------- |
-| `--no-open`         | Neotvárajte prehliadač pri spustení automaticky             |
+| `--no-open`         | Neotvárajte prehliadač pri štarte automaticky               |
 | `--port <n>`        | Prepísať port API (predvolené 20128)                        |
 | `--mcp`             | Spustiť ako server MCP cez stdio (pre IDEs)                 |
 | `--non-interactive` | režim CI (žiadne výzvy; číta z env/flags)                   |

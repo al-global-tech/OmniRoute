@@ -116,50 +116,31 @@ Nicio taxă speech/image istorică nu este inventată sau completată. Facturare
 
 ---
 
-## Tablou de bord: pagina Costuri
+## Tabloul de bord: pagina Costuri
 
-Pagina **Costuri** se află la `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Vizualizarea sa principală este fila **Prezentare generală a costurilor**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-care încarcă toate datele de la `GET /api/usage/analytics`.
+The** Costuri** pagina locuiește la `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Vederea sa principală este** Prezentare generală a costurilor** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), care încarcă totul de la `GET /api/usage/analytics`.
 
-Ce afișează:
+Ce arată:
 
-- **Casete de cheltuieli** — cheltuielile estimate pentru _Astăzi (1d)_, _7d_, _30d_ și
-  intervalul selectat. Selector de interval: `7d`, `30d`, `90d`, `all`.
-- **Indicatori principali** — solicitările din interval, furnizorii activi, modelele active,
-  costul mediu per solicitare.
-- **Explorator de costuri** — un tabel care poate fi sortat și filtrat, grupat după
-  **furnizor**, **model**, **cheie API**, **cont** sau **nivel de serviciu**, cu costul,
-  solicitările, tokenurile, costul mediu per solicitare și ponderea procentuală din total.
-- **Utilizarea tokenurilor** — totalul tokenurilor / tokenurile de intrare / tokenurile de
-  ieșire și raportul intrare:ieșire.
-- **Eficiența rutării** — numărul de reveniri la alternative, rata de revenire la alternative
-  și acoperirea modelelor solicitate.
-- **Prognoză lunară** — estimează cheltuielile de la sfârșitul lunii pe baza mediei zilnice
-  recente.
-- **Comparație între perioade** — modificarea procentuală dintre prima și a doua jumătate a
-  intervalului.
-- **Grafice** — tendința zilnică a costurilor, ponderea furnizorilor (diagramă circulară),
-  principalii furnizori, principalele modele, costul per cheie API, costul per cont, tiparul
-  săptămânal de utilizare și o hartă termică a activității.
-- **Export** — descărcarea intervalului curent în format **CSV** sau **JSON** (butoanele apar
-  după ce există date cu un cost diferit de zero).
+- **Cheltuiți plăci** — cheltuieli estimate pentru _Azi (1d)_, _7d_, _30d_ și fereastra selectată. Selector de interval: `7d`, `30d`, `90d`, `all`.
+- **Valori pentru titlu** Solicitări — în fereastră, furnizori activi, modele active, cost mediu pe cerere.
+- **Cost Explorer** — un tabel sortable/filterable grupat după** furnizor** ,** model** ,**API** ,** cont** , sau** nivelul de servicii** , cu cost, solicitări, jetoane, cost/request mediu și procentaj din total.
+- **Utilizarea jetoanelor** — tokens total / intrare / ieșire și raportul de intrare: ieșire.
+- **Eficiență de rutare** numărul de rezervă —, rata de rezervă și acoperirea modelului solicitat.
+- **Prognoza lunara** — cheltuielile din această lună până acum, plus media zilnică recentă pentru fiecare zi rămasă din lună.
+- **Comparația perioadei** — % modificare între prima și a doua jumătate a ferestrei.
+- **Diagrame** Tendința zilnică a costurilor —, cota furnizorului (plăcintă), furnizorii de top, modelele de top, costul după cheia API, costul după cont, modelul de utilizare săptămânal și o hartă termică a activității.
+- **Export** — descărca fereastra curentă ca**CSV** sau**JSON** (butoanele apar odată ce există date de cost non-zero).
 
-Atunci când nu există trafic tarifat, rândurile afișează eticheta „Moștenit / Gratuit” în
-loc de `$0`, reflectând modelul instrumentului de monitorizare a economiilor.
+Când nu există trafic cu preț, rândurile sunt afișate ca etichetă „Moștenire / Gratuită” în loc de `$0`, reflectând modelul de urmărire a economiilor.
 
-### Subpagini asociate secțiunii Costuri
+### Sub-pagini Costuri aferente
 
-Zona Costuri găzduiește, de asemenea (toate sub `/dashboard/costs/`):
+Zona Costuri găzduiește și (toate sub `/dashboard/costs/`):
 
-- **Tarifare** (`/dashboard/costs/pricing`) — vizualizarea și înlocuirea prețurilor per model
-  (afișează fila comună Tarifare).
-- **Buget** (`/dashboard/costs/budget`) — stabilirea limitelor de cheltuieli per domeniu
-  (afișează fila comună Buget).
-- **Partajarea cotei** (`/dashboard/costs/quota-share`) — grupuri cu cote partajate și
-  vizualizări ale ratei de consum.
+- **Prețuri** (`/dashboard/costs/pricing`) — vedeți și înlocuiți prețurile pe model (afișează fila Prețuri comună).
+- **Buget** (`/dashboard/costs/budget`) — setează limitele de cheltuieli pe sfera de aplicare (afișează fila Buget comun).
+- **Cota de cotă** (`/dashboard/costs/quota-share`) — piscine cu cotă partajată și vizualizări ale ratei de ardere.
 
 ---
 
@@ -223,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Coloane: grup, solicitări, simboluri in/out, cost (USD) și % din total. O linie total mare este tipărită la sfârșit (suprimată cu `--quiet` sau `--output json`).
@@ -232,10 +213,10 @@ Coloane: grup, solicitări, simboluri in/out, cost (USD) și % din total. O lini
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -256,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` citește `GET /api/pricing/defaults`. Pentru a edita prețurile individuale ale modelului, utilizați** Prețuri** pagina tabloului de bord sau `PATCH /api/pricing`.

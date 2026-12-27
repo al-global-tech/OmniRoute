@@ -119,43 +119,29 @@ Nikakva povijesna naknada speech/image nije izmišljena ili zatrpana. Naplata da
 
 ## Nadzorna ploča: stranica Troškovi
 
-Stranica **Troškovi** nalazi se na `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Njezin je glavni prikaz kartica **Pregled troškova**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-koja sve podatke učitava putem `GET /api/usage/analytics`.
+The** Troškovi** stranica živi na `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Njegov glavni pogled je** Pregled troškova** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), koji učitava sve iz `GET /api/usage/analytics`.
 
-Što prikazuje:
+Što pokazuje:
 
-- **Kartice potrošnje** — procijenjena potrošnja za _Danas (1d)_, _7d_, _30d_ i odabrano
-  razdoblje. Odabir raspona: `7d`, `30d`, `90d`, `all`.
-- **Glavne metrike** — zahtjevi u razdoblju, aktivni pružatelji, aktivni modeli, prosječni
-  trošak po zahtjevu.
-- **Istraživač troškova** — tablica s mogućnošću sortiranja i filtriranja, grupirana prema **pružatelju**, **modelu**,
-  **API ključu**, **računu** ili **razini usluge**, s troškom, zahtjevima, tokenima, prosječnim
-  troškom po zahtjevu i postotnim udjelom u ukupnom iznosu.
-- **Upotreba tokena** — ukupan broj / ulazni / izlazni tokeni i omjer ulaznih i izlaznih tokena.
-- **Učinkovitost usmjeravanja** — broj prebacivanja na rezervnu opciju, stopa prebacivanja i pokrivenost zatraženog modela.
-- **Mjesečna prognoza** — predviđa potrošnju do kraja mjeseca na temelju nedavnog dnevnog prosjeka.
-- **Usporedba razdoblja** — postotna promjena između prve i druge polovice razdoblja.
-- **Grafikoni** — dnevni trend troškova, udio pružatelja (kružni grafikon), vodeći pružatelji, vodeći modeli, trošak
-  po API ključu, trošak po računu, tjedni obrazac upotrebe i toplinska karta aktivnosti.
-- **Izvoz** — preuzimanje trenutačnog razdoblja kao **CSV** ili **JSON** (gumbi se prikazuju
-  kada postoje podaci s troškom većim od nule).
+- **Potrošite pločice** — procijenjena potrošnja za _Danas (1d)_, _7d_, _30d_ i odabrani prozor. Izbornik raspona: `7d`, `30d`, `90d`, `all`.
+- **Mjerni podaci naslova** — zahtjevi u prozoru, aktivni pružatelji usluga, aktivni modeli, prosječna cijena po zahtjevu.
+- **Cost Explorer** — sortable/filterable tablica grupirana po** davatelj usluga** ,** model** ,** ključ API** ,** račun** , ili** razina usluge** , s cijenom, zahtjevima, tokenima, prosječnim cost/request i udjelom u ukupnom postotku.
+- **Upotreba tokena** — ukupni/input/output tokeni i omjer input:output.
+- **Učinkovitost usmjeravanja** — rezervni broj, stopa povrata i pokrivenost traženog modela.
+- **Mjesečna prognoza** — dosadašnja potrošnja ovog mjeseca, plus nedavni dnevni prosjek za svaki preostali dan u mjesecu.
+- **Usporedba razdoblja** — % promjena između prve i druge polovice prozora.
+- **Karte** dnevni trend troškova —, udio pružatelja (kolač), najbolji pružatelji usluga, vrhunski modeli, trošak po API ključu, trošak po računu, tjedni obrazac korištenja i toplinska karta aktivnosti.
+- **Izvoz** — preuzeti trenutni prozor kao**CSV** ili**JSON** (gumbi se pojavljuju kada postoje podaci o troškovima različiti od nule).
 
-Kada nema tarifiranog prometa, retci se prikazuju s oznakom „Naslijeđeno / Besplatno” umjesto `$0`,
-u skladu s modelom praćenja ušteda.
+Kada nema prometa s cijenom, reci se prikazuju kao oznaka "Naslijeđeno/besplatno" umjesto `$0`, odražavajući model praćenja štednje.
 
-### Povezane podstranice Troškova
+### Podstranice Povezani troškovi
 
-Područje Troškovi također sadržava sljedeće stranice (sve pod `/dashboard/costs/`):
+Područje Troškovi također sadrži (sve pod `/dashboard/costs/`):
 
-- **Cijene** (`/dashboard/costs/pricing`) — pregled i nadjačavanje cijena po modelu (prikazuje
-  zajedničku karticu Cijene).
-- **Proračun** (`/dashboard/costs/budget`) — postavljanje ograničenja potrošnje po opsegu (prikazuje zajedničku
-  karticu Proračun).
-- **Dijeljenje kvote** (`/dashboard/costs/quota-share`) — skupovi dijeljenih kvota i prikazi
-  stope potrošnje.
+- **Cijene** (`/dashboard/costs/pricing`) — pregled i nadjačavanje cijena po modelu (renderira dijeljenu karticu Cijene).
+- **Proračun** (`/dashboard/costs/budget`) — postavlja ograničenja potrošnje po opsegu (renderira karticu dijeljenog proračuna).
+- **Dijeljenje kvote** (`/dashboard/costs/quota-share`) — zajednički skupovi kvota i pregledi stope sagorijevanja.
 
 ---
 
@@ -219,7 +205,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Stupci: grupa, zahtjevi, tokeni in/out, trošak (USD) i % od ukupnog broja. Ukupna linija ispisuje se na kraju (prigušena sa `--quiet` ili `--output json`).
@@ -228,10 +214,10 @@ Stupci: grupa, zahtjevi, tokeni in/out, trošak (USD) i % od ukupnog broja. Ukup
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -252,7 +238,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` se čita `GET /api/pricing/defaults`. Za uređivanje cijena pojedinačnih modela umjesto toga upotrijebite** Cijene** stranica nadzorne ploče ili `PATCH /api/pricing`.

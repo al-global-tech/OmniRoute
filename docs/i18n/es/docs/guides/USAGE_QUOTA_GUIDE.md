@@ -382,7 +382,7 @@ La retención del historial de uso se configura a través de la Configuración d
 
 De forma predeterminada, el historial de uso se conserva durante** 90 dias** .
 
-Las instantáneas de las cuotas de los proveedores se barren por separado, con un límite incorporado de 90 días. Un valor guardado lo reemplaza:** Instantáneas de cuota (días)** en la Configuración de la base de datos acepta de 1 a 365, y `retention.quotaSnapshots` en API acepta de 1 a 3650. Cualquier guardado en esa página del panel también almacena el valor que se muestra en el campo.
+Las instantáneas de las cuotas de los proveedores se barren por separado, con un límite incorporado de 90 días. Un valor guardado lo reemplaza:** Instantáneas de cuota (días)** en la Configuración de la base de datos acepta de 1 a 365, y `retention.quotaSnapshots` en API acepta de 1 a 3650. Guardar la configuración de la base de datos en el panel también almacena el valor que se muestra en ese campo.
 
 ### Limpieza
 
@@ -390,7 +390,7 @@ Los registros antiguos son limpiados por `src/lib/db/cleanup.ts`:
 
 - Activado por el proceso cron en segundo plano
 - Elimina registros de `usage_history` anteriores a la configuración de retención `usageHistory` configurada
-- Mantiene las filas, un límite USD semanal por clave o un límite de token input/output aún cuentan, incluso cuando la configuración de retención es más corta que la ventana de ese límite.
+- Mantiene las filas, un límite USD semanal por clave o un límite de token input/output aún cuenta, incluso cuando la configuración de retención es más corta que la ventana de ese límite.
 
 ### Estimación de almacenamiento
 

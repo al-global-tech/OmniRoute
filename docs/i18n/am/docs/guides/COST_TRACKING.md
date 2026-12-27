@@ -110,45 +110,31 @@ OmniRoute የቶክን ብዛቶችን በሞዴሉ የዋጋ ተመኖች በ�
 
 ---
 
-## ዳሽቦርድ፦ የወጪዎች ገጽ
+## ዳሽቦርድ፡ የወጪዎች ገጽ
 
-የ**ወጪዎች** ገጽ በ`/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`) ይገኛል።
-ዋናው እይታው **የወጪ አጠቃላይ እይታ** ትር
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`) ሲሆን፣
-ሁሉንም ውሂብ ከ`GET /api/usage/analytics` ይጭናል።
+የ** ወጪዎች** ገጽ በ `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`) ይኖራል። የእሱ ዋና እይታ ነው** ወጪ አጠቃላይ እይታ** ትር (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`)፣ ሁሉንም ነገር ከ `GET /api/usage/analytics` የሚጭን ነው።
 
-የሚያሳያቸው፦
+የሚያሳየው፡-
 
-- **የወጪ ሰድሮች** — ለ_ዛሬ (1d)_፣ _7d_፣ _30d_ እና ለተመረጠው
-  የጊዜ መስኮት የተገመተ ወጪ። የክልል መራጭ፦ `7d`፣ `30d`፣ `90d`፣ `all`።
-- **ዋና መለኪያዎች** — በጊዜ መስኮቱ ውስጥ ያሉ ጥያቄዎች፣ ንቁ አቅራቢዎች፣ ንቁ ሞዴሎች እና አማካይ
-  የአንድ ጥያቄ ወጪ።
-- **የወጪ ማሰሻ** — በ**አቅራቢ**፣ **ሞዴል**፣
-  **API ቁልፍ**፣ **መለያ** ወይም **የአገልግሎት ደረጃ** የተመደበ፣ ሊደረደርና ሊጣራ የሚችል ሰንጠረዥ፤ ወጪ፣ ጥያቄዎች፣ ቶከኖች፣ አማካይ
-  የአንድ ጥያቄ ወጪ እና ከጠቅላላው ያለውን ድርሻ % ያካትታል።
-- **የቶከን አጠቃቀም** — ጠቅላላ / ግቤት / ውጤት ቶከኖች እና የግቤት:ውጤት ምጥጥን።
-- **የማስተላለፊያ ቅልጥፍና** — የመጠባበቂያ ሽግግር ብዛት፣ የመጠባበቂያ ሽግግር መጠን እና የተጠየቀው ሞዴል ሽፋን።
-- **ወርሃዊ ትንበያ** — ከቅርብ ጊዜው ዕለታዊ አማካይ በመነሳት የወሩ መጨረሻ ወጪን ይተነብያል።
-- **የወቅቶች ንጽጽር** — በጊዜ መስኮቱ የመጀመሪያ እና ሁለተኛ አጋማሽ መካከል ያለው የ% ለውጥ።
-- **ገበታዎች** — ዕለታዊ የወጪ አዝማሚያ፣ የአቅራቢ ድርሻ (ክብ ገበታ)፣ ከፍተኛ አቅራቢዎች፣ ከፍተኛ ሞዴሎች፣ ወጪ
-  በAPI ቁልፍ፣ ወጪ በመለያ፣ ሳምንታዊ የአጠቃቀም ንድፍ እና የእንቅስቃሴ ሙቀት ካርታ።
-- **ወደ ውጭ መላክ** — የአሁኑን የጊዜ መስኮት እንደ **CSV** ወይም **JSON** ያውርዱ (አዝራሮቹ
-  የወጪ ውሂቡ ከዜሮ በላይ ሲሆን ይታያሉ)።
+- **ሰቆች አሳልፉ** — ለ _ዛሬ (1መ)_፣ _7d_፣ _30d_ እና ለተመረጠው መስኮት ያወጣል። ክልል መራጭ `7d`, `30d`, `90d`, `all`.
+- **የርእስ ዜና መለኪያዎች** — ጥያቄዎች በመስኮት፣ ንቁ አቅራቢዎች፣ ንቁ ሞዴሎች፣ በጥያቄ አማካይ ዋጋ።
+- **ወጪ አሳሽ** — a sortable/filterable ሠንጠረዥ በ ተመድቦ** አቅራቢ** ,** ሞዴል** ,**API ቁልፍ** ,** መለያ** , ወይም** የአገልግሎት ደረጃ** ከወጪ፣ ጥያቄዎች፣ ማስመሰያዎች፣ አማካኝ cost/request እና አጠቃላይ % ድርሻ።
+- **የማስመሰያ አጠቃቀም** — ጠቅላላ / ግብዓት / ውፅዓት ቶከኖች እና ግቤት: የውጤት ጥምርታ.
+- **የማዞሪያ ቅልጥፍና** — የመውደቅ ብዛት፣ የመመለሻ መጠን እና የተጠየቀው ሞዴል ሽፋን።
+- **ወርሃዊ ትንበያ** — እስካሁን ያለው የዚህ ወር ወጪ እና በወሩ ውስጥ የቀረው ለእያንዳንዱ ቀን የቅርብ ጊዜ አማካይ አማካይ።
+- **የጊዜ ንጽጽር** — % በመስኮቱ የመጀመሪያ እና ሁለተኛ አጋማሽ መካከል ለውጥ።
+- **ገበታዎች** — ዕለታዊ የወጪ አዝማሚያ፣ የአቅራቢ ድርሻ (ፓይ)፣ ከፍተኛ አቅራቢዎች፣ ከፍተኛ ሞዴሎች፣ ወጪ በ API ቁልፍ፣ ወጪ በሂሳብ፣ ሳምንታዊ የአጠቃቀም ጥለት እና የእንቅስቃሴ ሙቀት ካርታ።
+- **ወደ ውጪ ላክ** — አሁን ያለውን መስኮት እንደ አውርድ**CSV** ወይም**JSON** (አዝራሮቹ ዜሮ ያልሆነ የወጪ መረጃ ካለ በኋላ ይታያሉ)።
 
-ዋጋ የተመደበለት ትራፊክ በማይኖርበት ጊዜ፣ ረድፎቹ `$0` ከማሳየት ይልቅ "የቆየ / ነፃ" መለያን ያሳያሉ፤
-ይህም የቁጠባ መከታተያውን ሞዴል ያንጸባርቃል።
+ምንም ዋጋ ያለው ትራፊክ በማይኖርበት ጊዜ ረድፎች የቁጠባ መከታተያ ሞዴልን የሚያንፀባርቁ ከ `$0` ይልቅ እንደ "ሌጋሲ / ነፃ" መለያ ይሰጣሉ።
 
-### ተዛማጅ የወጪዎች ንዑስ ገጾች
+### ተዛማጅ ወጪዎች ንዑስ ገጾች
 
-የወጪዎች ክፍል የሚከተሉትንም ያካትታል (ሁሉም በ`/dashboard/costs/` ስር ናቸው)፦
+የወጪዎች አካባቢም ያስተናግዳል (ሁሉም በ `/dashboard/costs/` ስር)
 
-- **ዋጋ አወጣጥ** (`/dashboard/costs/pricing`) — የእያንዳንዱን ሞዴል ዋጋ ይመልከቱ እና ይሻሩ (የጋራውን
-  የዋጋ አወጣጥ ትር ያሳያል)።
-- **በጀት** (`/dashboard/costs/budget`) — ለእያንዳንዱ ወሰን የወጪ ገደቦችን ያዘጋጁ (የጋራውን
-  የበጀት ትር ያሳያል)።
-- **የኮታ ድርሻ** (`/dashboard/costs/quota-share`) — የጋራ ኮታ ስብስቦች እና የፍጆታ ፍጥነት
-  እይታዎች።
+- **የዋጋ አሰጣጥ** (`/dashboard/costs/pricing`) — እይታ እና የአንድ ሞዴል ዋጋዎችን መሻር (የተጋራውን የዋጋ አሰጣጥ ትርን ያሳያል)።
+- **በጀት** (`/dashboard/costs/budget`) — በእያንዳንዱ ወሰን የወጪ ገደቦችን አዘጋጅቷል (የተጋራውን የበጀት ትርን ያቀርባል)።
+- **ኮታ አጋራ** (`/dashboard/costs/quota-share`) — የጋራ-ኮታ ገንዳዎች እና የተቃጠለ-ተመን እይታዎች።
 
 ---
 
@@ -212,7 +198,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 አምዶች፡ ቡድን፣ ጥያቄዎች፣ ማስመሰያዎች in/out፣ ወጪ (USD) እና % ከጠቅላላ። አንድ ግራንድ ድምር መስመር መጨረሻ ላይ ታትሟል (በ `--quiet` ወይም `--output json` የታፈነ)።
@@ -221,10 +207,10 @@ omniroute cost --api-key <key> --limit 50
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -245,7 +231,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` ያነባል `GET /api/pricing/defaults`. በምትኩ የሞዴል ዋጋዎችን ለማርትዕ፣ ይጠቀሙ** የዋጋ አሰጣጥ** ዳሽቦርድ ገጽ ወይም `PATCH /api/pricing`.

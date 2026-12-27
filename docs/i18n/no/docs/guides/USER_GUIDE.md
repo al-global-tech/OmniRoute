@@ -769,7 +769,7 @@ Disse tastene går i en tilkoblings `providerSpecificData` (for eksempel via `PU
 
 - `toolNameMaxLength` (heltall, 1–1024) — for OpenAI chat-format-kompatible tilkoblinger hvis gateway avviser lange verktøynavn. Lengre navn sendes som korte aliaser og gjenopprettes i svaret. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go og Muse Code aliaser allerede over 64 tegn uten innstillinger. En tilkoblingsverdi erstatter Azure OpenAI / Azure AI Foundry-standarden (en Azure-tilkobling bak en strengere gateway) og setter grensen for en tilpasset kompatibel node; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go og Muse Code beholder sin registergrense og ignorerer den.
 - `quotaEndpoint` — gatewayens quota/credits endepunkt, les for dashboard-kvotestripen og kvotebevisst ruting. Fungerer på både OpenAI- og Anthropic-kompatible tilkoblinger; den fullstendige formen er dokumentert i `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: sett den til `"openai-format"` for å beholde klientens `cache_control` markører i OpenAI-formatforespørsler, for oppstrøms som aksepterer dem, for eksempel LiteLLM eller Anthropic-kompatible proxyer. Den er av som standard. OpenAI-kompatible tilkoblinger har det også i dashbordet, som** Gjennomføring av bufferkontroll** i dialogboksene Legg til og Rediger tilkobling. Det alternativet er ikke nok alene. Med** Klientbufferkontroll** på automatisk (standard) beholdes markører kun for Claude -kodeforespørsler, og bare når tilkoblingen også setter `cache.supportsPromptCaching` til `true`, som i eksemplet nedenfor. For å beholde dem for hver klient, velg** Bevar alltid** i stedet. `PUT` erstatter hele `cache` objektet, så send begge nøklene.
+- `cache.cacheControlPassthrough`: sett den til `"openai-format"` for å beholde klientens `cache_control` markører i OpenAI-formatforespørsler, for oppstrøms som aksepterer dem, for eksempel LiteLLM eller Anthropic-kompatible proxyer. Den er av som standard. OpenAI-kompatible tilkoblinger har det også i dashbordet, som** Gjennomføring av bufferkontroll** i dialogboksene Legg til og Rediger tilkobling. Det alternativet er ikke nok alene. Med** Klientbufferkontroll** på automatisk (standard) beholdes markører kun for Claude -kodeforespørsler, og bare når tilkoblingen også setter `cache.supportsPromptCaching` til `true`, som i eksemplet nedenfor. For å beholde dem for hver klient, la passthrough-en være på og sett** Klientbufferkontroll** til** Bevar alltid** . `PUT` erstatter hele `cache` objektet, så send begge nøklene.
 
 ```json
 {
@@ -966,7 +966,7 @@ Her er eksempler på mønstre for å kombinere flere leverandører og ruting mel
 
 #### 1. Coding Agent Combo: High-End Reasoning med Cost/Speed Fallback
 
-Ideell for kodingsmidler (OpenCode, Claude Code, Cursor, Cline). Ruter innledningsvis til frontier resonneringsmodeller, faller tilbake til raske kodingsmodeller på kvotebruk eller feil.
+Ideell for kodingsmidler (OpenCode, Claude Code, Cursor, Cline). Ruter i utgangspunktet til grenseresonneringsmodeller, faller tilbake til raske kodingsmodeller på kvotebruk eller feil.
 
 - **Dashbord** : Combos → Ny Combo → Navn: `agent-coding` → Strategi: `Priority`
 - **Modeller** :
@@ -1011,7 +1011,7 @@ omniroute combo create free-stack \
 
 Sammenkobling av spesialiserte visjonsmodeller med høyhastighets tekstgenerering for arbeidsflyter som involverer bildeforståelse og kodegenerering.
 
-- **Mønster** : En `Priority` kombinasjon som viser synskompatible modeller først og en text/code modell med høy ytelse sist.
+- **Mønster** : En `Priority` kombinasjon som viser synskompatible modeller først og en høykapasitets text/code modell sist.
 - **Modeller** :
   1. `gemini/gemini-2.5-pro` (sterk image/multimodal forståelse)
   2. `openai/gpt-4o` (Balansert syn og verktøybruk)
@@ -1032,7 +1032,7 @@ OmniRoute implementerer motstandskraft på leverandørnivå med fem komponenter:
 
 2. **Tilkobling Nedkjøling** — Per-auth-type konfigurasjon for en enkelt tilkobling etter feil som kan prøves på nytt:
    - **Base Nedkjøling** — Standard nedkjølingsvindu for oppstrømsfeil som kan prøves på nytt
-   - **Bruk oppstrøms prøvetips** — respekterer autoritative `Retry-After` eller tilbakestill hint når det er gitt
+   - **Bruk oppstrøms prøvetips** — respekterer autoritative `Retry-After` eller tilbakestill hint når gitt
    - **Max Backoff Steps** — Maksimalt eksponentielt backoff-nivå for gjentatte feil
 3. **Leverandørs strømbryter** — Sporer ende-til-ende-leverandørfeil, merker en leverandør som er degradert ved den konfigurerte advarselsterskelen, og åpner bryteren når den konfigurerte feilterskelen er nådd:
    - **Degraderingsterskel** — Konsekutive leverandørfeil før du går inn i `DEGRADED`
@@ -1051,7 +1051,7 @@ OmniRoute implementerer motstandskraft på leverandørnivå med fem komponenter:
 
 5. **Rate Limit Auto-deteksjon** — Når oppstrømsleverandører returnerer eksplisitte ventevinduer, overstyrer disse hintene nedkjølingen av lokal tilkobling når innstillingen er aktivert.
 
-**Pro tips:** Bruk** Helse** side for å inspisere og tilbakestille live-leverandørbrytere etter et strømbrudd. Resilience-siden endrer kun konfigurasjon.
+**Pro tips:** Bruk** Helse** side for å inspisere og tilbakestille live leverandørbrytere etter et strømbrudd. Resilience-siden endrer kun konfigurasjon.
 
 ---
 
@@ -1095,15 +1095,15 @@ Innstillingssiden er organisert i** 7 faner** for enkel navigering:
 
 | Tab           | Innhold                                                                                                                                                        |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **General**   | Systemlagringsverktøy, standard oppførsel, synlighet for endepunkttunnel                                                                                       |
+| **General**   | Systemlagringsverktøy, standard oppførsel, Synlighet for endepunkttunnel                                                                                       |
 | **Utseende**  | Temakontroller (light/dark/system), sidefeltsynlighet, panelbrytere for Cloudflare/Tailscale/ngrok -tunnelkort                                                 |
 | **AI**        | Tenkebudsjett (passthrough / auto-strip / tilpasset / adaptiv — se [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), global systemmelding, prompt cache-statistikk |
 | **Sikkerhet** | Login/Password innstillinger, IP tilgangskontroll, API auth for `/models`, leverandørblokkering, prompt-injeksjonsvakt                                         |
 | **Ruting**    | Global rutingstrategi (Fill First / Round Robin / P2C / Random / Minst brukt / Cost Optimized), jokertegnmodellaliaser, reservekjeder, kombinasjonsstandarder  |
-| **Spenst**    | Forespørselskø, tilkoblingsnedkjøling, leverandørbryterkonfigurasjon og vent-på-nedkjølingsatferd                                                              |
+| **Spenst**    | Forespørselskø, tilkoblingsnedkjøling, konfigurasjon for leverandørbryter og oppførsel for vente-på-nedkjøling                                                 |
 | **Avansert**  | Global proxy-konfigurasjon (HTTP/SOCKS5), proxy-overstyringer per leverandør                                                                                   |
 
-Generelt dupliserer ikke lenger skrivebeskyttet logging og cache-notater. Databaseoppbevaring og optimaliseringsinnstillinger opprettholdes gjennom `/api/settings/database`; manuell cache-tømming bruker `DELETE /api/cache`. Requests for forespørsel og proxy-logger kontrolleres av `CALL_LOGS_TABLE_MAX_ROWS` og `PROXY_LOGS_TABLE_MAX_ROWS`.
+Generelt dupliserer ikke lenger skrivebeskyttet logging og cache-notater. Databaseoppbevaring og optimaliseringsinnstillinger opprettholdes gjennom `/api/settings/database`; manuell cache-tømming bruker `DELETE /api/cache`. Requests for Request and proxy log row caps kontrolleres av `CALL_LOGS_TABLE_MAX_ROWS` og `PROXY_LOGS_TABLE_MAX_ROWS`.
 
 ---
 
@@ -1143,10 +1143,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` er den opprinnelige Deepgram-ruten og trenger en Deepgram API -nøkkel. Hvis bare OpenRouter er konfigurert, bruk `openrouter/deepgram/nova-3`.
+Prefikset velger leverandøren. Når den leverandøren ikke har noen nøkkel, går forespørselen til den første tilkoblede leverandøren som viser den samme modellen, så `deepgram/nova-3` går gjennom OpenRouter hvis bare OpenRouter har en nøkkel.
 
 **Tale-til-tekst (transkripsjon)** leverandører:
 
@@ -1207,7 +1207,7 @@ Tilgang via** Dashboard → Health** . Sanntids systemhelseoversikt med 6 kort:
 | Kort                  | Hva den viser                                                  |
 | --------------------- | -------------------------------------------------------------- |
 | **Systemstatus**      | Oppetid, versjon, minnebruk, datakatalog                       |
-| **Leverandørhelse**   | Global leverandørs strømbryter kjøretidstilstand               |
+| **Leverandørhelse**   | Global leverandør strømbryter kjøretidstilstand                |
 | **Satsgrenser**       | Aktive tilkoblingsnedkjølinger per konto med gjenværende tid   |
 | **Aktive lockouter**  | Aktive lockouter med modellomfang og midlertidige utelukkelser |
 | **Signaturbuffer**    | Dedupliseringsbufferstatistikk (aktive nøkler, trefffrekvens)  |
@@ -1248,19 +1248,19 @@ Den automatiske ruteren er fullstendig beskrevet i [AUTO-COMBO.md](../routing/AU
 
 ---
 
-## 🔌 MCP- og A2A-integrasjon
+## 🔌 MCP & A2A integrasjon
 
-OmniRoute er både en **MCP-server** (Model Context Protocol) og en **A2A-server** (Agent-to-Agent JSON-RPC 2.0). Alle MCP-kompatible IDE-er eller agentverter kan kalle OmniRoute-verktøy direkte — uten behov for en ekstra wrapper.
+OmniRoute er både en**MCP server** (Model Context Protocol) og en**A2A server** (Agent-to-Agent JSON-RPC 2.0). Enhver MCP-kompatibel IDE eller agentvert kan ringe OmniRoute verktøy direkte — uten ekstra innpakning nødvendig.
 
-### MCP-transporter
+### MCP transporterer
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **Strømmebar HTTP**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (for IDE-tillegg som foretrekker stdio)
+- **Streambar HTTP** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (for IDE plugins som foretrekker stdio)
 
 ### Koble til Claude Desktop
 
-Rediger `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) eller tilsvarende fil på Windows/Linux:
+Rediger `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) eller tilsvarende på Windows/Linux:
 
 ```json
 {
@@ -1273,13 +1273,13 @@ Rediger `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS
 }
 ```
 
-### Koble til Cursor / Continue / VS Code MCP
+### Koble til Cursor / Fortsett / VS Kode MCP
 
-Bruk SSE-URL-en `http://localhost:20128/api/mcp/sse` og en Bearer API-nøkkel generert i **Kontrollpanel → API-nøkler**.
+Bruk SSE URL `http://localhost:20128/api/mcp/sse` og en bærer API nøkkel generert i** Dashboard → API Taster** .
 
-### Tilgangsområder
+### Omfang
 
-MCP definerer for øyeblikket 32 navngitte tilgangsområder. Hver Bearer-nøkkel kan begrenses til bestemte tilgangsområder — se [MCP-SERVER.md](../frameworks/MCP-SERVER.md) for den autoritative oversikten over tilgangsområder og verktøy, og [A2A-SERVER.md](../frameworks/A2A-SERVER.md) for JSON-RPC-skjemaet.
+MCP definerer navngitte omfang. Hver bærernøkkel kan begrenses til spesifikke omfang — se [MCP-SERVER.md](../frameworks/MCP-SERVER.md) for autoritativt omfang og verktøyinventar og [A2A-SERVER.md](../frameworks/A2A-SERVER.md) for JSON-RPC-skjemaet.
 
 ---
 

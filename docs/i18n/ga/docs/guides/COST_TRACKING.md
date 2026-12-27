@@ -118,43 +118,29 @@ Ní dhéantar aon mhuirear speech/image stairiúil a chumadh ná a aislíonadh. 
 
 ## Deais: an leathanach Costais
 
-Tá an leathanach **Costais** suite ag `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Is é an cluaisín **Forbhreathnú Costais** a phríomhamharc
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-a lódálann gach rud ó `GET /api/usage/analytics`.
+Tá an** Costais** Tá cónaí ar an leathanach ag `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Is é an príomh-amharc atá aige ná an** Forbhreathnú Costas** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), a luchtaíonn gach rud ó `GET /api/usage/analytics`.
 
-An méid a thaispeánann sé:
+Cad a thaispeánann sé:
 
-- **Tíleanna caiteachais** — caiteachas measta don _Lá Inniu (1d)_, _7d_, _30d_, agus don
-  tréimhse roghnaithe. Roghnóir raoin: `7d`, `30d`, `90d`, `all`.
-- **Príomhmhéadrachtaí** — iarratais sa tréimhse, soláthraithe gníomhacha, samhlacha gníomhacha, meánchostas
-  in aghaidh an iarratais.
-- **Taiscéalaí Costais** — tábla insórtáilte/in-scagtha grúpáilte de réir **soláthraí**, **samhla**,
-  **eochair API**, **cuntais**, nó **sraith seirbhíse**, le costas, iarratais, comharthaí, meánchostas
-  in aghaidh an iarratais, agus céatadán den iomlán.
-- **Úsáid comharthaí** — comharthaí iomlána / ionchuir / aschuir agus cóimheas ionchuir:aschuir.
-- **Éifeachtúlacht ródaithe** — líon na gcúltorthaí, ráta cúltorthaí, agus cumhdach na samhla iarrtha.
-- **Réamhaisnéis mhíosúil** — teilgeann sé caiteachas dheireadh na míosa ón meán laethúil le déanaí.
-- **Comparáid tréimhsí** — athrú % idir an chéad leath agus an dara leath den tréimhse.
-- **Cairteacha** — treocht costais laethúil, sciar soláthraithe (píchairt), príomhsholáthraithe, príomhshamhlacha, costas
-  de réir eochair API, costas de réir cuntais, patrún úsáide seachtainiúil, agus teasléarscáil gníomhaíochta.
-- **Easpórtáil** — íoslódáil an tréimhse reatha mar **CSV** nó **JSON** (taispeántar na cnaipí
-  nuair a bhíonn sonraí costais neamh-nialasacha ann).
+- **Caith tíleanna** — caiteachas measta do _Inniu (1d)_, _7d_, _30d_, agus an fhuinneog roghnaithe. Roghnóir raoin: `7d`, `30d`, `90d`, `all`.
+- **Méadracht ceannlíne** iarratais — i bhfuinneog, soláthraithe gníomhacha, samhlacha gníomhacha, meánchostas in aghaidh an iarratais.
+- **Taiscéalaí Costas** tábla — a sortable/filterable grúpáilte de réir** soláthraí** ,** samhail** ,**API eochair** ,** cuntas** , nó** sraith seirbhíse** , le costas, iarratais, comharthaí, meánlíon cost/request, agus sciar-de-iomlán %.
+- **Úsáid comhartha** — iomlán / ionchuir / comharthaí aschuir agus cóimheas ionchuir:aschuir.
+- **Éifeachtúlacht ródaithe** — comhaireamh cúltais, ráta cúltais, agus clúdach samhail-iarrtha.
+- **Réamhaisnéis mhíosúil** — caiteachas na míosa seo go dtí seo, móide an meán laethúil le déanaí do gach lá fágtha sa mhí.
+- **Comparáid tréimhse** — % athrú idir an chéad leath agus an dara leath den fhuinneog.
+- **Cairteacha** treocht costais laethúil —, sciar an tsoláthraí (pie), soláthraithe barr, samhlacha barr, costas de réir eochair API, costas de réir cuntais, patrún úsáide seachtainiúil, agus léarscáil teasa gníomhaíochta.
+- **Easpórtáil** Íosluchtaigh — an fhuinneog reatha mar**CSV** nó**JSON** (tá na cnaipí le feiceáil nuair a bhíonn sonraí costais neamh-nialasacha).
 
-Nuair nach mbíonn aon trácht praghsáilte ann, taispeántar lipéad "Oidhreachta / Saor in Aisce" i rónna seachas `$0`,
-ag léiriú shamhail an rianaitheora coigiltis.
+Nuair nach mbíonn aon trácht ar phraghas, cuireann sraitheanna lipéad "Oidhreacht / Saor in Aisce" in ionad `$0`, rud a léiríonn an tsamhail rianaithe coigiltis.
 
-### Fo-leathanaigh ghaolmhara Costais
+### Fo-leathanaigh Costais Ghaolmhara
 
-Tá siad seo a leanas le fáil freisin sa limistéar Costais (iad uile faoi `/dashboard/costs/`):
+Tá an limistéar Costas ina hóstach freisin (ar fad faoi `/dashboard/costs/`):
 
-- **Praghsáil** (`/dashboard/costs/pricing`) — féach ar phraghsanna in aghaidh na samhla agus sáraigh iad (rindreálann sé
-  an cluaisín comhroinnte Praghsála).
-- **Buiséad** (`/dashboard/costs/budget`) — socraigh teorainneacha caiteachais de réir scóipe (rindreálann sé an cluaisín comhroinnte
-  Buiséid).
-- **Comhroinnt Cuóta** (`/dashboard/costs/quota-share`) — linnte cuóta chomhroinnte agus amhairc ar
-  ráta ídithe.
+- **Praghsáil** (`/dashboard/costs/pricing`) amharc ar — agus sáraíonn sé praghsanna in aghaidh an mhúnla (rud a fhágann go bhfuil an táb Praghsála roinnte).
+- **Buiséad** (`/dashboard/costs/budget`) — leagtha síos in aghaidh an scóip teorainneacha caiteachais (rinneadh cluaisín an Bhuiséid roinnte).
+- **Comhroinn Chuóta** (`/dashboard/costs/quota-share`) — linnte cuóta roinnte agus radhairc ráta dóite.
 
 ---
 
@@ -218,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Colúin: grúpa, iarratais, comharthaí in/out, costas (USD), agus % den iomlán. Clóitear líne mhór iomlán ag an deireadh (faoi chois le `--quiet` nó `--output json`).
@@ -227,10 +213,10 @@ Colúin: grúpa, iarratais, comharthaí in/out, costas (USD), agus % den iomlán
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -251,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > léann `pricing defaults show` `GET /api/pricing/defaults`. Chun praghsanna samhlacha aonair a chur in eagar ina ionad sin, bain úsáid as an** Praghsáil** leathanach deais nó `PATCH /api/pricing`.

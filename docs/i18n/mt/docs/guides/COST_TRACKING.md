@@ -115,44 +115,29 @@ Ebda charge speech/image storika hija ivvintata jew backfilled. Il-kontijiet tal
 
 ## Dashboard: il-paġna tal-Ispejjeż
 
-Il-paġna **Spejjeż** tinsab f’`/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Il-veduta ewlenija tagħha hija t-tab **Ħarsa Ġenerali lejn l-Ispejjeż**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-li ttella’ kollox minn `GET /api/usage/analytics`.
+Il-** Spejjeż** paġna tgħix fiz- `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). L-opinjoni ewlenija tagħha hija l-** Ħarsa ġenerali tal-ispiża** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), li jgħabbi kollox minn `GET /api/usage/analytics`.
 
 Dak li turi:
 
-- **Kaxxi tal-infiq** — l-infiq stmat għal _Illum (1d)_, _7d_, _30d_, u l-perjodu
-  magħżul. Selettur tal-medda: `7d`, `30d`, `90d`, `all`.
-- **Metriċi ewlenin** — talbiet fil-perjodu, fornituri attivi, mudelli attivi, spiża
-  medja għal kull talba.
-- **Esploratur tal-Ispejjeż** — tabella li tista’ tiġi magħżula u ffiltrata, miġbura skont
-  **fornitur**, **mudell**, **ċavetta tal-API**, **kont**, jew **livell tas-servizz**, bl-ispiża,
-  it-talbiet, it-tokens, l-ispiża medja għal kull talba, u s-sehem perċentwali mit-total.
-- **Użu tat-tokens** — tokens totali / tal-input / tal-output u l-proporzjon input:output.
-- **Effiċjenza tar-routing** — għadd ta’ fallbacks, rata ta’ fallback, u kopertura tal-mudell mitlub.
-- **Tbassir ta’ kull xahar** — jipproġetta l-infiq sa tmiem ix-xahar mill-medja riċenti ta’ kuljum.
-- **Tqabbil tal-perjodi** — il-bidla perċentwali bejn l-ewwel u t-tieni nofs tal-perjodu.
-- **Ċarts** — xejra tal-ispiża ta’ kuljum, sehem skont il-fornitur (pie), l-aqwa fornituri,
-  l-aqwa mudelli, spiża skont iċ-ċavetta tal-API, spiża skont il-kont, mudell ta’ użu ta’
-  kull ġimgħa, u mappa tas-sħana tal-attività.
-- **Esportazzjoni** — niżżel il-perjodu attwali bħala **CSV** jew **JSON** (il-buttuni jidhru
-  ladarba jkun hemm data tal-ispejjeż akbar minn żero).
+- **Onfoq madum** — infiq stmat għal _Illum (1d)_, _7d_, _30d_, u t-tieqa magħżula. Selettur tal-firxa: `7d`, `30d`, `90d`, `all`.
+- **Metriċi ewlenin** — talbiet fit-tieqa, fornituri attivi, mudelli attivi, spiża medja għal kull talba.
+- **Spiża Explorer** — a sortable/filterable tabella raggruppata minn** fornitur** ,** mudell** ,** ċavetta API** ,** kont** , jew** saff tas-servizz** , bl-ispiża, talbiet, tokens, cost/request medju, u sehem tat-total %.
+- **Użu tat-tokens** — tokens totali / input / output u proporzjon ta 'input:output.
+- **Effiċjenza tar-rotot** għadd ta — fallback, rata ta' fallback, u kopertura tal-mudell mitlub.
+- **Tbassir ta' kull xahar** — l-infiq ta’ dan ix-xahar s’issa, flimkien mal-medja riċenti ta’ kuljum għal kull jum li baqa’ fix-xahar.
+- **Paragun tal-perjodu** — % bidla bejn l-ewwel u t-tieni nofs tat-tieqa.
+- **Ċarts** — xejra tal-ispiża ta 'kuljum, sehem tal-fornitur (torta), fornituri ewlenin, mudelli ewlenin, spiża b'ċavetta API, spiża b'kont, mudell ta' użu ta 'kull ġimgħa, u mappa tas-sħana tal-attività.
+- **Esportazzjoni** — niżżel it-tieqa kurrenti bħala**CSV** jew**JSON** (il-buttuni jidhru ladarba jkun hemm data ta 'spiża mhux żero).
 
-Meta ma jkun hemm ebda traffiku bi prezz, ir-ringieli jintwerew bit-tikketta "Legat / Bla ħlas" minflok `$0`,
-biex jirriflettu l-mudell tat-traċċar tal-iffrankar.
+Meta ma jkun hemm l-ebda traffiku bi prezz, ringieli jirrendu bħala tikketta "Legacy / Free" minflok `$0`, li jirrifletti l-mudell tat-tracker tat-tfaddil.
 
-### Subpaġni relatati mal-Ispejjeż
+### Ispejjeż Relatati subpaġni
 
-Iż-żona tal-Ispejjeż tinkludi wkoll (kollha taħt `/dashboard/costs/`):
+Iż-żona tal-Ispejjeż tospita wkoll (kollha taħt `/dashboard/costs/`):
 
-- **Ipprezzar** (`/dashboard/costs/pricing`) — ara u ssostitwixxi l-prezzijiet għal kull mudell (turi
-  t-tab kondiviża tal-Ipprezzar).
-- **Baġit** (`/dashboard/costs/budget`) — issettja limiti tal-infiq għal kull ambitu (turi t-tab
-  kondiviża tal-Baġit).
-- **Kondiviżjoni tal-Kwota** (`/dashboard/costs/quota-share`) — pools ta’ kwoti kondiviżi u veduti
-  tar-rata tal-konsum.
+- **Ipprezzar** (`/dashboard/costs/pricing`) — tara u jaqbeż il-prezzijiet għal kull mudell (jirrendi t-tab tal-Ipprezzar kondiviż).
+- **Baġit** (`/dashboard/costs/budget`) — issettja limiti ta' infiq għal kull ambitu (jirrendi t-tab tal-Baġit kondiviż).
+- **Sehem tal-Kwota** (`/dashboard/costs/quota-share`) — shared-quota pools u burn-rate views.
 
 ---
 
@@ -216,7 +201,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Kolonni: grupp, talbiet, tokens in/out, spiża (USD), u % tat-total. Linja totali ġenerali hija stampata fl-aħħar (mrażżna `--quiet` jew `--output json`).
@@ -225,10 +210,10 @@ Kolonni: grupp, talbiet, tokens in/out, spiża (USD), u % tat-total. Linja total
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -249,7 +234,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` jaqra `GET /api/pricing/defaults`. Biex teditja l-prezzijiet tal-mudell individwali minflok, uża l-** Ipprezzar** dashboard page jew `PATCH /api/pricing`.

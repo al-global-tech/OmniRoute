@@ -119,43 +119,29 @@ Tidak ada biaya speech/image historis yang ditemukan atau diisi ulang. Tagihan p
 
 ## Dasbor: halaman Biaya
 
-Halaman **Biaya** berada di `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Tampilan utamanya adalah tab **Ikhtisar Biaya**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-yang memuat semuanya dari `GET /api/usage/analytics`.
+Itu** Biaya** halaman berada di `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Tampilan utamanya adalah** Ikhtisar Biaya** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), yang memuat semuanya dari `GET /api/usage/analytics`.
 
-Yang ditampilkan:
+Apa yang ditunjukkannya:
 
-- **Kartu pengeluaran** — estimasi pengeluaran untuk _Hari Ini (1d)_, _7 hari_, _30 hari_, dan rentang
-  yang dipilih. Pemilih rentang: `7d`, `30d`, `90d`, `all`.
-- **Metrik utama** — permintaan dalam rentang, penyedia aktif, model aktif, biaya rata-rata
-  per permintaan.
-- **Penjelajah Biaya** — tabel yang dapat diurutkan/difilter dan dikelompokkan berdasarkan **penyedia**, **model**,
-  **kunci API**, **akun**, atau **tingkat layanan**, dengan biaya, permintaan, token, biaya rata-rata
-  per permintaan, dan persentase dari total.
-- **Penggunaan token** — total token / token input / token output dan rasio input:output.
+- **Habiskan ubin** — perkiraan pembelanjaan untuk _Hari ini (1 hari)_, _7 hari_, _30 hari_, dan jendela yang dipilih. Pemilih rentang: `7d`, `30d`, `90d`, `all`.
+- **Metrik judul** permintaan — di jendela, penyedia aktif, model aktif, biaya rata-rata per permintaan.
+- **Penjelajah Biaya** — tabel sortable/filterable yang dikelompokkan berdasarkan** penyedia** ,** model** ,** kunci API** ,** akun** , atau** tingkat layanan** , dengan biaya, permintaan, token, rata-rata cost/request, dan %.
+- **Penggunaan token** — total / token input / output dan rasio input:output.
 - **Efisiensi perutean** — jumlah fallback, tingkat fallback, dan cakupan model yang diminta.
-- **Prakiraan bulanan** — memproyeksikan pengeluaran akhir bulan dari rata-rata harian terkini.
-- **Perbandingan periode** — persentase perubahan antara paruh pertama dan kedua dari rentang.
-- **Bagan** — tren biaya harian, porsi penyedia (diagram lingkaran), penyedia teratas, model teratas, biaya
-  berdasarkan kunci API, biaya berdasarkan akun, pola penggunaan mingguan, dan peta panas aktivitas.
-- **Ekspor** — unduh rentang saat ini sebagai **CSV** atau **JSON** (tombol akan muncul
-  setelah terdapat data biaya yang bukan nol).
+- **Perkiraan bulanan** — pembelanjaan bulan ini sejauh ini, ditambah rata-rata harian terkini untuk setiap hari yang tersisa dalam bulan tersebut.
+- **Perbandingan periode** — % perubahan antara paruh pertama dan kedua jendela.
+- **Grafik** tren biaya harian —, pangsa penyedia (pie), penyedia teratas, model teratas, biaya berdasarkan kunci API, biaya per akun, pola penggunaan mingguan, dan peta panas aktivitas.
+- **Ekspor** — unduh jendela saat ini sebagai**CSV** atau**JSON** (tombol muncul ketika ada data biaya bukan nol).
 
-Jika tidak ada lalu lintas berbayar, baris ditampilkan dengan label "Lama / Gratis", bukan `$0`,
-yang mencerminkan model pelacak penghematan.
+Jika tidak ada lalu lintas yang diberi harga, baris ditampilkan sebagai label "Lama/Gratis" dan bukan `$0`, yang mencerminkan model pelacak tabungan.
 
-### Subhalaman Biaya terkait
+### Subhalaman Biaya Terkait
 
-Area Biaya juga mencakup (semuanya di bawah `/dashboard/costs/`):
+Area Costs juga menjadi tuan rumah (semuanya di bawah `/dashboard/costs/`):
 
-- **Harga** (`/dashboard/costs/pricing`) — melihat dan mengganti harga per model (merender
-  tab Harga bersama).
-- **Anggaran** (`/dashboard/costs/budget`) — menetapkan batas pengeluaran per cakupan (merender tab
-  Anggaran bersama).
-- **Berbagi Kuota** (`/dashboard/costs/quota-share`) — kumpulan kuota bersama dan tampilan tingkat
-  pemakaian.
+- **Harga** (`/dashboard/costs/pricing`) — melihat dan mengganti harga per model (merender tab Harga bersama).
+- **Anggaran** (`/dashboard/costs/budget`) — menetapkan batas pembelanjaan per cakupan (merender tab Anggaran bersama).
+- **Pembagian Kuota** (`/dashboard/costs/quota-share`) — kumpulan kuota bersama dan tampilan tingkat pembakaran.
 
 ---
 
@@ -219,7 +205,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Kolom: grup, permintaan, token in/out, biaya (USD), dan % dari total. Garis total keseluruhan dicetak di bagian akhir (ditekan dengan `--quiet` atau `--output json`).
@@ -228,10 +214,10 @@ Kolom: grup, permintaan, token in/out, biaya (USD), dan % dari total. Garis tota
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -252,7 +238,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` membaca `GET /api/pricing/defaults`. Untuk mengedit harga masing-masing model, gunakan** Harga** halaman dasbor atau `PATCH /api/pricing`.

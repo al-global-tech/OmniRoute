@@ -769,7 +769,7 @@ Deze sleutels gaan in de `providerSpecificData` van een verbinding (bijvoorbeeld
 
 - `toolNameMaxLength` (geheel getal, 1–1024) — voor OpenAI -chat-compatibele verbindingen waarvan de gateway lange toolnamen afwijst. Langere namen worden als korte aliassen verzonden en in het antwoord hersteld. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go en Muse Code hebben al aliasnamen van meer dan 64 tekens zonder instelling. Een verbindingswaarde vervangt de standaardwaarde van Azure OpenAI /Azure AI Foundry (een Azure-verbinding achter een striktere gateway) en stelt de limiet in voor een aangepast compatibel knooppunt; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go en Muse Code behouden hun registerlimiet en negeren deze.
 - `quotaEndpoint` — het quota/credits eindpunt van de gateway, lees voor de dashboardquotastrook en quotabewuste routering. Werkt op zowel OpenAI- als Anthropic-compatibele verbindingen; de volledige vorm is gedocumenteerd in `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: stel dit in op `"openai-format"` om `cache_control` markers van clients te behouden in verzoeken in OpenAI-indeling, voor upstreams die deze accepteren, zoals LiteLLM of Anthropic-compatibele proxy's. Het is standaard uitgeschakeld. OpenAI-compatibele verbindingen hebben het ook in het dashboard, zoals** Passthrough voor cachecontrole** in de dialoogvensters Verbinding toevoegen en bewerken. Die optie is op zichzelf niet voldoende. Met** Beheer van clientcache** op automatisch (de standaardinstelling) worden markeringen alleen bewaard voor Claude -codeverzoeken, en alleen wanneer de verbinding ook `cache.supportsPromptCaching` instelt op `true`, zoals in het onderstaande voorbeeld. Om ze voor elke klant te bewaren, kiest u** Altijd behouden** in plaats van. `PUT` vervangt het hele `cache` object, dus stuur beide sleutels.
+- `cache.cacheControlPassthrough`: stel dit in op `"openai-format"` om `cache_control` markers van clients te behouden in verzoeken in OpenAI-indeling, voor upstreams die deze accepteren, zoals LiteLLM of Anthropic-compatibele proxy's. Het is standaard uitgeschakeld. OpenAI-compatibele verbindingen hebben het ook in het dashboard, zoals** Passthrough voor cachecontrole** in de dialoogvensters Verbinding toevoegen en bewerken. Die optie is op zichzelf niet voldoende. Met** Beheer van clientcache** op automatisch (de standaardinstelling) worden markeringen alleen bewaard voor Claude -codeverzoeken, en alleen wanneer de verbinding ook `cache.supportsPromptCaching` instelt op `true`, zoals in het onderstaande voorbeeld. Om ze voor elke klant te bewaren, laat u de passthrough ingeschakeld en stelt u deze in** Beheer van clientcache** naar** Altijd behouden** . `PUT` vervangt het hele `cache` object, dus stuur beide sleutels.
 
 ```json
 {
@@ -807,7 +807,7 @@ OMNIROUTE_PEER_MAX_HOPS=4
 
 Alleen verzoeken die worden verzonden naar een peer URL die expliciet op de toelatingslijst staat, ontvangen de `X-OmniRoute-Peer-Trace` header. Een gateway wijst een herhaald exemplaar ID of een uitgeput hopbudget met HTTP `508 Loop Detected` af; gewone upstream-providers ontvangen geen peer-metagegevens.
 
-Peer-chaining is geen databasereplicatie of host-failover. Elke gateway houdt onafhankelijke SQLite status, caches, tarieftellers en sessies bij. Gebruik een op gezondheid gecontroleerde reverse proxy of client failover voor active/passive of active/active beschikbaarheid, en koppel nooit één SQLite database aan meerdere actieve OmniRoute instanties.
+Peer-chaining is geen databasereplicatie of host-failover. Elke gateway houdt onafhankelijke SQLite status, caches, tarieftellers en sessies bij. Gebruik een op gezondheid gecontroleerde reverse proxy of client-failover voor active/passive of active/active beschikbaarheid, en koppel nooit één SQLite database aan meerdere actieve OmniRoute instanties.
 
 ### Speciale providerroutes
 
@@ -936,7 +936,7 @@ Als u Nginx gebruikt en headers in onderstrepingsformulier verzendt, schakelt u 
 underscores_in_headers on;
 ```
 
-#### Wildcard-modelaliassen
+#### Modelaliassen met jokertekens
 
 Maak jokertekenpatronen om modelnamen opnieuw toe te wijzen:
 
@@ -1051,7 +1051,7 @@ OmniRoute implementeert veerkracht op providerniveau met vijf componenten:
 
 5. **Automatische detectie van frequentielimiet** — Wanneer upstream-providers expliciete wachtvensters retourneren, overschrijven deze hints de cooldown van de lokale verbinding wanneer de instelling is ingeschakeld.
 
-**Pro-tip:** Gebruik de** Gezondheid** pagina om live provideronderbrekers te inspecteren en opnieuw in te stellen na een storing. De pagina Veerkracht verandert alleen de configuratie.
+**Pro-tip:** Gebruik de** Gezondheid** pagina om live provideronderbrekers te inspecteren en opnieuw in te stellen na een storing. De pagina Veerkracht wijzigt alleen de configuratie.
 
 ---
 
@@ -1098,7 +1098,7 @@ De instellingenpagina is georganiseerd in** 7 tabbladen** voor eenvoudige naviga
 | **Algemeen**     | Hulpmiddelen voor systeemopslag, standaardgedrag, zichtbaarheid van eindpunttunnels                                                                                                                   |
 | **Verschijning** | Themabediening (light/dark/system), zichtbaarheid in de zijbalk, paneelschakelaars voor Cloudflare/Tailscale/ngrok tunnelkaarten                                                                      |
 | **AI**           | Denkbudget (passthrough / auto-strip / custom / adaptive — zie [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), globale systeemprompt, prompt cache-statistieken                                         |
-| **Beveiliging**  | Login/Password instellingen, IP toegangscontrole, API -authenticatie voor `/models`, providerblokkering, prompt-injectiebewaking                                                                      |
+| **Beveiliging**  | Login/Password instellingen, IP toegangscontrole, API -authenticatie voor `/models`, providerblokkering, prompt-injectiebeveiliging                                                                   |
 | **Routering**    | Globale routeringsstrategie (eerst vullen / Round Robin / P2C / willekeurig / minst gebruikt / kostengeoptimaliseerd), aliassen voor wildcard-modellen, fallback-ketens, standaard combo-instellingen |
 | **Weerstand**    | Verzoekwachtrij, cooldown van verbinding, configuratie van provideronderbrekers en wachten op cooldown-gedrag                                                                                         |
 | **Geavanceerd**  | Globale proxyconfiguratie (HTTP/SOCKS5), proxy-overschrijvingen per provider                                                                                                                          |
@@ -1143,10 +1143,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` is de oorspronkelijke Deepgram-route en heeft een Deepgram API -sleutel nodig. Als alleen OpenRouter is geconfigureerd, gebruik dan `openrouter/deepgram/nova-3`.
+Het voorvoegsel kiest de provider. Als die provider geen sleutel heeft, gaat het verzoek naar de eerste aangesloten provider die hetzelfde model vermeldt, dus `deepgram/nova-3` gaat via OpenRouter als alleen OpenRouter een sleutel heeft.
 
 **Spraak-naar-tekst (transcriptie)** aanbieders:
 
@@ -1204,14 +1204,14 @@ Uitzetten** Redeneringstokenbuffer** wanneer upstream-providers strikte `max_tok
 
 Toegang via** Dashboard → Gezondheid** . Realtime overzicht van de systeemstatus met 6 kaarten:
 
-| Kaart                           | Wat het laat zien                                                   |
-| ------------------------------- | ------------------------------------------------------------------- |
-| **Systeemstatus**               | Uptime, versie, geheugengebruik, gegevensmap                        |
-| **Gezondheid van de aanbieder** | Algemene runtimestatus van de stroomonderbreker van de provider     |
-| **Tarieflimieten**              | Actieve cooldowns voor verbindingen per account met resterende tijd |
-| **Actieve vergrendelingen**     | Actieve modelgerichte uitsluitingen en tijdelijke uitsluitingen     |
-| **Handtekeningcache**           | Deduplicatiecachestatistieken (actieve sleutels, hitrate)           |
-| **Latency-telemetrie**          | p50/p95/p99 latency-aggregatie per provider                         |
+| Kaart                           | Wat het laat zien                                               |
+| ------------------------------- | --------------------------------------------------------------- |
+| **Systeemstatus**               | Uptime, versie, geheugengebruik, gegevensmap                    |
+| **Gezondheid van de aanbieder** | Algemene runtimestatus van de stroomonderbreker van de provider |
+| **Tarieflimieten**              | Actieve verbindingscooldowns per account met resterende tijd    |
+| **Actieve vergrendelingen**     | Actieve modelgerichte uitsluitingen en tijdelijke uitsluitingen |
+| **Handtekeningcache**           | Deduplicatiecachestatistieken (actieve sleutels, hitrate)       |
+| **Latency-telemetrie**          | p50/p95/p99 latency-aggregatie per provider                     |
 
 **Pro-tip:** De Gezondheidspagina wordt elke 10 seconden automatisch vernieuwd. Gebruik de stroomonderbrekerkaart om te identificeren welke providers problemen ondervinden.
 
@@ -1248,19 +1248,19 @@ De auto-router wordt volledig beschreven in [AUTO-COMBO.md](../routing/AUTO-COMB
 
 ---
 
-## 🔌 MCP- en A2A-integratie
+## 🔌 MCP & A2A integratie
 
-OmniRoute is zowel een **MCP-server** (Model Context Protocol) als een **A2A-server** (Agent-to-Agent JSON-RPC 2.0). Elke MCP-compatibele IDE of agenthost kan OmniRoute-tools rechtstreeks aanroepen — zonder dat een extra wrapper nodig is.
+OmniRoute is zowel een**MCP -server** (Model Context Protocol) en een**A2A -server** (Agent-tot-agent JSON-RPC 2.0). Elke MCP-compatibele IDE of agenthost kan OmniRoute tools rechtstreeks — aanroepen, zonder dat er een extra wrapper nodig is.
 
-### MCP-transportmethoden
+### MCP transporten
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **Streamable HTTP**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (voor IDE-plug-ins die de voorkeur geven aan stdio)
+- **Streambare HTTP** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (voor IDE plug-ins die de voorkeur geven aan stdio)
 
-### Claude Desktop verbinden
+### Sluit Claude Desktop aan
 
-Bewerk `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) of het equivalent daarvan op Windows/Linux:
+Bewerk `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) of het equivalent op Windows/Linux:
 
 ```json
 {
@@ -1273,13 +1273,13 @@ Bewerk `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
 }
 ```
 
-### Cursor / Continue / VS Code MCP verbinden
+### Verbind Cursor / Doorgaan / VS Code MCP
 
-Gebruik de SSE-URL `http://localhost:20128/api/mcp/sse` en een Bearer-API-sleutel die is gegenereerd via **Dashboard → API Keys**.
+Gebruik de SSE URL `http://localhost:20128/api/mcp/sse` en een Bearer API sleutel gegenereerd in** Dashboard → API sleutels** .
 
-### Bereiken
+### Bereik
 
-MCP definieert momenteel 32 benoemde bereiken. Elke Bearer-sleutel kan tot specifieke bereiken worden beperkt — raadpleeg [MCP-SERVER.md](../frameworks/MCP-SERVER.md) voor het gezaghebbende overzicht van bereiken en tools, en [A2A-SERVER.md](../frameworks/A2A-SERVER.md) voor het JSON-RPC-schema.
+MCP definieert benoemde bereiken. Elke Bearer-sleutel kan worden beperkt tot specifieke bereiken. — zie [MCP-SERVER.md](../frameworks/MCP-SERVER.md) voor de gezaghebbende scope en toolinventaris en [A2A-SERVER.md](../frameworks/A2A-SERVER.md) voor het JSON-RPC-schema.
 
 ---
 

@@ -235,7 +235,7 @@ Sommige IDEs — met name**Antigravity IDE** , en andere Electron / VS Van code 
 
 De OS-trust + NSS stap hierboven blijft noodzakelijk (de Chromium-netwerkstack die door sommige auth-stromen wordt gebruikt, leest de NSS opslag per gebruiker en heeft zijn eigen statische pinnen voor `*.googleapis.com` die een lokaal vertrouwde CA overschrijft). `NODE_EXTRA_CA_CERTS` bedekt het knooppunt `fetch` pad erbovenop.
 
-### 3.3 DNS routering
+### 3.3 DNS -routing
 
 Voor elke agent die u wilt onderscheppen, moeten de API host(s) worden omgezet naar `127.0.0.1`. AgentBridge beheert `/etc/hosts` gegevens automatisch wanneer u DNS inschakelt voor een agent in de Installatiewizard.
 
@@ -289,7 +289,7 @@ Elke agentkaart heeft ook zijn eigen kaart** Standaard herstellen** button (`POS
 
 **Banner voor verweesde staten:** wanneer de pagina een status detecteert die is achtergelaten door een crash (DNS spoof / CA / system proxy), toont de kaart een oranje banner — _"A previous session left system state left (DNS spoof, CA of system proxy). Run Repair om het op te ruimen."_ — en markeert de** Reparatie** knop. `Repair` is de applicatielaag-analoog van de `--cleanup` -vlag van ProxyBridge(delegeert naar `repairMitm()` in `src/mitm/manager.ts`).
 
-> De MITM root CA blijft geïnstalleerd in stop/start om herhaalde sudo-prompts te voorkomen (hetzelfde gedrag als mitmproxy/Charles), dus het verwijderen ervan is een expliciete** Verwijder CA** actie in plaats van iets dat automatisch gebeurt bij het stoppen.
+> De MITM root CA wordt geïnstalleerd gehouden in stop/start om herhaalde sudo-prompts te voorkomen (hetzelfde gedrag als mitmproxy/Charles), dus het verwijderen ervan is een expliciete** Verwijder CA** actie in plaats van iets dat automatisch gebeurt bij het stoppen.
 
 ### 3.7 Draagbare configuratie import/export
 
@@ -313,7 +313,7 @@ De export bevat precies drie stukken (de ingebouwde standaardinstellingen zijn o
 }
 ```
 
-**Gedrag importeren** (`POST /api/tools/agent-bridge/config`): omzeil patronen en toewijzingen per agent** groothandel vervangen** ; aangepaste hosts worden toegevoegd** idempotent** (`INSERT OR IGNORE`). In het antwoord wordt vermeld hoeveel van elk ervan zijn toegepast:
+**Gedrag importeren** (`POST /api/tools/agent-bridge/config`): omzeil patronen en toewijzingen per agent** groothandel vervangen** ; aangepaste hosts worden toegevoegd** idempotent** (`INSERT OR IGNORE`). Een bestand dat hetzelfde model meer dan eens voor één agent in kaart brengt, wordt geweigerd met `400` en er wordt niets opgeslagen. In het antwoord wordt vermeld hoeveel van elk ervan zijn toegepast:
 
 ```jsonc
 { "ok": true, "bypassPatterns": 1, "customHosts": 1, "agents": 1 }
@@ -472,42 +472,42 @@ Als AgentBridge onderschept maar alle verzoeken mislukken:
 
 ---
 
-## §7 API-referentie
+## §7 API referentie
 
-Alle routes zijn `LOCAL_ONLY` (alleen loopback, afgedwongen vóór authenticatie) en `SPAWN_CAPABLE`. Zie `src/server/authz/routeGuard.ts`.
+Alle routes zijn `LOCAL_ONLY` (alleen loopback, afgedwongen vóór auth) en `SPAWN_CAPABLE`. Zie `src/server/authz/routeGuard.ts`.
 
 Basispad: `/api/tools/agent-bridge/`
 
-| Methode             | Pad                                            | Beschrijving                                                                                                                                          |
-| ------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET                 | `/api/tools/agent-bridge/state`                | Globale serverstatus + detectie/status per agent                                                                                                      |
-| GET                 | `/api/tools/agent-bridge/agents`               | Geregistreerde agents weergeven (id, naam, hosts, bruikbaarheid, status)                                                                              |
-| GET                 | `/api/tools/agent-bridge/agents/{id}`          | Status van één agent (doelconfiguratie + detectie + opgeslagen status)                                                                                |
-| PATCH               | `/api/tools/agent-bridge/agents/{id}`          | `setup_completed` voor agent bijwerken                                                                                                                |
-| GET                 | `/api/tools/agent-bridge/agents/{id}/detect`   | Detectiecontrole voor agent uitvoeren (`installed`, `version?`, `path?`)                                                                              |
-| POST                | `/api/tools/agent-bridge/agents/{id}/dns`      | DNS voor agent in-/uitschakelen (`{enabled: boolean}`)                                                                                                |
-| GET                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Modeltoewijzingen voor agent                                                                                                                          |
-| PUT                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Modeltoewijzingen vervangen                                                                                                                           |
-| POST                | `/api/tools/agent-bridge/agents/{id}/reset`    | Standaardinstellingen herstellen: DNS-spoofing voor deze agent opheffen, de toewijzingen wissen en de status resetten (zie §3.6)                      |
-| POST                | `/api/tools/agent-bridge/server`               | Server starten/stoppen/herstarten (`action: "start"\|"stop"\|"restart"\|"trust-cert"\|"regenerate-cert"`)                                             |
-| GET                 | `/api/tools/agent-bridge/cert`                 | Certificaatstatus (`exists`, `trusted`, `path`)                                                                                                       |
-| POST                | `/api/tools/agent-bridge/cert`                 | De MITM-root-CA vertrouwen (installeren)                                                                                                              |
-| DELETE              | `/api/tools/agent-bridge/cert`                 | Vertrouwen in de MITM-root-CA intrekken (verwijderen) — idempotent (zie §3.6)                                                                         |
-| POST                | `/api/tools/agent-bridge/cert/regenerate`      | Het actieve certificaat opnieuw genereren zonder het certificaatmodel te wijzigen (oud leaf-certificaat of root-CA-rotatie — zie §3.1)                |
-| GET                 | `/api/tools/agent-bridge/cert/download`        | Het actieve PEM-certificaat streamen om te downloaden (`ca.crt` bij het root-CA-model, `server.crt` bij een installatie met een oud leaf-certificaat) |
-| GET                 | `/api/tools/agent-bridge/bypass`               | Bypasspatronen weergeven (`default` + `user`)                                                                                                         |
-| POST                | `/api/tools/agent-bridge/bypass`               | Door de gebruiker gedefinieerde bypasspatronen volledig vervangen                                                                                     |
-| DELETE              | `/api/tools/agent-bridge/bypass?pattern=...`   | Eén door de gebruiker gedefinieerd bypasspatroon verwijderen                                                                                          |
-| GET                 | `/api/tools/agent-bridge/diagnose`             | Zelftest van de capture-pipeline (zie §3.6)                                                                                                           |
-| POST                | `/api/tools/agent-bridge/repair`               | Achtergebleven MITM-systeemstatus ongedaan maken (zie §3.6)                                                                                           |
-| GET                 | `/api/tools/agent-bridge/config`               | Overdraagbare configuratie-JSON exporteren (zie §3.7)                                                                                                 |
-| POST                | `/api/tools/agent-bridge/config`               | Overdraagbare configuratie-JSON importeren (zie §3.7)                                                                                                 |
-| GET                 | `/api/tools/agent-bridge/upstream-ca`          | Het geconfigureerde pad naar de upstream-CA ophalen                                                                                                   |
-| POST                | `/api/tools/agent-bridge/upstream-ca`          | Pad naar de upstream-CA valideren + permanent opslaan                                                                                                 |
-| POST                | `/api/tools/agent-bridge/upstream-ca/test`     | Een pad naar een upstream-CA alleen valideren (proefdraaien) — wordt niet permanent opgeslagen                                                        |
-| GET / POST / DELETE | `/api/tools/agent-bridge/tproxy`               | TPROXY-capturemodus voor transparante ontsleuteling — zie `docs/security/MITM-TPROXY-DECRYPT.md` (git; niet gecompileerd in `/docs`)                  |
+| Methode             | Pad                                            | Beschrijving                                                                                                                        |
+| ------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| GET                 | `/api/tools/agent-bridge/state`                | Globale serverstatus + per agent detection/status                                                                                   |
+| GET                 | `/api/tools/agent-bridge/agents`               | Lijst van geregistreerde agenten (id, naam, hosts, levensvatbaarheid, staat)                                                        |
+| GET                 | `/api/tools/agent-bridge/agents/{id}`          | Status van één agent (doelconfiguratie + -detectie + opgeslagen status)                                                             |
+| PATCH               | `/api/tools/agent-bridge/agents/{id}`          | Update `setup_completed` voor agent                                                                                                 |
+| GET                 | `/api/tools/agent-bridge/agents/{id}/detect`   | Detectiesonde uitvoeren voor agent (`installed`, `version?`, `path?`)                                                               |
+| POST                | `/api/tools/agent-bridge/agents/{id}/dns`      | Enable/disable DNS voor agent (`{enabled: boolean}`)                                                                                |
+| GET                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Modeltoewijzingen voor agent                                                                                                        |
+| PUT                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Vervang modeltoewijzingen                                                                                                           |
+| POST                | `/api/tools/agent-bridge/agents/{id}/reset`    | Standaard herstellen: verwijder de spoof van DNS van deze agent, wis de toewijzingen ervan, reset de status (zie §3.6)              |
+| POST                | `/api/tools/agent-bridge/server`               | Start/stop/restart server (`action: "start"\|"stop"\|"restart"\|"trust-cert"\|"regenerate-cert"`)                                   |
+| GET                 | `/api/tools/agent-bridge/cert`                 | Certificaatstatus (`exists`, `trusted`, `path`)                                                                                     |
+| POST                | `/api/tools/agent-bridge/cert`                 | Vertrouw (installeer) de MITM root CA                                                                                               |
+| DELETE              | `/api/tools/agent-bridge/cert`                 | Vertrouw (verwijder) de MITM root CA — idempotent (zie §3.6)                                                                        |
+| POST                | `/api/tools/agent-bridge/cert/regenerate`      | Genereer het actieve certificaat opnieuw zonder het certificaatmodel te wijzigen (legacy leaf of root-CA-rotatie — zie §3.1)        |
+| GET                 | `/api/tools/agent-bridge/cert/download`        | Stream het actieve PEM certificaat om te downloaden (`ca.crt` onder het root-CA-model, `server.crt` op een legacy-leaf-installatie) |
+| GET                 | `/api/tools/agent-bridge/bypass`               | Lijst met bypass-patronen (`default` + `user`)                                                                                      |
+| PUT / POST          | `/api/tools/agent-bridge/bypass`               | Vervang door de gebruiker gedefinieerde bypass-patronen in het groot; de server leest ze wanneer deze start                         |
+| DELETE              | `/api/tools/agent-bridge/bypass?pattern=...`   | Verwijder een enkel door de gebruiker gedefinieerd bypass-patroon                                                                   |
+| GET                 | `/api/tools/agent-bridge/diagnose`             | Capture-pipeline-zelftest (zie §3.6)                                                                                                |
+| POST                | `/api/tools/agent-bridge/repair`               | Verweesde MITM -systeemstatus ongedaan maken (zie §3.6)                                                                             |
+| GET                 | `/api/tools/agent-bridge/config`               | Exporteer draagbare configuratie JSON (zie §3.7)                                                                                    |
+| POST                | `/api/tools/agent-bridge/config`               | Importeer draagbare configuratie JSON (zie §3.7)                                                                                    |
+| GET                 | `/api/tools/agent-bridge/upstream-ca`          | Krijg een upstream CA -pad geconfigureerd                                                                                           |
+| POST                | `/api/tools/agent-bridge/upstream-ca`          | Valideer dat + het stroomopwaartse CA pad blijft behouden                                                                           |
+| POST                | `/api/tools/agent-bridge/upstream-ca/test`     | Alleen valideren (dry-run) een stroomopwaarts CA pad — blijft niet bestaan                                                          |
+| GET / POST / DELETE | `/api/tools/agent-bridge/tproxy`               | TPROXY transparant-decrypt capture mode — zie `docs/security/MITM-TPROXY-DECRYPT.md` (git; niet gecompileerd in `/docs`)            |
 
-Volledige OpenAPI-schema's: `docs/openapi.yaml` → tag `AgentBridge`.
+Volledige OpenAPI -schema's: `docs/openapi.yaml` → tag `AgentBridge`.
 
 ---
 

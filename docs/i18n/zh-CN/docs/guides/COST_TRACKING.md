@@ -105,35 +105,31 @@ OmniRoute 通过将 token 数量乘以模型的定价费率，为每次补全计
 
 ---
 
-## 仪表盘：成本页面
+## 仪表板：成本页面
 
-**成本**页面位于 `/dashboard/costs`
-（`src/app/(dashboard)/dashboard/costs/`）。
-其主视图是**成本概览**选项卡
-（`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`），
-该视图通过 `GET /api/usage/analytics` 加载所有数据。
+这**成本**页面位于`/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`)。其主要观点是**成本概览**选项卡 (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`)，它加载`GET /api/usage/analytics`中的所有内容。
 
-显示内容：
+它显示的内容：
 
-- **支出卡片** — _今天（1d）_、_7d_、_30d_ 以及所选时间窗口的预估支出。范围选择器：`7d`、`30d`、`90d`、`all`。
-- **核心指标** — 窗口内的请求数、活跃提供者数、活跃模型数和平均每次请求成本。
-- **成本分析器** — 可排序和筛选的表格，按**提供者**、**模型**、**API 密钥**、**账户**或**服务层级**分组，显示成本、请求数、令牌数、平均每次请求成本以及占总成本的百分比。
-- **令牌用量** — 令牌总数 / 输入令牌数 / 输出令牌数，以及输入与输出比率。
-- **路由效率** — 回退次数、回退率以及请求模型覆盖率。
-- **月度预测** — 根据近期日均支出预测月末支出。
-- **时段对比** — 时间窗口前半段与后半段之间的百分比变化。
-- **图表** — 每日成本趋势、提供者占比（饼图）、主要提供者、主要模型、按 API 密钥统计的成本、按账户统计的成本、每周用量模式以及活动热力图。
-- **导出** — 将当前时间窗口的数据下载为 **CSV** 或 **JSON**（当存在非零成本数据时才会显示这些按钮）。
+- **花砖**—预计_今天（1 天）_、_7 天_、_30 天_ 和选定窗口的支出。范围选择器： `7d`、 `30d`、 `90d`、 `all`。
+- **标题指标**窗口中的—请求、活动提供者、活动模型、每个请求的平均成本。
+- **成本管理器**—和sortable/filterable表分组依据**提供者**,**模型**,**API键**,**帐户**， 或者**服务层**，包含成本、请求、代币、平均cost/request和总份额 %。
+- **代币使用**—总/输入/输出令牌和输入：输出比率。
+- **路由效率**—回退计数、回退率和请求模型覆盖率。
+- **每月预测**—本月迄今为止的支出，加上该月剩余每一天的最近日均支出。
+- **期间比较**—窗口前半部分和后半部分之间的变化百分比。
+- **图表**—每日成本趋势、提供者份额 (饼图)、顶级提供者、顶级型号、 API密钥成本、帐户成本、每周使用模式和活动热图。
+- **出口**—当前窗口下载为**CSV**或者**JSON** （一旦存在非零成本数据，按钮就会出现）。
 
-当没有已计价流量时，行会呈现为“旧版 / 免费”标签，而不是 `$0`，以体现节省追踪器模型。
+当没有定价流量时，行呈现为“旧版/免费”标签而不是`$0`，反映了节省跟踪器模型。
 
-### 成本相关子页面
+### 相关费用子页面
 
-成本区域还包含以下页面（均位于 `/dashboard/costs/` 下）：
+成本区域还托管（全部位于`/dashboard/costs/`下）：
 
-- **定价**（`/dashboard/costs/pricing`）— 查看和覆盖各模型的价格（呈现共享的定价选项卡）。
-- **预算**（`/dashboard/costs/budget`）— 设置各作用域的支出限额（呈现共享的预算选项卡）。
-- **配额共享**（`/dashboard/costs/quota-share`）— 共享配额池和消耗速率视图。
+- **定价**(`/dashboard/costs/pricing`) —查看并覆盖每个型号的价格（呈现共享定价选项卡）。
+- **预算**(`/dashboard/costs/budget`) —设置每个范围的支出限制（呈现共享预算选项卡）。
+- **配额份额**(`/dashboard/costs/quota-share`) —共享配额池和燃烧率视图。
 
 ---
 
@@ -197,7 +193,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 列：组、请求、令牌in/out、成本 (USD) 和总计百分比。最后打印总计行（用`--quiet`或`--output json`抑制）。
@@ -206,10 +202,10 @@ omniroute cost --api-key <key> --limit 50
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -230,7 +226,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show`读取`GET /api/pricing/defaults`。要编辑单个型号的价格，请使用**定价**仪表板页面或`PATCH /api/pricing`。

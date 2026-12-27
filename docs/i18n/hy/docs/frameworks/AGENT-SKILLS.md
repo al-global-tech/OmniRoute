@@ -164,10 +164,10 @@ A2A-ի `list-capabilities` հմտությունը վերադարձնում է 45
 | `omni-resilience`      | ճկունություն                | Անջատիչներ + cooldowns                  |
 | `omni-cli-tools`       | cli-գործիքներ               | CLI գործիքներ REST վստահված անձ         |
 | `omni-tunnels`         | թունելներ                   | Թունելի կառավարում                      |
-| `omni-sync-cloud`      | համաժամեցում-ամպ            | Ամպային համաժամեցում                    |
+| `omni-sync-cloud`      | համաժամեցում-ամպ            | Ամպային համաժամացում                    |
 | `omni-db-backups`      | db-backups                  | Տվյալների բազայի կրկնօրինակում          |
 | `omni-webhooks`        | վեբկեռիկներ                 | Webhook իրադարձությունների դիսպետչեր    |
-| `omni-mcp`             | mcp                         | MCP սերվեր (110 գործիք, 3 փոխադրում)    |
+| `omni-mcp`             | mcp                         | MCP սերվեր (stdio, SSE, HTTP հոսք)      |
 | `omni-agents-a2a`      | agents-a2a                  | A2A գործակալի արձանագրություն           |
 | `omni-version-manager` | տարբերակ-մենեջեր            | Տարբերակի և թարմացման կառավարում        |
 | `omni-inference`       | եզրակացություն              | Ուղղակի եզրակացություն / լրացումներ     |

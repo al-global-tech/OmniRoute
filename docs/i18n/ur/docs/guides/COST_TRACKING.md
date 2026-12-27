@@ -117,45 +117,31 @@ CLI، CSV/JSON برآمدات، اور فی API کلید بجٹ کو تقویت 
 
 ---
 
-## ڈیش بورڈ: اخراجات کا صفحہ
+## ڈیش بورڈ: لاگت کا صفحہ
 
-**اخراجات** کا صفحہ `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`) پر موجود ہے۔
-اس کا مرکزی منظر **اخراجات کا جائزہ** ٹیب ہے
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`)،
-جو تمام ڈیٹا `GET /api/usage/analytics` سے لوڈ کرتا ہے۔
+دی** اخراجات** صفحہ `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`) پر رہتا ہے۔ اس کا بنیادی نقطہ نظر ہے** لاگت کا جائزہ** ٹیب (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`)، جو ہر چیز کو `GET /api/usage/analytics` سے لوڈ کرتا ہے۔
 
 یہ کیا دکھاتا ہے:
 
-- **اخراجات کی ٹائلز** — _آج (1d)_، _7d_، _30d_، اور منتخب کردہ
-  مدت کے تخمینی اخراجات۔ مدت منتخب کرنے کے اختیارات: `7d`، `30d`، `90d`، `all`۔
-- **نمایاں میٹرکس** — مدت کے دوران درخواستیں، فعال فراہم کنندگان، فعال ماڈلز، اور فی
-  درخواست اوسط لاگت۔
-- **کاسٹ ایکسپلورر** — ایک قابلِ ترتیب/فلٹر جدول، جس کی گروپ بندی **فراہم کنندہ**، **ماڈل**،
-  **API کلید**، **اکاؤنٹ**، یا **سروس ٹیئر** کے لحاظ سے کی جا سکتی ہے، اور جس میں لاگت، درخواستیں، ٹوکنز، فی درخواست اوسط
-  لاگت، اور کل میں حصہ % شامل ہیں۔
-- **ٹوکن کا استعمال** — کل / ان پٹ / آؤٹ پٹ ٹوکنز اور ان پٹ:آؤٹ پٹ تناسب۔
-- **روٹنگ کی کارکردگی** — فال بیک کی تعداد، فال بیک کی شرح، اور درخواست کردہ ماڈل کی کوریج۔
-- **ماہانہ پیش گوئی** — حالیہ یومیہ اوسط کی بنیاد پر مہینے کے اختتام تک کے اخراجات کا تخمینہ۔
-- **مدت کا موازنہ** — مدت کے پہلے اور دوسرے نصف کے درمیان % تبدیلی۔
-- **چارٹس** — یومیہ لاگت کا رجحان، فراہم کنندگان کا حصہ (پائی)، سرفہرست فراہم کنندگان، سرفہرست ماڈلز، API کلید
-  کے لحاظ سے لاگت، اکاؤنٹ کے لحاظ سے لاگت، ہفتہ وار استعمال کا پیٹرن، اور سرگرمی کا ہیٹ میپ۔
-- **برآمد** — موجودہ مدت کو **CSV** یا **JSON** کے طور پر ڈاؤن لوڈ کریں (بٹن اس وقت
-  ظاہر ہوتے ہیں جب لاگت کا ڈیٹا صفر سے زیادہ ہو)۔
+- **ٹائلیں خرچ کریں۔** _Today (1d)_، _7d_، _30d_، اور منتخب کردہ ونڈو کے لیے — کا تخمینہ خرچ۔ رینج سلیکٹر: `7d`, `30d`, `90d`, `all`.
+- **ہیڈ لائن میٹرکس** ونڈو میں — درخواستیں، فعال فراہم کنندگان، فعال ماڈلز، اوسط قیمت فی درخواست۔
+- **لاگت ایکسپلورر** — a sortable/filterable ٹیبل کے ذریعہ گروپ کیا گیا ہے۔** فراہم کنندہ** ,** ماڈل** ,**API کلید** ,** اکاؤنٹ** ، یا** سروس کا درجہ** , لاگت، درخواستوں، ٹوکنز، اوسط cost/request، اور کل % شیئر کے ساتھ۔
+- **ٹوکن کا استعمال** — کل / ان پٹ / آؤٹ پٹ ٹوکن اور ان پٹ: آؤٹ پٹ تناسب۔
+- **روٹنگ کی کارکردگی** — فال بیک کاؤنٹ، فال بیک ریٹ، اور درخواست کردہ ماڈل کوریج۔
+- **ماہانہ پیشن گوئی** — اس مہینے کا اب تک کا خرچ، نیز مہینے میں باقی بچ جانے والے ہر دن کے لیے حالیہ یومیہ اوسط۔
+- **مدت کا موازنہ** ونڈو کے پہلے اور دوسرے نصف کے درمیان — % تبدیلی۔
+- **چارٹس** — یومیہ لاگت کا رجحان، فراہم کنندہ کا حصہ (پائی)، سب سے اوپر فراہم کنندگان، ٹاپ ماڈلز، لاگت از API کلید، لاگت بہ حساب، ہفتہ وار استعمال کا نمونہ، اور ایک سرگرمی ہیٹ میپ۔
+- **برآمد کریں۔** — موجودہ ونڈو کو اس طرح ڈاؤن لوڈ کریں۔**CSV** یا**JSON** (ایک بار جب غیر صفر لاگت کا ڈیٹا ہوتا ہے تو بٹن ظاہر ہوتے ہیں)۔
 
-جب قیمت شدہ ٹریفک موجود نہ ہو تو قطاریں `$0` کے بجائے "Legacy / Free" لیبل کے طور پر رینڈر ہوتی ہیں،
-جو بچت ٹریکر ماڈل کی عکاسی کرتا ہے۔
+جب کوئی قیمت والا ٹریفک نہیں ہوتا ہے، تو قطاریں `$0` کے بجائے "Legacy/ Free" لیبل کے طور پر پیش ہوتی ہیں، جو بچت ٹریکر ماڈل کی عکاسی کرتی ہیں۔
 
-### اخراجات سے متعلق ذیلی صفحات
+### متعلقہ اخراجات ذیلی صفحات
 
-اخراجات کے حصے میں یہ صفحات بھی شامل ہیں (سبھی `/dashboard/costs/` کے تحت):
+لاگت کا علاقہ بھی میزبانی کرتا ہے (تمام `/dashboard/costs/` کے تحت):
 
-- **قیمت بندی** (`/dashboard/costs/pricing`) — ہر ماڈل کی قیمتیں دیکھیں اور انہیں اوور رائیڈ کریں (مشترکہ
-  قیمت بندی ٹیب کو رینڈر کرتا ہے)۔
-- **بجٹ** (`/dashboard/costs/budget`) — ہر دائرۂ کار کے لیے اخراجات کی حدود مقرر کریں (مشترکہ
-  بجٹ ٹیب کو رینڈر کرتا ہے)۔
-- **کوٹا شیئر** (`/dashboard/costs/quota-share`) — مشترکہ کوٹا پولز اور خرچ ہونے کی شرح
-  کے مناظر۔
+- **قیمتوں کا تعین** (`/dashboard/costs/pricing`) — دیکھیں اور فی ماڈل قیمتوں کو اوور رائیڈ کریں (مشترکہ قیمتوں کا ٹیب پیش کرتا ہے)۔
+- **بجٹ** (`/dashboard/costs/budget`) — فی دائرہ خرچ کی حد مقرر کرتا ہے (مشترکہ بجٹ ٹیب پیش کرتا ہے)۔
+- **کوٹہ شیئر** (`/dashboard/costs/quota-share`) — مشترکہ کوٹہ پولز اور برن ریٹ ویوز۔
 
 ---
 
@@ -208,7 +194,7 @@ CLI، CSV/JSON برآمدات، اور فی API کلید بجٹ کو تقویت 
 
 ## CLI
 
-OmniRoute کا CLI لاگت، استعمال، اور قیمتوں کے حکم کو ظاہر کرتا ہے ( [`bin/cli/commands/registry.mjs`](../../bin/cli/commands/registry.mjs) میں رجسٹرڈ)۔
+OmniRoute کا CLI لاگت، استعمال، اور قیمتوں کا تعین کرنے کے احکامات کو ظاہر کرتا ہے ( [`bin/cli/commands/registry.mjs`](../../bin/cli/commands/registry.mjs) میں رجسٹرڈ)۔
 
 ### `omniroute cost`
 
@@ -219,19 +205,19 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
-کالم: گروپ، درخواستیں، ٹوکنز in/out، لاگت (USD) اور کل کا %۔ آخر میں ایک گرانڈ ٹوٹل لائن پرنٹ کی جاتی ہے ( `--quiet` یا `--output json` کے ساتھ دبایا جاتا ہے)۔
+کالم: گروپ، درخواستیں، ٹوکنز in/out، لاگت (USD)، اور کل کا %۔ آخر میں ایک گرانڈ ٹوٹل لائن پرنٹ کی جاتی ہے ( `--quiet` یا `--output json` کے ساتھ دبائی جاتی ہے)۔
 
 ### `omniroute usage`
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -242,7 +228,7 @@ omniroute usage budget set <amount> [--scope global] [--period monthly]
 omniroute usage budget reset [scope]
 ```
 
-اس مشین پر `omniroute usage agy` چلائیں جہاں آپ Antigravity CLI میں سائن ان کرتے ہیں۔ یہ `agy usage` سے [مقامی کوٹہ کی رپورٹ کو](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22) آگے بھیجتا ہے۔ `--json` اور `--output json` دونوں مقامی JSON جواب دیتے ہیں۔ رپورٹ اس اکاؤنٹ سے تعلق رکھتی ہے جس نے اس مقامی CLI میں سائن ان کیا ہے۔ خریدے گئے کریڈٹ بیلنس کے لیے، مقامی [`/credits` پینل](https://antigravity.google/docs/cli/commands/credits/) کھولیں۔ کریڈٹ کا استعمال آپٹ ان ہے۔ اپنے پلان کا کوٹہ ختم ہونے کے بعد کریڈٹس خرچ کرنے کے لیے اہل ذاتی اکاؤنٹ کے لیے Antigravity CLI ترتیبات میں [`useG1Credits`](https://antigravity.google/docs/cli/credits/#settings-configuration) فعال کریں۔
+اس مشین پر `omniroute usage agy` چلائیں جہاں آپ Antigravity CLI میں سائن ان کرتے ہیں۔ یہ `agy usage` سے [مقامی کوٹہ کی رپورٹ کو](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22) آگے بھیجتا ہے۔ `--json` اور `--output json` دونوں مقامی JSON جواب دیتے ہیں۔ رپورٹ اس مقامی CLI میں سائن ان کردہ اکاؤنٹ سے تعلق رکھتی ہے۔ خریدے گئے کریڈٹ بیلنس کے لیے، مقامی [`/credits` پینل](https://antigravity.google/docs/cli/commands/credits/) کھولیں۔ کریڈٹ کا استعمال آپٹ ان ہے۔ اپنے پلان کا کوٹہ ختم ہونے کے بعد کریڈٹس خرچ کرنے کے لیے اہل ذاتی اکاؤنٹ کے لیے Antigravity CLI ترتیبات میں [`useG1Credits`](https://antigravity.google/docs/cli/credits/#settings-configuration) فعال کریں۔
 
 ### `omniroute pricing`
 
@@ -252,7 +238,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` `GET /api/pricing/defaults` پڑھتا ہے۔ اس کے بجائے انفرادی ماڈل کی قیمتوں میں ترمیم کرنے کے لیے، استعمال کریں۔** قیمتوں کا تعین** ڈیش بورڈ صفحہ یا `PATCH /api/pricing`۔

@@ -251,9 +251,9 @@ Awọn fọto fọto ti wa ni ya** lori gbogbo ìbéèrè** ti o nlo iye owo > 0
 
 ## SenseNova Tokini Eto ipin
 
-Iwontunwonsi Eto Token SenseNova jẹ ifihan nikan nipasẹ console SenseNova, eyiti o kọ bọtini API itọkasi. Lati ka, OmniRoute nilo ami isọdọtun lati iwọle console (`signin.sensecore.cn`) ti o fipamọ sori asopọ. Laisi ọkan, ko si ipin ti o han fun asopọ.
+Iwontunwonsi Eto Token SenseNova jẹ ifihan nikan nipasẹ console SenseNova, eyiti o kọ bọtini API itọkasi. Lati ka, OmniRoute nilo ami isọdọtun lati iwọle console (`signin.sensecore.cn`) ti o fipamọ sori asopọ. Laisi ọkan, ko si ipin kan ti o han fun asopọ.
 
-**Kini awọn asopọ:** olupese `sensenova` ti a ṣe sinu rẹ, ati OpenAI- tabi awọn asopọ aṣa ibaramu Anthropic ti ogun `providerSpecificData.baseUrl` jẹ `token.sensenova.cn` (`open-sse/services/usage/sensenovaTokenPlan.ts`).
+**Kini awọn asopọ:** olupese `sensenova` ti a ṣe sinu rẹ, ati OpenAI- tabi awọn isopọ aṣa ibaramu Anthropic ti ogun `providerSpecificData.baseUrl` jẹ `token.sensenova.cn` (`open-sse/services/usage/sensenovaTokenPlan.ts`).
 
 **Titoju ami naa:** ko si aaye dasibodu fun o. Kọ nipasẹ API asopọ olupese, eyiti o nilo auth iṣakoso ( [MANAGEMENT-AUTH.md](./MANAGEMENT-AUTH.md) ) ati dapọ `providerSpecificData` pẹlu awọn bọtini ti o ti fipamọ tẹlẹ:
 
@@ -276,7 +276,7 @@ curl -X PUT http://localhost:20128/api/providers/<connection-id> \
 
 ## OpenAdapter ètò ipin
 
-awọn asopọ OpenAdapter ṣe afihan ipin ipin wọn ninu** Lilo → Awọn opin Olupese** , ka lati `https://api.openadapter.in/v1/usage` pẹlu bọtini API kanna bi iwiregbe (`open-sse/services/usage/openadapter.ts`). OpenAdapter ṣe ijabọ awọn ipin ogorun, kii ṣe awọn iṣiro ibeere, fun awọn window mẹrin: wakati 5, lojoojumọ, ọsẹ ati oṣooṣu. Ferese ojoojumọ jẹ ifihan nikan ati pe ko gba akọọlẹ kan kuro ni afisona. Isopọ pẹlu URL ipilẹ aṣa lori agbalejo miiran ko fihan ipin kankan, nitori bọtini rẹ ko firanṣẹ si OpenAdapter rara.
+awọn asopọ OpenAdapter ṣe afihan ipin ipin wọn ninu** Lilo → Awọn opin Olupese** , ka lati `https://api.openadapter.in/v1/usage` pẹlu bọtini API kanna bi iwiregbe (`open-sse/services/usage/openadapter.ts`). OpenAdapter ṣe ijabọ awọn ipin ogorun, kii ṣe awọn iṣiro ibeere, fun awọn window mẹrin: wakati 5, lojoojumọ, osẹ-sẹsẹ ati oṣooṣu. Ferese ojoojumọ jẹ ifihan nikan ati pe ko gba akọọlẹ kan kuro ni afisona. Isopọ pẹlu URL ipilẹ aṣa lori agbalejo miiran ko fihan ipin, nitori bọtini rẹ ko firanṣẹ si OpenAdapter rara.
 
 ---
 
@@ -382,7 +382,7 @@ Idaduro itan lilo jẹ tunto nipasẹ Awọn Eto aaye data ni UI tabi nipasẹ `
 
 Nipa aiyipada, itan lilo wa ni idaduro fun** 90 ọjọ** .
 
-Awọn aworan ifaworanhan ipin olupese jẹ gbigba lọtọ, pẹlu gige ti a ṣe sinu rẹ ti awọn ọjọ 90. Iye ti o fipamọ ni rọpo rẹ:** Awọn ifaworanhan Quota (awọn ọjọ)** ninu awọn Eto aaye data gba 1 si 365, ati `retention.quotaSnapshots` ninu API gba 1 si 3650. Eyikeyi fifipamọ lori oju-iwe dasibodu yẹn tun tọju iye ti o han ni aaye naa.
+Awọn aworan ifaworanhan ipin olupese jẹ gbigba lọtọ, pẹlu gige ti a ṣe sinu rẹ ti awọn ọjọ 90. Iye ti o fipamọ ni rọpo rẹ:** Awọn ifaworanhan Quota (awọn ọjọ)** ninu awọn Eto aaye data gba 1 si 365, ati `retention.quotaSnapshots` ninu API gba 1 si 3650. Fifipamọ awọn Eto aaye data ni dasibodu tun tọju iye ti o han ni aaye yẹn.
 
 ### Nu kuro
 
@@ -390,7 +390,7 @@ Awọn igbasilẹ atijọ ti di mimọ nipasẹ `src/lib/db/cleanup.ts`:
 
 - Ti nfa nipasẹ ilana cron abẹlẹ
 - Npa awọn igbasilẹ kuro lati `usage_history` ti o dagba ju eto idaduro `usageHistory` ti a tunto
-- Ṣe itọju awọn ori ila ni ṣiṣiṣẹ fun bọtini-bọtini ọsẹ ọsẹ USD tabi opin ami input/output ṣi ka, paapaa nigba ti eto idaduro kuru ju ferese opin yẹn lọ.
+- Ṣe itọju awọn ori ila ni ṣiṣiṣẹ fun bọtini-bọtini ọsẹ ọsẹ USD tabi opin ami input/output ṣi ka, paapaa nigbati eto idaduro ba kuru ju ferese opin yẹn lọ.
 
 ### Ifoju ipamọ
 
@@ -435,7 +435,7 @@ const response = await openai.chat({
 
 ### 3. Lo funmorawon
 
-RTK + Caveman funmorawon fipamọ** 15-95% lori awọn akoko ọpa-eru** :
+RTK + Caveman funmorawon fipamọ** 15-95% lori awọn akoko irinṣẹ-eru** :
 
 ```ts
 const config = {

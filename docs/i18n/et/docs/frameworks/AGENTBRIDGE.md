@@ -225,7 +225,7 @@ Või kasutage armatuurlaual nuppu "Trust Cert" (käivitab teie OS jaoks sobiva k
 
 #### Elektronipõhine IDEs ignoreerib OS usalduspoodi (`NODE_EXTRA_CA_CERTS`)
 
-Mõned IDEs — eriti**Antigravity IDE** ja muud Electron / VS koodist tuletatud rakendused — koondavad oma Node.js käitusaja, mis** ei konsulteeri OS usalduspoega** väljamineva `fetch`/HTTPS jaoks. CA OS/NSS tasemel usaldamisest piisab IDE-i algupärasele** tagaprogramm** (nt Go keeleserver, mis kasutab OS CA kimpu. Antigravity 2.25.0 macOS -i server lükkas OS-i usaldusväärse CA tagasi, vt Teadaolevad piirangud punktis 5), kuid**Electron esiosa** TLS — siiski ebaõnnestub, kui rakendus _logitakse välja_ või kuvatakse _"ühendusviga"_, kuigi MITM logi näitab taustaprogrammi alglaadimiskutseid, mis tagastavad `200`. Vaja on kahte sammu ja mõlemad on olulised:
+Mõned IDEs — eriti**Antigravity IDE** ja muud Electron / VS koodist tuletatud rakendused — koondavad oma Node.js käitusaja, mis** ei konsulteeri OS usalduspoega** väljamineva `fetch`/HTTPS jaoks. CA OS/NSS tasemel usaldamisest piisab IDE-i algupärasele** taustaprogramm** (nt Go keeleserver, mis kasutab OS CA kimpu. Antigravity 2.25.0 macOS -i server lükkas OS-i usaldusväärse CA tagasi, vt Teadaolevad piirangud punktis 5), kuid**Electron esiosa** TLS — siiski ebaõnnestub, kui rakendus _logitakse välja_ või kuvatakse _"ühendusviga"_, kuigi MITM logi näitab taustaprogrammi alglaadimiskutseid, mis tagastavad `200`. Vaja on kahte sammu ja mõlemad on olulised:
 
 1. Suunake käitusaeg selgelt CA :
    ```bash
@@ -279,7 +279,7 @@ Igal agendikaardil on ka oma** Taasta vaikeseade** nupp (`POST /api/tools/agent-
 
 **Diagnostika kontrollid** (`summarizeDiagnostics()` in `src/mitm/inspector/diagnostics.ts`). Marsruut käivitab iga jaoks tõhusa sondi ja toidab tõeväärtused puhtasse kokkuvõtvasse; tagastatakse üks `healthy` -otsus pluss vihje ebaõnnestumise kohta:
 
-| Kontrollige nime   | Mida see kontrollib                                     | Vihje ebaõnnestumise kohta                                                                                                                           |
+| Kontrolli nime     | Mida see kontrollib                                     | Vihje ebaõnnestumise kohta                                                                                                                           |
 | ------------------ | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `server-running`   | MITM serveri protsess on aktiivne                       | " MITM server ei tööta. Käivitage see vahekaardilt AgentBridge."                                                                                     |
 | `server-reachable` | MITM server aktsepteerib ühendusi oma pordis (TCP sond) | " MITM server ei aktsepteeri oma pordis ühendusi. Kontrollige, kas port on vaba ja teil on selle sidumise õigused."                                  |
@@ -313,7 +313,7 @@ Eksport sisaldab täpselt kolme tükki (sisseehitatud vaikeseaded on tahtlikult*
 }
 ```
 
-**Impordi käitumine** (`POST /api/tools/agent-bridge/config`): möödaviigumustrid ja agendipõhised kaardid** asendada hulgimüük** ; lisatakse kohandatud hostid** idempotentselt** (`INSERT OR IGNORE`). Vastuses teatatakse, kui palju neist rakendati:
+**Impordi käitumine** (`POST /api/tools/agent-bridge/config`): möödaviigumustrid ja agendipõhised kaardid** asendada hulgimüük** ; lisatakse kohandatud hostid** idempotentselt** (`INSERT OR IGNORE`). Fail, mis kaardistab sama mudeli rohkem kui üks kord ühe agendi jaoks, lükatakse tagasi käsuga `400` ja midagi ei salvestata. Vastuses teatatakse, kui palju neist rakendati:
 
 ```jsonc
 { "ok": true, "bypassPatterns": 1, "customHosts": 1, "agents": 1 }
@@ -474,38 +474,38 @@ Kui AgentBridge katkestab, kuid kõik taotlused ebaõnnestuvad:
 
 ## §7 API viide
 
-Kõik marsruudid on `LOCAL_ONLY` (ainult loopback-liidesel, jõustatakse enne autentimist) ja `SPAWN_CAPABLE`. Vt `src/server/authz/routeGuard.ts`.
+Kõik marsruudid on `LOCAL_ONLY` (ainult silmus, jõustatakse enne autentimist) ja `SPAWN_CAPABLE`. Vaadake `src/server/authz/routeGuard.ts`.
 
-Baastee: `/api/tools/agent-bridge/`
+Põhitee: `/api/tools/agent-bridge/`
 
-| Meetod              | Tee                                            | Kirjeldus                                                                                                                          |
-| ------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| GET                 | `/api/tools/agent-bridge/state`                | Serveri globaalne olek + iga agendi tuvastus/olek                                                                                  |
-| GET                 | `/api/tools/agent-bridge/agents`               | Registreeritud agentide loend (id, nimi, hostid, kasutatavus, olek)                                                                |
-| GET                 | `/api/tools/agent-bridge/agents/{id}`          | Ühe agendi olek (sihtkonfiguratsioon + tuvastus + salvestatud olek)                                                                |
-| PATCH               | `/api/tools/agent-bridge/agents/{id}`          | Agendi `setup_completed` värskendamine                                                                                             |
-| GET                 | `/api/tools/agent-bridge/agents/{id}/detect`   | Agendi tuvastusproovi käivitamine (`installed`, `version?`, `path?`)                                                               |
-| POST                | `/api/tools/agent-bridge/agents/{id}/dns`      | Agendi DNS-i lubamine/keelamine (`{enabled: boolean}`)                                                                             |
-| GET                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Agendi mudelivastendused                                                                                                           |
-| PUT                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Mudelivastenduste asendamine                                                                                                       |
-| POST                | `/api/tools/agent-bridge/agents/{id}/reset`    | Vaikeseadete taastamine: selle agendi DNS-i võltsimise tühistamine, vastenduste kustutamine ja oleku lähtestamine (vt §3.6)        |
-| POST                | `/api/tools/agent-bridge/server`               | Serveri käivitamine/peatamine/taaskäivitamine (`action: "start"\|"stop"\|"restart"\|"trust-cert"\|"regenerate-cert"`)              |
-| GET                 | `/api/tools/agent-bridge/cert`                 | Serdi olek (`exists`, `trusted`, `path`)                                                                                           |
-| POST                | `/api/tools/agent-bridge/cert`                 | MITM-i juur-CA usaldamine (installimine)                                                                                           |
-| DELETE              | `/api/tools/agent-bridge/cert`                 | MITM-i juur-CA usalduse eemaldamine — idempotentne (vt §3.6)                                                                       |
-| POST                | `/api/tools/agent-bridge/cert/regenerate`      | Aktiivse serdi uuesti genereerimine serdimudelit muutmata (pärand-lehtsert või juur-CA rotatsioon — vt §3.1)                       |
-| GET                 | `/api/tools/agent-bridge/cert/download`        | Aktiivse PEM-serdi voogedastus allalaadimiseks (juur-CA mudeli korral `ca.crt`, pärand-lehtserdi installi korral `server.crt`)     |
-| GET                 | `/api/tools/agent-bridge/bypass`               | Möödavoolumustrite loend (`default` + `user`)                                                                                      |
-| POST                | `/api/tools/agent-bridge/bypass`               | Kasutaja määratud möödavoolumustrite täielik asendamine                                                                            |
-| DELETE              | `/api/tools/agent-bridge/bypass?pattern=...`   | Ühe kasutaja määratud möödavoolumustri eemaldamine                                                                                 |
-| GET                 | `/api/tools/agent-bridge/diagnose`             | Hõivekonveieri enesetest (vt §3.6)                                                                                                 |
-| POST                | `/api/tools/agent-bridge/repair`               | Omanikuta MITM-i süsteemioleku tagasivõtmine (vt §3.6)                                                                             |
-| GET                 | `/api/tools/agent-bridge/config`               | Teisaldatava konfiguratsiooni eksportimine JSON-ina (vt §3.7)                                                                      |
-| POST                | `/api/tools/agent-bridge/config`               | Teisaldatava konfiguratsiooni importimine JSON-ina (vt §3.7)                                                                       |
-| GET                 | `/api/tools/agent-bridge/upstream-ca`          | Konfigureeritud ülesvoolu-CA tee hankimine                                                                                         |
-| POST                | `/api/tools/agent-bridge/upstream-ca`          | Ülesvoolu-CA tee valideerimine + püsiv salvestamine                                                                                |
-| POST                | `/api/tools/agent-bridge/upstream-ca/test`     | Ülesvoolu-CA tee ainult valideerimine (proovikäivitus) — ei salvestata püsivalt                                                    |
-| GET / POST / DELETE | `/api/tools/agent-bridge/tproxy`               | TPROXY läbipaistva dekrüptimisega hõiverežiim — vt `docs/security/MITM-TPROXY-DECRYPT.md` (git; ei kompileerita kataloogi `/docs`) |
+| meetod              | Tee                                            | Kirjeldus                                                                                                                    |
+| ------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| GET                 | `/api/tools/agent-bridge/state`                | Globaalne serveri olek + agendi kohta detection/status                                                                       |
+| GET                 | `/api/tools/agent-bridge/agents`               | Registreeritud agentide loend (id, nimi, hostid, elujõulisus, osariik)                                                       |
+| GET                 | `/api/tools/agent-bridge/agents/{id}`          | Ühe agendi olek (sihtkonfiguratsiooni + tuvastamise + salvestatud olek)                                                      |
+| PATCH               | `/api/tools/agent-bridge/agents/{id}`          | Värskendage agendi `setup_completed`                                                                                         |
+| GET                 | `/api/tools/agent-bridge/agents/{id}/detect`   | Käivitage agendi tuvastamise sond (`installed`, `version?`, `path?`)                                                         |
+| POST                | `/api/tools/agent-bridge/agents/{id}/dns`      | Enable/disable DNS agendi jaoks (`{enabled: boolean}`)                                                                       |
+| GET                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Agendi mudelite kaardistamine                                                                                                |
+| PUT                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Asendage mudeli vastendused                                                                                                  |
+| POST                | `/api/tools/agent-bridge/agents/{id}/reset`    | Taasta vaikeseade: eemaldage selle agendi DNS võltsimine, tühjendage selle vastendused, lähtestage olek (vt §3.6)            |
+| POST                | `/api/tools/agent-bridge/server`               | Start/stop/restart server (`action: "start"\|"stop"\|"restart"\|"trust-cert"\|"regenerate-cert"`)                            |
+| GET                 | `/api/tools/agent-bridge/cert`                 | Serdi olek (`exists`, `trusted`, `path`)                                                                                     |
+| POST                | `/api/tools/agent-bridge/cert`                 | Usaldage (installige) MITM juurt CA                                                                                          |
+| DELETE              | `/api/tools/agent-bridge/cert`                 | Ebausaldage (eemaldage) MITM juur CA — idempotent (vt §3.6)                                                                  |
+| POST                | `/api/tools/agent-bridge/cert/regenerate`      | Taastage aktiivne sert ilma serdi mudelit muutmata (pärandleht või juur-CA rotatsioon — vt §3.1)                             |
+| GET                 | `/api/tools/agent-bridge/cert/download`        | Voogesitage allalaadimiseks aktiivset PEM sertifikaati (`ca.crt` juur-CA mudeli all, `server.crt` pärand-lehe installimisel) |
+| GET                 | `/api/tools/agent-bridge/bypass`               | Möödasõidumustrite loend (`default` + `user`)                                                                                |
+| PUT / POST          | `/api/tools/agent-bridge/bypass`               | Asenda kasutaja määratud möödaviigumustrid hulgimüük; server loeb neid käivitamisel                                          |
+| DELETE              | `/api/tools/agent-bridge/bypass?pattern=...`   | Eemaldage üksainus kasutaja määratud möödaviigumuster                                                                        |
+| GET                 | `/api/tools/agent-bridge/diagnose`             | Capture-pipeline enesetest (vt §3.6)                                                                                         |
+| POST                | `/api/tools/agent-bridge/repair`               | Tühista orvuks jäänud MITM süsteemi olek (vt §3.6)                                                                           |
+| GET                 | `/api/tools/agent-bridge/config`               | Ekspordi kaasaskantav konfiguratsioon JSON (vt §3.7)                                                                         |
+| POST                | `/api/tools/agent-bridge/config`               | Import portable config JSON (vt §3.7)                                                                                        |
+| GET                 | `/api/tools/agent-bridge/upstream-ca`          | Seadistage ülesvoolu CA tee                                                                                                  |
+| POST                | `/api/tools/agent-bridge/upstream-ca`          | Kinnitage + püsivus ülesvoolu CA tee                                                                                         |
+| POST                | `/api/tools/agent-bridge/upstream-ca/test`     | Ainult kinnitamine (kuivkäivitus) ülesvoolu CA tee — ei püsi                                                                 |
+| GET / POST / DELETE | `/api/tools/agent-bridge/tproxy`               | TPROXY läbipaistev-dekrüpteeri püüdmisrežiim — vt `docs/security/MITM-TPROXY-DECRYPT.md` (git; pole kompileeritud `/docs`)   |
 
 Täielikud OpenAPI skeemid: `docs/openapi.yaml` → silt `AgentBridge`.
 

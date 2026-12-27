@@ -116,45 +116,31 @@ Không có khoản phí speech/image lịch sử nào được phát minh hoặc
 
 ---
 
-## Bảng điều khiển: trang Chi phí
+## Trang tổng quan: trang Chi phí
 
-Trang **Chi phí** nằm tại `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Giao diện chính của trang là tab **Tổng quan chi phí**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-tải toàn bộ dữ liệu từ `GET /api/usage/analytics`.
+các** Chi phí** trang tồn tại ở `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Quan điểm chính của nó là** Tổng quan về chi phí** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), tải mọi thứ từ `GET /api/usage/analytics`.
 
-Nội dung hiển thị:
+Những gì nó cho thấy:
 
-- **Các ô chi tiêu** — chi tiêu ước tính cho _Hôm nay (1d)_, _7 ngày_, _30 ngày_ và khoảng
-  thời gian đã chọn. Bộ chọn khoảng thời gian: `7d`, `30d`, `90d`, `all`.
-- **Các chỉ số chính** — số yêu cầu trong khoảng thời gian, nhà cung cấp đang hoạt động, mô hình đang hoạt động, chi phí
-  trung bình cho mỗi yêu cầu.
-- **Trình khám phá chi phí** — bảng có thể sắp xếp/lọc, được nhóm theo **nhà cung cấp**, **mô hình**,
-  **khóa API**, **tài khoản** hoặc **cấp dịch vụ**, kèm theo chi phí, số yêu cầu, token, chi phí
-  trung bình/yêu cầu và % tỷ trọng trên tổng chi phí.
-- **Mức sử dụng token** — tổng số token / token đầu vào / token đầu ra và tỷ lệ đầu vào:đầu ra.
-- **Hiệu quả định tuyến** — số lần dự phòng, tỷ lệ dự phòng và độ bao phủ của mô hình được yêu cầu.
-- **Dự báo hàng tháng** — dự báo chi tiêu cuối tháng dựa trên mức trung bình hàng ngày gần đây.
-- **So sánh kỳ** — % thay đổi giữa nửa đầu và nửa sau của khoảng thời gian.
-- **Biểu đồ** — xu hướng chi phí hàng ngày, tỷ trọng nhà cung cấp (biểu đồ tròn), các nhà cung cấp hàng đầu, các mô hình hàng đầu, chi phí
-  theo khóa API, chi phí theo tài khoản, quy luật sử dụng hàng tuần và bản đồ nhiệt hoạt động.
-- **Xuất dữ liệu** — tải xuống khoảng thời gian hiện tại dưới dạng **CSV** hoặc **JSON** (các nút sẽ xuất hiện
-  khi có dữ liệu chi phí khác 0).
+- **Gạch chi tiêu** chi tiêu ước tính — cho _Hôm nay (1ngày)_, _7d_, _30d_ và khoảng thời gian đã chọn. Bộ chọn phạm vi: `7d`, `30d`, `90d`, `all`.
+- **Số liệu về dòng tiêu đề** yêu cầu — trong cửa sổ, nhà cung cấp đang hoạt động, mô hình đang hoạt động, chi phí trung bình cho mỗi yêu cầu.
+- **Trình khám phá chi phí** — một bảng sortable/filterable được nhóm theo** nhà cung cấp** ,** người mẫu** ,** khóa API** ,** tài khoản** , hoặc** tầng dịch vụ** , với chi phí, yêu cầu, mã thông báo, cost/request trung bình và % chia sẻ trên tổng số.
+- **Sử dụng mã thông báo** tổng số — /mã thông báo đầu vào/đầu ra và tỷ lệ đầu vào:đầu ra.
+- **Hiệu quả định tuyến** số lượng dự phòng —, tỷ lệ dự phòng và mức độ phù hợp của mô hình được yêu cầu.
+- **Dự báo hàng tháng** — mức chi tiêu của tháng này tính đến thời điểm hiện tại, cộng với mức trung bình hàng ngày gần đây cho mỗi ngày còn lại trong tháng.
+- **So sánh thời kỳ** — % thay đổi giữa nửa đầu và nửa sau của cửa sổ.
+- **Biểu đồ** xu hướng chi phí hàng ngày —, chia sẻ của nhà cung cấp (bánh), nhà cung cấp hàng đầu, mô hình hàng đầu, chi phí theo khóa API, chi phí theo tài khoản, mô hình sử dụng hàng tuần và bản đồ nhiệt hoạt động.
+- **Xuất khẩu** — tải xuống cửa sổ hiện tại dưới dạng**CSV** hoặc**JSON** (các nút xuất hiện khi có dữ liệu chi phí khác 0).
 
-Khi không có lưu lượng được tính giá, các hàng sẽ hiển thị nhãn "Cũ / Miễn phí" thay vì `$0`,
-phản ánh mô hình theo dõi khoản tiết kiệm.
+Khi không có lưu lượng truy cập được định giá, các hàng hiển thị dưới dạng nhãn "Cũ / Miễn phí" thay vì `$0`, phản ánh mô hình theo dõi tiết kiệm.
 
-### Các trang con liên quan đến Chi phí
+### Trang phụ chi phí liên quan
 
-Khu vực Chi phí cũng bao gồm (tất cả đều nằm trong `/dashboard/costs/`):
+Khu vực Chi phí cũng lưu trữ (tất cả đều nằm trong `/dashboard/costs/`):
 
-- **Định giá** (`/dashboard/costs/pricing`) — xem và ghi đè giá theo từng mô hình (hiển thị
-  tab Định giá dùng chung).
-- **Ngân sách** (`/dashboard/costs/budget`) — đặt giới hạn chi tiêu theo từng phạm vi (hiển thị tab
-  Ngân sách dùng chung).
-- **Chia sẻ hạn ngạch** (`/dashboard/costs/quota-share`) — các nhóm hạn ngạch dùng chung và chế độ xem tốc độ
-  tiêu thụ.
+- **Định giá** (`/dashboard/costs/pricing`) — xem và ghi đè giá theo từng mẫu (hiển thị tab Giá được chia sẻ).
+- **Ngân sách** (`/dashboard/costs/budget`) — đặt giới hạn chi tiêu cho mỗi phạm vi (hiển thị tab Ngân sách được chia sẻ).
+- **Chia sẻ hạn ngạch** (`/dashboard/costs/quota-share`) — nhóm hạn ngạch chia sẻ và lượt xem tỷ lệ đốt cháy.
 
 ---
 
@@ -207,7 +193,7 @@ Tất cả những điều này đều yêu cầu xác thực quản lý (loopba
 
 ## CLI
 
-CLI của OmniRoute hiển thị các lệnh chi phí, cách sử dụng và giá cả (được đăng ký trong [`bin/cli/commands/registry.mjs`](../../bin/cli/commands/registry.mjs) ).
+CLI của OmniRoute hiển thị các lệnh chi phí, mức sử dụng và giá cả (được đăng ký trong [`bin/cli/commands/registry.mjs`](../../bin/cli/commands/registry.mjs) ).
 
 ### `omniroute cost`
 
@@ -218,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Các cột: nhóm, yêu cầu, mã thông báo in/out, chi phí (USD) và % trên tổng số. Một dòng tổng lớn được in ở cuối (được chặn bằng `--quiet` hoặc `--output json`).
@@ -227,10 +213,10 @@ Các cột: nhóm, yêu cầu, mã thông báo in/out, chi phí (USD) và % trê
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -251,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` đọc `GET /api/pricing/defaults`. Thay vào đó, để chỉnh sửa giá của từng mẫu, hãy sử dụng** Định giá** trang bảng điều khiển hoặc `PATCH /api/pricing`.

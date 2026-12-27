@@ -119,47 +119,29 @@ Nobena zgodovinska dajatev speech/image ni izmišljena ali zapolnjena. Zaračuna
 
 ## Nadzorna plošča: stran Stroški
 
-Stran **Stroški** je na naslovu `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Njen glavni pogled je zavihek **Pregled stroškov**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-ki vse podatke naloži prek `GET /api/usage/analytics`.
+The** Stroški** stran živi na `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Njegov glavni pogled je** Pregled stroškov** zavihek (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), ki naloži vse iz `GET /api/usage/analytics`.
 
 Kaj prikazuje:
 
-- **Ploščice s porabo** — ocenjeni stroški za _danes (1d)_, _7d_, _30d_ in izbrano
-  časovno obdobje. Izbirnik obdobja: `7d`, `30d`, `90d`, `all`.
-- **Ključne metrike** — zahteve v časovnem obdobju, aktivni ponudniki, aktivni modeli in
-  povprečni strošek na zahtevo.
-- **Raziskovalec stroškov** — tabela z možnostjo razvrščanja in filtriranja, združena po
-  **ponudniku**, **modelu**, **ključu API**, **računu** ali **ravni storitve**, s stroški,
-  zahtevami, žetoni, povprečnim stroškom na zahtevo in odstotnim deležem celote.
-- **Poraba žetonov** — skupno število ter število vhodnih in izhodnih žetonov ter razmerje
-  med vhodnimi in izhodnimi žetoni.
-- **Učinkovitost usmerjanja** — število preklopov na nadomestno možnost, stopnja takih
-  preklopov in pokritost zahtevanega modela.
-- **Mesečna napoved** — napoved stroškov do konca meseca na podlagi nedavnega dnevnega
-  povprečja.
-- **Primerjava obdobij** — odstotna sprememba med prvo in drugo polovico časovnega obdobja.
-- **Grafikoni** — dnevni trend stroškov, delež ponudnikov (tortni grafikon), vodilni
-  ponudniki, vodilni modeli, stroški po ključu API, stroški po računu, tedenski vzorec
-  uporabe in toplotni zemljevid dejavnosti.
-- **Izvoz** — prenos trenutnega časovnega obdobja v obliki **CSV** ali **JSON** (gumba se
-  prikažeta, ko obstajajo podatki o stroških, večji od nič).
+- **Porabite ploščice** — ocenjena poraba za _Danes (1d)_, _7d_, _30d_ in izbrano okno. Izbirnik obsega: `7d`, `30d`, `90d`, `all`.
+- **Meritve naslova** zahteve — v oknu, aktivni ponudniki, aktivni modeli, povprečna cena na zahtevo.
+- **Raziskovalec stroškov** — tabela sortable/filterable združena po** ponudnik** ,** model** ,** ključ API** ,** račun** , oz** storitveni nivo** , s stroški, zahtevami, žetoni, povprečnim cost/request in deležem skupnega %.
+- **Uporaba žetona** — total/input/output žetoni in razmerje input:output.
+- **Učinkovitost usmerjanja** nadomestno število —, nadomestna stopnja in pokritost zahtevanega modela.
+- **Mesečna napoved** — dosedanja poraba tega meseca plus zadnje dnevno povprečje za vsak preostali dan v mesecu.
+- **Primerjava obdobij** — % spremembe med prvo in drugo polovico okna.
+- **Grafikoni** dnevni trend stroškov —, delež ponudnika (kolač), najboljši ponudniki, vrhunski modeli, stroški po ključu API, stroški po računu, tedenski vzorec uporabe in toplotni zemljevid dejavnosti.
+- **Izvozi** — prenesite trenutno okno kot**CSV** oz**JSON** (gumbi se prikažejo, ko so podatki o stroških, ki niso enaki nič).
 
-Ko ni obračunanega prometa, se v vrsticah namesto `$0` prikaže oznaka »Starejše / brezplačno«,
-kar odraža model sledenja prihrankom.
+Ko ni prometa po ceni, so vrstice upodobljene kot oznaka »Podedovano/brezplačno« namesto `$0`, kar odraža model sledenja prihrankom.
 
-### Povezane podstrani Stroškov
+### Podstrani s povezanimi stroški
 
-Območje Stroški vključuje tudi naslednje strani (vse pod `/dashboard/costs/`):
+Področje stroškov gosti tudi (vse pod `/dashboard/costs/`):
 
-- **Cene** (`/dashboard/costs/pricing`) — ogled in preglasitev cen za posamezne modele
-  (prikaže skupni zavihek Cene).
-- **Proračun** (`/dashboard/costs/budget`) — nastavitev omejitev porabe po obsegu
-  (prikaže skupni zavihek Proračun).
-- **Deljenje kvote** (`/dashboard/costs/quota-share`) — skladi skupne kvote in pogledi
-  stopnje porabe.
+- **Cene** (`/dashboard/costs/pricing`) ogled — in preglasitev cen po modelu (upodobi zavihek Cene v skupni rabi).
+- **Proračun** (`/dashboard/costs/budget`) — nastavi omejitve porabe na obseg (upodobi zavihek proračuna v skupni rabi).
+- **Delež kvote** (`/dashboard/costs/quota-share`) bazeni skupnih kvot — in pogledi stopnje izgorevanja.
 
 ---
 
@@ -223,7 +205,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Stolpci: skupina, zahteve, žetoni in/out, stroški (USD) in % skupne vrednosti. Skupna skupna vrstica je natisnjena na koncu (prikrita z `--quiet` ali `--output json`).
@@ -232,10 +214,10 @@ Stolpci: skupina, zahteve, žetoni in/out, stroški (USD) in % skupne vrednosti.
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -246,7 +228,7 @@ omniroute usage budget set <amount> [--scope global] [--period monthly]
 omniroute usage budget reset [scope]
 ```
 
-Zaženite `omniroute usage agy` na računalniku, kjer se prijavite v Antigravity CLI. Posreduje [izvorno poročilo o kvoti](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22) iz `agy usage`. Tako `--json` kot `--output json` vrneta izvorni odziv JSON. Poročilo pripada računu, vpisanem v ta lokalni CLI. Za kupljena dobroimetja odprite izvorno [ploščo `/credits`](https://antigravity.google/docs/cli/commands/credits/). Uporaba kredita je opt-in. Omogočite [`useG1Credits`](https://antigravity.google/docs/cli/credits/#settings-configuration) v nastavitvah Antigravity CLI za primeren osebni račun za porabo kreditov, ko zmanjka kvote vašega načrta.
+Zaženite `omniroute usage agy` na računalniku, kjer se prijavite v Antigravity CLI. Posreduje [izvorno poročilo o kvoti](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22) iz `agy usage`. Tako `--json` kot `--output json` vrneta izvorni odziv JSON. Poročilo pripada računu, vpisanem v ta lokalni CLI. Za kupljena dobroimetja odprite domačo [ploščo `/credits`](https://antigravity.google/docs/cli/commands/credits/). Uporaba kredita je opt-in. Omogočite [`useG1Credits`](https://antigravity.google/docs/cli/credits/#settings-configuration) v nastavitvah Antigravity CLI za primeren osebni račun za porabo kreditov, ko zmanjka kvote vašega načrta.
 
 ### `omniroute pricing`
 
@@ -256,7 +238,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` se bere `GET /api/pricing/defaults`. Če želite namesto tega urediti posamezne cene modelov, uporabite** Cene** stran nadzorne plošče ali `PATCH /api/pricing`.

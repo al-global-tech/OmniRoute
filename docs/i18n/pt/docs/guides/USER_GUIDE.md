@@ -749,14 +749,14 @@ Qualquer gateway que fale o OpenAI API (um proxy auto-hospedado, vLLM, um agrega
 2. **Nome** : um rótulo de visualização para o nó.
 3. **Prefixo** : o nome do encaminhamento. Os clientes chamam os modelos como `<prefix>/<model>`, pelo que um nó com prefixo `mygw` serve `mygw/gpt-4o-mini`. Obrigatório; não há restrição de caracteres.
 4. **Tipo API** : a família de endpoints que o gateway serve (conclusões de chat, respostas, incorporações, áudio, imagens).
-5. **Base URL** : a raiz API, até `/v1` inclusive (por exemplo `https://gateway.example.com/v1`), e não o caminho `/chat/completions` completo. Os gateways com caminhos não padrão definem-nos em** Configurações avançadas** (percurso do chat, percurso dos modelos).
+5. **Base URL** : a raiz API, até e incluindo `/v1` (por exemplo `https://gateway.example.com/v1`), e não o caminho `/chat/completions` completo. Os gateways com caminhos não padrão definem-nos em** Configurações avançadas** (percurso do chat, percurso dos modelos).
 6. O** Chave API (para verificação)** campo apenas testa a ligação. Após criar o nó, abra-o e utilize** Adicionar ligação** para armazenar a chave que os pedidos irão utilizar.
 
 O nó obtém um id interno no formato `openai-compatible-<apiType>-<uuid>`; nunca precisa de o digitar, o prefixo é o nome público.
 
 #### Prefixos reservados
 
-Um prefixo não pode ser o id ou o alias de um fornecedor integrado (por exemplo `openai`, `cf`), nem o id de um fornecedor desativado. O resolvedor de modelos verifica os ids e aliases integrados antes dos nós personalizados, pelo que um nó que utiliza um destes prefixos nunca receberia tráfego: `<prefix>/model` iria para o fornecedor integrado ou falharia o fecho se esse fornecedor fosse desativado. A criação ou edição de um nó com este prefixo é rejeitada com:
+Um prefixo não pode ser o id ou alias de um fornecedor integrado (por exemplo `openai`, `cf`), nem o id de um fornecedor retirado. O resolvedor de modelos verifica os ids e aliases integrados antes dos nós personalizados, pelo que um nó que utiliza um destes prefixos nunca receberia tráfego: `<prefix>/model` iria para o fornecedor integrado ou falharia o fecho se esse fornecedor fosse desativado. A criação ou edição de um nó com este prefixo é rejeitada com:
 
 ```text
 prefix: "<prefix>" is a reserved provider prefix — choose a different prefix (reserved ids/aliases cannot be used for custom nodes because requests like <prefix>/model route to a built-in provider or fail closed when retired)
@@ -770,7 +770,7 @@ Estas chaves vão para o `providerSpecificData` de uma ligação (por exemplo, a
 
 - `toolNameMaxLength` (inteiro, 1–1024) — para ligações compatíveis com o formato de chat OpenAI cuja gateway rejeita nomes de ferramentas longos. Os nomes mais longos são enviados como aliases curtos e restaurados na resposta. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go e Muse Code já alias de nomes com mais de 64 caracteres sem configuração. Um valor de ligação substitui o padrão Azure OpenAI /Azure AI Foundry (uma ligação Azure atrás de um gateway mais rigoroso) e define o limite para um nó compatível personalizado; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go e Muse Code mantêm o seu limite de registo e ignoram-no.
 - `quotaEndpoint` — o endpoint quota/credits do gateway, lê a gama de quotas do painel e o encaminhamento com reconhecimento de quotas. Funciona em ligações compatíveis com OpenAI e Anthropic; a forma completa está documentada em `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: configure-o como `"openai-format"` para manter os marcadores `cache_control` do cliente em pedidos no formato OpenAI, para upstreams que os aceitem, como LiteLLM ou proxies compatíveis com Anthropic. Está desativado por defeito. As ligações compatíveis com OpenAI também o possuem no painel, como** Passagem de controlo de cache** nas caixas de diálogo Adicionar e Editar ligação. Esta opção não é suficiente por si só. Com** Controlo de cache do cliente** em automático (o predefinido), os marcadores são mantidos apenas para pedidos de código Claude e apenas quando a ligação também define `cache.supportsPromptCaching` como `true`, como no exemplo abaixo. Para os guardar para cada cliente, escolha** Sempre preservar** em vez de. `PUT` substitui todo o objeto `cache`, pelo que envia ambas as chaves.
+- `cache.cacheControlPassthrough`: configure-o como `"openai-format"` para manter os marcadores `cache_control` do cliente em pedidos no formato OpenAI, para upstreams que os aceitem, como LiteLLM ou proxies compatíveis com Anthropic. Está desativado por defeito. As ligações compatíveis com OpenAI também o possuem no painel, como** Passagem de controlo de cache** nas caixas de diálogo Adicionar e Editar ligação. Esta opção não é suficiente por si só. Com** Controlo de cache do cliente** em automático (o predefinido), os marcadores são mantidos apenas para pedidos de código Claude e apenas quando a ligação também define `cache.supportsPromptCaching` como `true`, como no exemplo abaixo. Para os manter para cada cliente, deixe o passthrough ativado e defina** Controlo de cache do cliente** para** Sempre preservar** . `PUT` substitui todo o objeto `cache`, pelo que envia ambas as chaves.
 
 ```json
 {
@@ -806,7 +806,7 @@ OMNIROUTE_PEER_URLS=http://gateway-a:20128/v1
 OMNIROUTE_PEER_MAX_HOPS=4
 ```
 
-Apenas os pedidos enviados para um peer URL explicitamente incluído na lista de permissões recebem o cabeçalho `X-OmniRoute-Peer-Trace`. Um gateway rejeita uma instância repetida ID ou um orçamento de salto esgotado com HTTP `508 Loop Detected`; os fornecedores upstream comuns não recebem metadados de pares.
+Apenas os pedidos enviados para um peer URL explicitamente incluído na lista de permissões recebem o cabeçalho `X-OmniRoute-Peer-Trace`. Um gateway rejeita uma instância repetida ID ou orçamento de salto esgotado com HTTP `508 Loop Detected`; os fornecedores upstream comuns não recebem metadados de pares.
 
 O encadeamento de pares não é replicação de base de dados ou failover de host. Cada gateway mantém o estado SQLite, caches, contadores de taxas e sessões independentes. Utilize um proxy reverso com verificação de integridade ou failover de cliente para a disponibilidade active/passive ou active/active e nunca monte uma base de dados SQLite em várias instâncias OmniRoute em execução.
 
@@ -868,7 +868,7 @@ Retorna modelos agrupados por fornecedor com tipos (`chat`, `embedding`, `image`
 
 ### LLM Gateway Intelligence (Fase 9)
 
-- **Cache Semântico** — Armazena automaticamente em cache as respostas sem streaming e temperatura = 0 (ignorar com `X-OmniRoute-No-Cache: true`)
+- **Cache Semântico** — Armazena automaticamente em cache sem streaming, respostas de temperatura = 0 (ignorar com `X-OmniRoute-No-Cache: true`)
 - **Solicitar Idempotência** — desduplica pedidos em 5s através do cabeçalho `Idempotency-Key` ou `X-Request-Id`
 - **Acompanhamento do progresso** — Opt-in SSE events `event: progress` através do cabeçalho `X-OmniRoute-Progress: true`
 
@@ -1058,7 +1058,7 @@ OmniRoute implementa a resiliência ao nível do fornecedor com cinco componente
 
 ### Exportação/importação de base de dados
 
-Gerir backups de base de dados em** Configurações do painel → Sistema e armazenamento →** .
+Gerir backups de base de dados em** Painel → Definições → Sistema e armazenamento** .
 
 | Ação                         | Descrição                                                                                                                                                                         |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1144,10 +1144,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` é a rota nativa do Deepgram e necessita de uma chave API do Deepgram . Se apenas OpenRouter estiver configurado, utilize `openrouter/deepgram/nova-3`.
+O prefixo escolhe o fornecedor. Quando este fornecedor não tem chave, o pedido vai para o primeiro fornecedor ligado que lista o mesmo modelo, pelo que `deepgram/nova-3` passa por OpenRouter se apenas OpenRouter tiver uma chave.
 
 **Fala para Texto (transcrição)** fornecedores:
 
@@ -1249,19 +1249,19 @@ O router automático é totalmente descrito em [AUTO-COMBO.md](../routing/AUTO-C
 
 ---
 
-## 🔌 Integração com MCP e A2A
+## Integração 🔌 MCP e A2A
 
-O OmniRoute é simultaneamente um **servidor MCP** (Model Context Protocol) e um **servidor A2A** (Agent-to-Agent JSON-RPC 2.0). Qualquer IDE ou anfitrião de agentes compatível com MCP pode invocar diretamente as ferramentas do OmniRoute — sem necessidade de qualquer wrapper adicional.
+OmniRoute é ao mesmo tempo um** servidor MCP** (Protocolo de Contexto Modelo) e um** servidor A2A** (JSON-RPC 2.0 de agente para agente). Qualquer IDE ou host de agente compatível com MCP pode chamar ferramentas OmniRoute diretamente — sem necessidade de wrapper extra.
 
-### Transportes MCP
+### transporte MCP
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **HTTP transmissível**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (para plugins de IDE que prefiram stdio)
+- **HTTP transmitível** : `http://localhost:20128/api/mcp/stream`
+- **estúdio** : `omniroute --mcp` (para plugins IDE que preferem stdio)
 
-### Ligar o Claude Desktop
+### Ligue Claude Desktop
 
-Edite `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) ou o equivalente no Windows/Linux:
+Edite `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) ou equivalente em Windows/Linux:
 
 ```json
 {
@@ -1274,13 +1274,13 @@ Edite `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) 
 }
 ```
 
-### Ligar o Cursor / Continue / MCP do VS Code
+### Ligar Cursor / Continuar / código VS MCP
 
-Utilize o URL SSE `http://localhost:20128/api/mcp/sse` e uma chave de API Bearer gerada em **Painel → Chaves de API**.
+Utilize o SSE URL `http://localhost:20128/api/mcp/sse` e uma chave Bearer API gerada em** Chaves de painel → API** .
 
-### Âmbitos
+### Escopos
 
-Atualmente, o MCP define 32 âmbitos com nome. Cada chave Bearer pode ser limitada a âmbitos específicos — consulte [MCP-SERVER.md](../frameworks/MCP-SERVER.md) para obter o inventário oficial de âmbitos e ferramentas e [A2A-SERVER.md](../frameworks/A2A-SERVER.md) para obter o esquema JSON-RPC.
+MCP define escopos nomeados. Cada chave Bearer pode ser limitada a escopos específicos — consulte [MCP-SERVER.md](../frameworks/MCP-SERVER.md) para o escopo oficial e inventário de ferramentas e [A2A-SERVER.md](../frameworks/A2A-SERVER.md) para o esquema JSON-RPC.
 
 ---
 

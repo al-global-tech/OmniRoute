@@ -118,43 +118,29 @@ Tiada caj speech/image sejarah dicipta atau diisi semula. Bil pembekal kekal seb
 
 ## Papan pemuka: halaman Kos
 
-Halaman **Kos** terletak di `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Paparan utamanya ialah tab **Gambaran Keseluruhan Kos**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-yang memuatkan segala-galanya daripada `GET /api/usage/analytics`.
+The** Kos** halaman tinggal di `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Pandangan utamanya ialah** Gambaran Keseluruhan Kos** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), yang memuatkan semuanya daripada `GET /api/usage/analytics`.
 
-Perkara yang dipaparkan:
+Apa yang ditunjukkan:
 
-- **Jubin perbelanjaan** — anggaran perbelanjaan untuk _Hari ini (1h)_, _7h_, _30h_, dan
-  tetingkap yang dipilih. Pemilih julat: `7d`, `30d`, `90d`, `all`.
-- **Metrik utama** — permintaan dalam tetingkap, penyedia aktif, model aktif, purata
-  kos bagi setiap permintaan.
-- **Penjelajah Kos** — jadual yang boleh diisih/ditapis dan dikumpulkan mengikut **penyedia**, **model**,
-  **kunci API**, **akaun**, atau **peringkat perkhidmatan**, dengan kos, permintaan, token, purata
-  kos/permintaan, dan % bahagian daripada jumlah.
-- **Penggunaan token** — jumlah / token input / token output dan nisbah input:output.
-- **Kecekapan penghalaan** — bilangan sandaran, kadar sandaran, dan liputan model yang diminta.
-- **Ramalan bulanan** — mengunjurkan perbelanjaan akhir bulan berdasarkan purata harian terkini.
-- **Perbandingan tempoh** — % perubahan antara separuh pertama dengan separuh kedua tetingkap.
-- **Carta** — trend kos harian, bahagian penyedia (pai), penyedia teratas, model teratas, kos
-  mengikut kunci API, kos mengikut akaun, corak penggunaan mingguan, dan peta haba aktiviti.
-- **Eksport** — muat turun tetingkap semasa sebagai **CSV** atau **JSON** (butang akan muncul
-  apabila terdapat data kos bukan sifar).
+- **Habiskan jubin** — anggaran perbelanjaan untuk _Hari ini (1h)_, _7h_, _30h_ dan tetingkap yang dipilih. Pemilih julat: `7d`, `30d`, `90d`, `all`.
+- **Metrik tajuk** permintaan — dalam tetingkap, pembekal aktif, model aktif, purata kos setiap permintaan.
+- **Penjelajah Kos** — jadual sortable/filterable dikumpulkan mengikut** pembekal** ,** model** ,** kunci API** ,** akaun** , atau** peringkat perkhidmatan** , dengan kos, permintaan, token, purata cost/request dan bahagian-daripada-jumlah %.
+- **Penggunaan token** — jumlah / input / output token dan nisbah input:output.
+- **Kecekapan penghalaan** kiraan sandaran —, kadar sandaran dan liputan model yang diminta.
+- **Ramalan bulanan** — perbelanjaan bulan ini setakat ini, ditambah dengan purata harian baru-baru ini untuk setiap hari yang tinggal dalam bulan tersebut.
+- **Perbandingan tempoh** — % berubah antara separuh pertama dan kedua tetingkap.
+- **Carta** arah aliran kos harian —, bahagian penyedia (pai), penyedia teratas, model teratas, kos mengikut kunci API, kos mengikut akaun, corak penggunaan mingguan dan peta haba aktiviti.
+- **Eksport** — muat turun tetingkap semasa sebagai**CSV** atau**JSON** (butang muncul apabila terdapat data kos bukan sifar).
 
-Apabila tiada trafik berharga, baris dipaparkan dengan label "Legasi / Percuma" dan bukannya `$0`,
-yang mencerminkan model penjejak penjimatan.
+Apabila tiada trafik berharga, baris dipaparkan sebagai label "Legasi / Percuma" dan bukannya `$0`, mencerminkan model penjejak penjimatan.
 
-### Subhalaman Kos yang berkaitan
+### Kos Berkaitan sub-halaman
 
-Bahagian Kos juga menempatkan (semuanya di bawah `/dashboard/costs/`):
+Kawasan Kos juga menjadi tuan rumah (semua di bawah `/dashboard/costs/`):
 
-- **Penetapan Harga** (`/dashboard/costs/pricing`) — lihat dan ubah ganti harga bagi setiap model (memaparkan
-  tab Penetapan Harga yang dikongsi).
-- **Belanjawan** (`/dashboard/costs/budget`) — tetapkan had perbelanjaan bagi setiap skop (memaparkan tab
-  Belanjawan yang dikongsi).
-- **Perkongsian Kuota** (`/dashboard/costs/quota-share`) — kumpulan kuota dikongsi dan paparan kadar
-  penggunaan.
+- **penetapan harga** (`/dashboard/costs/pricing`) — melihat dan mengatasi harga setiap model (menjadikan tab Harga dikongsi).
+- **Bajet** (`/dashboard/costs/budget`) — menetapkan had perbelanjaan setiap skop (menjadikan tab Belanjawan dikongsi).
+- **Kongsi Kuota** (`/dashboard/costs/quota-share`) kolam kuota kongsi — dan pemandangan kadar pembakaran.
 
 ---
 
@@ -211,14 +197,14 @@ OmniRouteCLI mendedahkan kos, penggunaan dan arahan harga (didaftarkan dalam [`b
 
 ### `omniroute cost`
 
-Laporan kos diagregatkan daripada `/api/usage/analytics`.
+Laporan kos yang diagregatkan daripada `/api/usage/analytics`.
 
 ```bash
 omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Lajur: kumpulan, permintaan, token in/out, kos (USD), dan % daripada jumlah. Jumlah baris besar dicetak pada penghujung (ditindas dengan `--quiet` atau `--output json`).
@@ -227,10 +213,10 @@ Lajur: kumpulan, permintaan, token in/out, kos (USD), dan % daripada jumlah. Jum
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -251,10 +237,10 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
-> `pricing defaults show` baca `GET /api/pricing/defaults`. Sebaliknya, untuk mengedit harga model individu, gunakan** penentuan harga** halaman papan pemuka atau `PATCH /api/pricing`.
+> `pricing defaults show` baca `GET /api/pricing/defaults`. Sebaliknya, untuk mengedit harga model individu, gunakan** penetapan harga** halaman papan pemuka atau `PATCH /api/pricing`.
 
 ---
 

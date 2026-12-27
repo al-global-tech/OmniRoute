@@ -119,43 +119,29 @@ Hakuna malipo ya kihistoria speech/image ambayo yamevumbuliwa au kujazwa nyuma. 
 
 ## Dashibodi: ukurasa wa Gharama
 
-Ukurasa wa **Gharama** unapatikana kwenye `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Mwonekano wake mkuu ni kichupo cha **Muhtasari wa Gharama**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-ambacho hupakia kila kitu kutoka `GET /api/usage/analytics`.
+The** Gharama** ukurasa anaishi `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Mtazamo wake mkuu ni** Muhtasari wa Gharama** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), ambayo hupakia kila kitu kutoka `GET /api/usage/analytics`.
 
-Unachoonyesha:
+Inaonyesha nini:
 
-- **Vigae vya matumizi** — makadirio ya matumizi ya _Leo (1d)_, _7d_, _30d_, na kipindi
-  kilichochaguliwa. Kiteuzi cha kipindi: `7d`, `30d`, `90d`, `all`.
-- **Vipimo vikuu** — maombi ndani ya kipindi, watoa huduma wanaotumika, modeli zinazotumika, wastani wa
-  gharama kwa kila ombi.
-- **Kichunguzi cha Gharama** — jedwali linaloweza kupangwa/kuchujwa lililopangwa kwa **mtoa huduma**, **modeli**,
-  **ufunguo wa API**, **akaunti**, au **kiwango cha huduma**, likiwa na gharama, maombi, tokeni, wastani wa
-  gharama/ombi, na asilimia ya sehemu ya jumla.
-- **Matumizi ya tokeni** — jumla / tokeni za ingizo / tokeni za toleo na uwiano wa ingizo:toleo.
-- **Ufanisi wa uelekezaji** — idadi ya matumizi ya njia mbadala, kiwango cha matumizi ya njia mbadala, na ufikiaji wa modeli iliyoombwa.
-- **Utabiri wa kila mwezi** — hukadiria matumizi ya mwisho wa mwezi kutokana na wastani wa hivi karibuni wa kila siku.
-- **Ulinganisho wa vipindi** — mabadiliko ya asilimia kati ya nusu ya kwanza na ya pili ya kipindi.
-- **Chati** — mwenendo wa gharama wa kila siku, sehemu ya mtoa huduma (duara), watoa huduma wakuu, modeli kuu, gharama
-  kwa ufunguo wa API, gharama kwa akaunti, muundo wa matumizi wa kila wiki, na ramani ya joto ya shughuli.
-- **Hamisha** — pakua kipindi cha sasa kama **CSV** au **JSON** (vitufe huonekana
-  mara tu kunapokuwa na data ya gharama isiyo sifuri).
+- **Tumia tiles** — inakadiriwa kutumia kwa _Leo (1d)_, _7d_, _30d_, na dirisha lililochaguliwa. Kiteuzi cha safu: `7d`, `30d`, `90d`, `all`.
+- **Vipimo vya kichwa** — maombi kwenye dirisha, watoa huduma wanaofanya kazi, mifano hai, gharama ya wastani kwa kila ombi.
+- **Gharama Kichunguzi** — a sortable/filterable meza iliyopangwa kwa** mtoaji** ,** mfano** ,**API ufunguo** ,** akaunti** , au** daraja la huduma** , pamoja na gharama, maombi, tokeni, avg cost/request, na sehemu-ya-jumla %.
+- **Matumizi ya ishara** — jumla / pembejeo / tokeni za pato na pembejeo: uwiano wa pato.
+- **Ufanisi wa njia** — hesabu ya kurudi nyuma, kiwango cha kurudi nyuma, na ufunikaji wa muundo ulioombwa.
+- **Utabiri wa kila mwezi** — matumizi ya mwezi huu kufikia sasa, pamoja na wastani wa kila siku wa hivi majuzi kwa kila siku iliyosalia katika mwezi.
+- **Ulinganisho wa kipindi** — % mabadiliko kati ya nusu ya kwanza na ya pili ya dirisha.
+- **Chati** Mwenendo wa gharama ya kila siku ya —, hisa ya mtoa huduma (pai), watoa huduma bora, miundo bora, gharama kwa ufunguo wa API, gharama kulingana na akaunti, muundo wa matumizi ya kila wiki na ramani ya joto ya shughuli.
+- **Hamisha** — pakua kidirisha cha sasa kama**CSV** au**JSON** (vifungo vinaonekana mara moja kuna data isiyo ya sifuri ya gharama).
 
-Wakati hakuna trafiki yenye bei, safu mlalo huonyeshwa kwa lebo ya "Urithi / Bila malipo" badala ya `$0`,
-ikiakisi modeli ya kufuatilia akiba.
+Wakati hakuna trafiki ya bei, safu mlalo hutoa kama lebo ya "Legacy/Free" badala ya `$0`, inayoangazia modeli ya kufuatilia akiba.
 
-### Kurasa ndogo zinazohusiana na Gharama
+### Gharama Zinazohusiana kurasa ndogo
 
-Eneo la Gharama pia lina kurasa zifuatazo (zote chini ya `/dashboard/costs/`):
+Eneo la Gharama pia hupangisha (yote chini ya `/dashboard/costs/`):
 
-- **Bei** (`/dashboard/costs/pricing`) — tazama na ubatilishe bei za kila modeli (huonyesha
-  kichupo cha Bei kinachoshirikiwa).
-- **Bajeti** (`/dashboard/costs/budget`) — weka vikomo vya matumizi kwa kila upeo (huonyesha kichupo cha
-  Bajeti kinachoshirikiwa).
-- **Ushiriki wa Kiwango** (`/dashboard/costs/quota-share`) — vikundi vya kiwango kinachoshirikiwa na mionekano ya kasi ya
-  matumizi.
+- **Kuweka bei** (`/dashboard/costs/pricing`) — tazama na ubatilishe bei za kila muundo (hutoa kichupo cha Bei kilichoshirikiwa).
+- **Bajeti** (`/dashboard/costs/budget`) — kuweka vikomo vya matumizi kwa kila wigo (hutoa kichupo cha Bajeti iliyoshirikiwa).
+- **Sehemu ya Kushiriki** (`/dashboard/costs/quota-share`) — madimbwi ya upendeleo wa pamoja na mionekano ya kiwango cha kuchoma.
 
 ---
 
@@ -219,7 +205,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Safu wima: kikundi, maombi, tokeni in/out, gharama (USD), na % ya jumla. Mstari mkuu wa jumla huchapishwa mwishoni (kukandamizwa na `--quiet` au `--output json`).
@@ -228,10 +214,10 @@ Safu wima: kikundi, maombi, tokeni in/out, gharama (USD), na % ya jumla. Mstari 
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -252,7 +238,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` anasoma `GET /api/pricing/defaults`. Ili kuhariri bei za muundo mahususi badala yake, tumia** Kuweka bei** ukurasa wa dashibodi au `PATCH /api/pricing`.

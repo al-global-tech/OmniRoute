@@ -724,7 +724,7 @@ omniroute providers edit <id|name> --default-model <model>
 omniroute providers remove <id|name> --yes
 ```
 
-`providers add/import/auth/edit/remove` jẹ API-akọkọ ati nitorinaa ṣiṣẹ lodi si agbegbe ti nṣiṣe lọwọ tabi ipo isakoṣo latọna jijin. Iṣagbewọle iwe-ẹri yẹ ki o lo `--credential-stdin` tabi `--credential-env`; awọn ijabọ `--dry-run --json` nikan tun ṣe atunṣe presence/shape. `providers available` ka iwe-akọọlẹ OmniRoute ; `providers list/test/test-all/validate` ṣe idaduro ihuwasi SQLite agbegbe wọn ati pe ko nilo ki olupin naa nṣiṣẹ.
+`providers add/import/auth/edit/remove` jẹ API-akọkọ ati nitorinaa ṣiṣẹ lodi si agbegbe ti nṣiṣe lọwọ tabi ipo isakoṣo latọna jijin. Iṣagbewọle iwe-ẹri yẹ ki o lo `--credential-stdin` tabi `--credential-env`; awọn ijabọ `--dry-run --json` nikan tun ṣe atunṣe presence/shape. `providers available` ka iwe-akọọlẹ OmniRoute ; `providers list/test/test-all/validate` ka aaye data ti ẹrọ yii ko si nilo ki olupin naa nṣiṣẹ. Fun olupin latọna jijin, wo [Awọn aṣẹ ti o duro lori ẹrọ rẹ](../guides/REMOTE-MODE.md#commands-that-stay-on-your-machine).
 
 Fun aṣa OpenAI-ibaramu tabi ipade ibaramu Anthropic, so awọn iwe-ẹri si node ID ti o pada nipasẹ `omniroute nodes add`, ni lilo `omniroute keys add "$NODE_ID" --stdin`. Eyi nilo olupin ti nṣiṣẹ ati ijẹrisi iṣakoso fun ipo ti nṣiṣe lọwọ. CLI naa nlo `POST /api/providers`, eyiti o ṣe ifọwọsi ipade ati daakọ awọn eto ipari rẹ sinu asopọ. Ipade ti o padanu, ikuna aṣẹ, tabi olupin ti ko si da asise kan pada laisi ṣiṣẹda ijẹrisi isubu agbegbe kan.
 
@@ -748,7 +748,7 @@ omniroute auth export --force --format env               # Emit OMNIROUTE_<PROVI
 omniroute auth export --force --out creds.json           # Write to a file (created with 0600 permissions)
 ```
 
-`auth export` ni** agbegbe-nikan** (kika SQLite taara, ko si ipa ọna HTTP ) ati imọọmọ prints/writes** itele** `apiKey`/`accessToken`/`refreshToken`/`idToken` iye — ti o jẹ ẹya ara ẹrọ, ko kan kokoro. Ko si ohun ti a ka lati ibi ipamọ data, ati pe ko si ohun ti a sọ dicrypted, laisi `--force`. Ọpagun ikilọ stderr nigbagbogbo ma tẹ jade ṣaaju ki o to jade eyikeyi ọrọ pẹtẹlẹ. Nbeere `STORAGE_ENCRYPTION_KEY` lati ṣeto. Aaye kan ti o kuna lati yọkuro (bọtini stale, ciphertext ibaje) jẹ ijabọ bi `<field>DecryptFailed: true` dipo yiyọkuro gbogbo okeere tabi jijo aṣiṣe abẹlẹ naa.
+`auth export` ni** agbegbe-nikan** (kika SQLite taara, ko si ipa ọna HTTP ) ati imọọmọ prints/writes** itele** `apiKey`/`accessToken`/`refreshToken`/`idToken` iye — ti o jẹ ẹya ara ẹrọ, ko kan kokoro. Ko si ohun ti a ka lati ibi ipamọ data, ati pe ko si ohun ti a sọ dicrypted, laisi `--force`. Ọpagun ikilọ stderr nigbagbogbo ma tẹjade ṣaaju ki ọrọ pẹlẹbẹ eyikeyi ti jade. Nbeere `STORAGE_ENCRYPTION_KEY` lati ṣeto. Aaye kan ti o kuna lati yọkuro (bọtini stale, ciphertext ibaje) jẹ ijabọ bi `<field>DecryptFailed: true` dipo yiyọkuro gbogbo okeere tabi jijo aṣiṣe abẹlẹ naa.
 
 ### Miiran subcommands
 

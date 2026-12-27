@@ -116,45 +116,31 @@ Joks istorinis speech/image užtaisas nėra sugalvotas ar užpildytas. Sąskait�
 
 ---
 
-## Valdymo skydelis: puslapis „Išlaidos“
+## Informacijos suvestinė: išlaidų puslapis
 
-Puslapis **Išlaidos** yra adresu `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Pagrindinis jo rodinys yra skirtukas **Išlaidų apžvalga**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-kuris visus duomenis įkelia iš `GET /api/usage/analytics`.
+The** Išlaidos** puslapis gyvena `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Pagrindinis jo vaizdas yra** Kainų apžvalga** skirtuką (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), kuris įkelia viską iš `GET /api/usage/analytics`.
 
-Kas jame rodoma:
+Ką rodo:
 
-- **Išlaidų kortelės** — apskaičiuotos išlaidos per _šiandieną (1d)_, _7d_, _30d_ ir pasirinktą
-  laikotarpį. Laikotarpio parinkiklis: `7d`, `30d`, `90d`, `all`.
-- **Pagrindiniai rodikliai** — laikotarpio užklausos, aktyvūs teikėjai, aktyvūs modeliai, vidutinė
-  vienos užklausos kaina.
-- **Išlaidų naršyklė** — rikiuojama ir filtruojama lentelė, grupuojama pagal **teikėją**, **modelį**,
-  **API raktą**, **paskyrą** arba **paslaugos lygį**, kurioje pateikiama kaina, užklausos, žetonai, vidutinė
-  vienos užklausos kaina ir bendros sumos dalis procentais.
-- **Žetonų naudojimas** — bendras / įvesties / išvesties žetonų skaičius ir įvesties bei išvesties santykis.
-- **Maršruto parinkimo efektyvumas** — atsarginio perjungimo atvejų skaičius, jų dažnis ir prašomo modelio aprėptis.
-- **Mėnesio prognozė** — prognozuoja mėnesio pabaigos išlaidas pagal naujausią dienos vidurkį.
-- **Laikotarpių palyginimas** — procentinis pokytis tarp pirmosios ir antrosios laikotarpio pusės.
-- **Diagramos** — dienos išlaidų tendencija, teikėjų dalys (skritulinė diagrama), populiariausi teikėjai, populiariausi modeliai, išlaidos
-  pagal API raktą, išlaidos pagal paskyrą, savaitinis naudojimo modelis ir aktyvumo šilumos žemėlapis.
-- **Eksportavimas** — esamo laikotarpio duomenų atsisiuntimas **CSV** arba **JSON** formatu (mygtukai pasirodo,
-  kai yra išlaidų duomenų, kurių suma nėra lygi nuliui).
+- **Išleisk plyteles** — apskaičiuotos išlaidos _Šiandien (1 d.)_, _7 d._, _30 d. ir pasirinktame lange. Diapazono parinkiklis: `7d`, `30d`, `90d`, `all`.
+- **Antraštės metrika** — užklausos lange, aktyvūs teikėjai, aktyvūs modeliai, vidutinė kaina už užklausą.
+- **Kaštų tyrinėtojas** — sortable/filterable lentelė, sugrupuota pagal** teikėjas** ,** modelis** ,**API raktas** ,** sąskaitą** , arba** paslaugų lygis** , su kaina, užklausomis, prieigos raktais, vid. cost/request ir bendros dalies procentais.
+- **Žetonų naudojimas** — bendras / įvesties / išvesties žetonus ir įvesties: išvesties santykį.
+- **Maršruto efektyvumas** — atsarginis skaičius, atsarginis rodiklis ir prašomo modelio aprėptis.
+- **Mėnesio prognozė** — iki šiol šio mėnesio išlaidas, pridėjus naujausią kiekvienos mėnesio dienos vidurkį.
+- **Laikotarpių palyginimas** — % pokytis tarp pirmosios ir antrosios lango pusės.
+- **Diagramos** — dienos išlaidų tendencija, teikėjo dalis (pyraga), geriausi tiekėjai, geriausi modeliai, kaina pagal API raktą, kaina pagal paskyrą, savaitės naudojimo modelis ir veiklos šilumos žemėlapis.
+- **Eksportuoti** — atsisiųskite dabartinį langą kaip**CSV** arba**JSON** (mygtukai rodomi, kai yra nenulinės kainos duomenų).
 
-Kai nėra įkainoto srauto, eilutėse vietoje `$0` rodoma žyma „Pasenęs / nemokamas“,
-atitinkanti sutaupymų sekimo modelį.
+Kai nėra įkainoto srauto, eilutės pateikiamos kaip etiketė „Pasenęs / nemokamas“, o ne `$0`“, atspindintis taupymo stebėjimo modelį.
 
-### Susiję išlaidų polapiai
+### Susijusių išlaidų antriniai puslapiai
 
-Išlaidų srityje taip pat yra šie puslapiai (visi po `/dashboard/costs/`):
+Išlaidų srityje taip pat yra (visi po `/dashboard/costs/`):
 
-- **Kainodara** (`/dashboard/costs/pricing`) — peržiūrėti ir keisti atskirų modelių kainas (atvaizduojamas
-  bendrinamas kainodaros skirtukas).
-- **Biudžetas** (`/dashboard/costs/budget`) — nustatyti išlaidų limitus pagal aprėptį (atvaizduojamas bendrinamas
-  biudžeto skirtukas).
-- **Kvotos dalijimasis** (`/dashboard/costs/quota-share`) — bendrinamų kvotų telkiniai ir jų naudojimo spartos
-  rodiniai.
+- **Kainodara** (`/dashboard/costs/pricing`) — peržiūrėti ir nepaisyti kiekvieno modelio kainų (pateikiamas bendrai naudojamas kainų nustatymas).
+- **Biudžetas** (`/dashboard/costs/budget`) — nustato išlaidų ribas pagal taikymo sritį (pateikia bendrinamo biudžeto skirtuką).
+- **Kvotos dalis** (`/dashboard/costs/quota-share`) — bendros kvotos telkiniai ir degimo greičio rodiniai.
 
 ---
 
@@ -218,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Stulpeliai: grupė, užklausos, žetonai in/out, kaina (USD) ir % nuo visos. Pabaigoje atspausdinama didžioji sumos eilutė (sustabdoma `--quiet` arba `--output json`).
@@ -227,10 +213,10 @@ Stulpeliai: grupė, užklausos, žetonai in/out, kaina (USD) ir % nuo visos. Pab
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -251,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` skaito `GET /api/pricing/defaults`. Jei norite redaguoti atskirų modelių kainas, naudokite** Kainodara** prietaisų skydelio puslapis arba `PATCH /api/pricing`.

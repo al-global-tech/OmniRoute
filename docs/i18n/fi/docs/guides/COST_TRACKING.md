@@ -117,47 +117,31 @@ Mitään historiallista speech/image varausta ei ole keksitty tai täytetty. Pal
 
 ---
 
-## Hallintapaneeli: Kustannukset-sivu
+## Dashboard: Kulut-sivu
 
-**Kustannukset**-sivu sijaitsee polussa `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Sen päänäkymä on **Kustannusten yleiskatsaus** -välilehti
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-joka lataa kaikki tiedot kutsulla `GET /api/usage/analytics`.
+The** Kustannukset** sivu asuu osoitteessa `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Sen päänäkymä on** Kustannuskatsaus** välilehti (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), joka lataa kaiken `GET /api/usage/analytics`.
 
-Näkymän sisältö:
+Mitä se näyttää:
 
-- **Kulutusruudut** — arvioitu kulutus ajalta _Tänään (1d)_, _7d_, _30d_ sekä valitulta
-  ajanjaksolta. Ajanjakson valitsin: `7d`, `30d`, `90d`, `all`.
-- **Päämittarit** — ajanjakson pyynnöt, aktiiviset palveluntarjoajat, aktiiviset mallit ja
-  keskimääräinen kustannus pyyntöä kohti.
-- **Kustannusten tarkastelu** — lajiteltava ja suodatettava taulukko, joka voidaan ryhmitellä
-  **palveluntarjoajan**, **mallin**, **API-avaimen**, **tilin** tai **palvelutason** mukaan ja joka
-  sisältää kustannukset, pyynnöt, tokenit, keskimääräisen kustannuksen pyyntöä kohti sekä
-  prosenttiosuuden kokonaismäärästä.
-- **Tokenien käyttö** — tokenien kokonaismäärä / syötetokenit / tulostetokenit sekä syöte:tuloste-suhde.
-- **Reitityksen tehokkuus** — varareititysten määrä, varareititysaste ja pyydettyjen mallien kattavuus.
-- **Kuukausiennuste** — ennustaa kuukauden lopun kulutuksen viimeaikaisen päiväkeskiarvon perusteella.
-- **Ajanjaksojen vertailu** — prosentuaalinen muutos ajanjakson ensimmäisen ja toisen puoliskon välillä.
-- **Kaaviot** — päivittäinen kustannuskehitys, palveluntarjoajien osuudet (ympyräkaavio),
-  suosituimmat palveluntarjoajat, suosituimmat mallit, kustannukset API-avaimittain, kustannukset
-  tileittäin, viikoittainen käyttötapa ja aktiivisuuden lämpökartta.
-- **Vienti** — lataa nykyinen ajanjakso **CSV**- tai **JSON**-muodossa (painikkeet tulevat
-  näkyviin, kun kustannustietojen arvo ei ole nolla).
+- **Vietä laatat** — arvioitu kulutus _Tänään (1 pv)_, _7pv_, _30p_ ja valitulle ikkunalle. Alueen valitsin: `7d`, `30d`, `90d`, `all`.
+- **Otsikon mittarit** — -pyynnöt ikkunassa, aktiiviset palveluntarjoajat, aktiiviset mallit, keskimääräinen hinta per pyyntö.
+- **Cost Explorer** — sortable/filterable -taulukko ryhmiteltynä** tarjoaja** ,** malli** ,**API -näppäin** ,** tili** , tai** palvelutaso** , jossa on kustannukset, pyynnöt, tunnukset, keskimääräinen cost/request ja osuus kokonaismäärästä.
+- **Tokenin käyttö** — kokonais-/tulo-/lähtötunnisteet ja tulo/tulostussuhde.
+- **Reitityksen tehokkuus** — -varamäärä, varaosuus ja pyydetyn mallin kattavuus.
+- **Kuukauden ennuste** — tämän kuun tähänastiset kulut sekä viimeaikainen päivittäinen keskiarvo jokaiselta kuukaudelta jäljellä olevalta päivältä.
+- **Kauden vertailu** — % muutos ikkunan ensimmäisen ja toisen puoliskon välillä.
+- **Kaaviot** — päivittäinen kustannustrendi, palveluntarjoajan osuus (piirakka), suosituimmat toimittajat, huippumallit, hinta API -näppäimen mukaan, kustannukset tilikohtaisesti, viikoittainen käyttömalli ja aktiivisuuden lämpökartta.
+- **Viedä** — lataa nykyinen ikkuna nimellä**CSV** tai**JSON** (painikkeet tulevat näkyviin, kun on olemassa muita kuin nollakustannustietoja).
 
-Kun hinnoiteltua liikennettä ei ole, riveillä näytetään arvon `$0` sijaan tunniste
-"Vanha / maksuton", mikä vastaa säästöseurantamallia.
+Kun hinnoiteltua liikennettä ei ole, rivit renderöidään "Vanha / ilmainen" -tunnisteena `$0` n sijaan, mikä kuvastaa säästönseurantamallia.
 
-### Kustannuksiin liittyvät alasivut
+### Liittyvät kulut -alasivut
 
-Kustannukset-alue sisältää myös seuraavat sivut (kaikki polun `/dashboard/costs/` alla):
+Kustannusalueella on myös (kaikki `/dashboard/costs/` n alla):
 
-- **Hinnoittelu** (`/dashboard/costs/pricing`) — tarkastele ja ohita mallikohtaisia hintoja
-  (renderöi jaetun Hinnoittelu-välilehden).
-- **Budjetti** (`/dashboard/costs/budget`) — määritä käyttöaluekohtaiset kulutusrajat
-  (renderöi jaetun Budjetti-välilehden).
-- **Kiintiön jakaminen** (`/dashboard/costs/quota-share`) — jaetut kiintiöpoolit ja
-  kulutusnopeusnäkymät.
+- **Hinnoittelu** (`/dashboard/costs/pricing`) — näyttää ja ohittaa mallikohtaiset hinnat (muokkaa jaetun Hinnoittelu-välilehden).
+- **Budjetti** (`/dashboard/costs/budget`) — asettaa alakohtaiset kulutusrajat (muokkaa jaetun Budjetti-välilehden).
+- **Kiintiön osuus** (`/dashboard/costs/quota-share`) — jaetut kiintiöt ja polttonopeuden näkymät.
 
 ---
 
@@ -221,19 +205,19 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
-Sarakkeet: ryhmä, pyynnöt, merkit in/out, hinta (USD) ja % kokonaismäärästä. Loppusumma tulostetaan rivillä (vähennettynä `--quiet` tai `--output json`).
+Sarakkeet: ryhmä, pyynnöt, merkit in/out, hinta (USD) ja % kokonaismäärästä. Loppusummarivi tulostetaan loppuun (vähennettynä `--quiet` tai `--output json`).
 
 ### `omniroute usage`
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -254,7 +238,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` lukee `GET /api/pricing/defaults`. Jos haluat sen sijaan muokata yksittäisten mallien hintoja, käytä** Hinnoittelu** kojelautasivu tai `PATCH /api/pricing`.

@@ -245,11 +245,11 @@ Route → CORS preflight → Zod body validation → optional auth
       → API key policy enforcement → handler delegation (open-sse)
 ```
 
-`v1beta/` jẹ dada kompat ara-ara Gemini (papa tinrin ti o tumọ si opo gigun ti epo `open-sse/handlers/` kanna).
+`v1beta/` jẹ dada kompat ara Gemini (papa tinrin ti o tumọ si opo gigun ti epo `open-sse/handlers/` kanna).
 
 ### 3.2 `src/lib/` — Core ikawe
 
-Ṣe agbewọle data nigbagbogbo, amuṣiṣẹpọ, OAuth, ọgbọn, iranti, ati bẹbẹ lọ nipasẹ awọn modulu wọnyi. Awọn ẹgbẹ tabili awọn ilana gangan ati awọn faili ipele-giga olokiki.
+Ṣe agbewọle data nigbagbogbo, amuṣiṣẹpọ, OAuth, ọgbọn, iranti, ati bẹbẹ lọ nipasẹ awọn modulu wọnyi. Awọn ẹgbẹ tabili awọn ilana gangan ati awọn faili ipele-oke akiyesi.
 
 | Modulu            | Idi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -294,7 +294,7 @@ Route → CORS preflight → Zod body validation → optional auth
 
 Awọn faili ipele giga ni `src/lib/`:
 
-- Agba `localDb.ts` atijọ ti yọkuro awọn onibara — gbe wọle awọn modulu `src/lib/db/*` kan pato taara.
+- agba `localDb.ts` atijọ ti yọkuro awọn onibara — gbe wọle awọn modulu `src/lib/db/*` kan pato taara.
 - `proxyHealth.ts`, `proxyLogger.ts`, `tokenHealthCheck.ts`, `localHealthCheck.ts`
 - `apiBridgeServer.ts`, `cacheLayer.ts`, `semanticCache.ts`, `settingsCache.ts`
 - `cloudSync.ts`, `initCloudSync.ts`
@@ -318,9 +318,9 @@ Singleton SQLite database (`getDbInstance()` ni `core.ts`, WAL akọọlẹ).** 
 
 `migrations/` di awọn faili `.sql` ti ikede 281 (idempotent, idunadura) ati pe o jẹ ṣiṣe nipasẹ `migrationRunner.ts` ni bata.
 
-Awọn tabili ti a ṣẹda kọja awọn iṣiwa (lapapọ 123):
+Diẹ ninu awọn tabili awọn iṣiwa ṣẹda:
 
-`a`, `account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets` `provider_connections` `domain_circuit_breakers` `domain_cost_history`, `domain_fallback_chains`, `domain_lockout_state`, `eval_cases` `usage_history` `eval_runs` `upstream_proxy_config` `mcp_tool_audit` `sync_tokens` `eval_suites` `tier_config` `files` `tier_assignments` `hourly_usage_summary` `request_detail_logs` `provider_key_limits`, `provider_nodes` `skill_executions` `proxy_assignments` `session_account_affinity` `proxy_logs` `skills` `quota_snapshots` `reasoning_cache` `key_value` `semantic_cache` `registered_keys` FTS5 `version_manager` `webhooks` `model_combo_mappings` `memories` `routing_decisions` `proxy_registry`.
+`account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets` `reasoning_cache` `domain_circuit_breakers` `provider_key_limits` `domain_cost_history` `domain_fallback_chains`, `domain_lockout_state`, `eval_cases`, `eval_runs` `version_manager` `eval_suites` `usage_history` `memories` `upstream_proxy_config` `files` `tier_assignments` `hourly_usage_summary` `tier_config` `key_value` `routing_decisions` `proxy_assignments` `session_account_affinity` `proxy_logs` `skill_executions` `proxy_registry` `skills` `quota_snapshots` `webhooks` `registered_keys` `mcp_tool_audit` `provider_nodes` tabili FTS5 `request_detail_logs` `provider_connections` `model_combo_mappings` `sync_tokens` `semantic_cache`
 
 ### 3.3 `src/domain/` — ase Layer
 
@@ -334,7 +334,7 @@ Awọn aaye eto imulo laaye jẹ `src/shared/utils/apiKeyPolicy.ts` ati `src/sse
 | `fallbackPolicy.ts`                        | Fallback igi ipinnu                        |
 | `costRules.ts`                             | Awọn ofin iṣiro iye owo                    |
 | `lockoutPolicy.ts`                         | Awọn ipinnu titiipa awoṣe                  |
-| `tagRouter.ts`                             | afisona orisun-Tag                         |
+| `tagRouter.ts`                             | Atokun-orisun afisona                      |
 | `comboResolver.ts`                         | Ni ipamọ konbo-aṣayan guide                |
 | `connectionModelRules.ts`                  | Fun-asopọ awoṣe Ajọ                        |
 | `modelAvailability.ts`                     | Ayẹwo wiwa awoṣe                           |
@@ -532,28 +532,28 @@ A ṣe àfihàn binary méjì nínú `package.json` → `bin`:
 
 ## 7. `tests/`
 
-| Àpò-ìtọ́sọ́nà                                          | Irú                                                                                                          |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `tests/unit/`                                        | Àwọn ìdánwò ẹyọ̀ nípasẹ̀ olùṣiṣẹ́ ìdánwò abinibi Node (fáìlì 1821, pẹ̀lú àwọn àpò abẹ́ `api/`, `auth/`, `authz/`) |
-| `tests/integration/`                                 | Àwọn ìdánwò láàárín module àti ipò DB                                                                        |
-| `tests/e2e/`                                         | Àwọn ìdánwò UI Playwright                                                                                    |
-| `tests/e2e/protocol-clients.test.ts`                 | Ìdánwò e2e protocol MCP/A2A                                                                                  |
-| `tests/translator/`                                  | Àwọn ìdánwò pàtó fún olùtumọ̀                                                                                 |
-| `tests/security/`                                    | Àwọn ìdánwò ìfàsẹ́yìn ààbò                                                                                    |
-| `tests/load/`                                        | Àwọn ìdánwò ẹrù / ìfúnpá                                                                                     |
-| `tests/golden-set/`                                  | Àwọn àbájáde àtọ́ka fún àwọn ìfàsẹ́yìn olùtumọ̀                                                                 |
-| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | Àtìlẹ́yìn                                                                                                     |
+| Itọsọna                                              | Iru                                                                                                             |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `tests/unit/`                                        | Awọn idanwo apakan nipasẹ olusare idanwo abinibi Node (awọn faili 1821, pẹlu `api/`, `auth/`, `authz/` subdirs) |
+| `tests/integration/`                                 | Cross-modul + DB-ipinle igbeyewo                                                                                |
+| `tests/e2e/`                                         | Playwright UI igbeyewo                                                                                          |
+| `tests/e2e/protocol-clients.test.ts`                 | MCP/A2A bèèrè e2e                                                                                               |
+| `tests/translator/`                                  | Awọn idanwo onitumọ kan pato                                                                                    |
+| `tests/security/`                                    | Aabo regressions                                                                                                |
+| `tests/load/`                                        | Awọn idanwo fifuye / wahala                                                                                     |
+| `tests/golden-set/`                                  | Awọn abajade itọkasi fun awọn atunṣe onitumọ                                                                    |
+| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | Atilẹyin                                                                                                        |
 
-Àwọn àṣẹ tí a sábà máa ń lò:
+Awọn aṣẹ ti o wọpọ:
 
-| Àṣẹ                                                      | Ohun tí ó ń ṣiṣẹ́                                                       |
-| -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `npm run test:unit`                                      | Gbogbo `tests/unit/*.test.ts` nípasẹ̀ olùṣiṣẹ́ ìdánwò Node (ìṣiṣẹ́ pọ̀ 10) |
-| `npm run test:vitest`                                    | Àkójọpọ̀ ìdánwò Vitest (MCP, autoCombo, cache)                          |
-| `npm run test:e2e`                                       | Àkójọpọ̀ ìdánwò UI Playwright                                           |
-| `npm run test:protocols:e2e`                             | Ìdánwò e2e protocol MCP + A2A                                          |
-| `npm run test:coverage`                                  | Ààlà coverage (≥60% àwọn ìlà/gbólóhùn/function/branch)                 |
-| `node --import tsx/esm --test tests/unit/<file>.test.ts` | Ṣíṣe fáìlì kan ṣoṣo                                                    |
+| Òfin                                                                                                                                          | Ohun ti o nṣiṣẹ                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `npm run test:unit`                                                                                                                           | Gbogbo `tests/unit/*.test.ts` nipasẹ olusare idanwo Node (concurrency 10) |
+| `npm run test:vitest`                                                                                                                         | Vitest suite (MCP, autoCombo, cache)                                      |
+| `npm run test:e2e`                                                                                                                            | Playwright UI suite                                                       |
+| `npm run test:protocols:e2e`                                                                                                                  | MCP + A2A ilana e2e                                                       |
+| `npm run test:coverage`                                                                                                                       | Ẹnu ibode (≥ 60% lines/statements/functions/branches)                     |
+| `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts` | Ṣiṣe faili ẹyọkan                                                         |
 
 ---
 

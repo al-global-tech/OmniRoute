@@ -116,35 +116,31 @@ OmniRoute は、トークン数にモデルの料金レートを掛けること�
 
 ---
 
-## ダッシュボード：コストページ
+## ダッシュボード: [コスト] ページ
 
-**Costs** ページは `/dashboard/costs`
-（`src/app/(dashboard)/dashboard/costs/`）にあります。
-メインビューは **Cost Overview** タブ
-（`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`）で、
-すべてのデータを `GET /api/usage/analytics` から読み込みます。
+の**コスト**ページは`/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`) にあります。その主な見解は、**コストの概要**タブ (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`)。 `GET /api/usage/analytics`からすべてをロードします。
 
-表示内容：
+それが示すもの:
 
-- **支出タイル** — _今日（1d）_、_7d_、_30d_、および選択した期間の推定支出。期間セレクター：`7d`、`30d`、`90d`、`all`。
-- **主要指標** — 期間内のリクエスト数、アクティブなプロバイダー数、アクティブなモデル数、リクエストあたりの平均コスト。
-- **コストエクスプローラー** — **プロバイダー**、**モデル**、**API キー**、**アカウント**、または**サービスティア**別にグループ化できる、並べ替え／フィルタリング対応のテーブル。コスト、リクエスト数、トークン数、リクエストあたりの平均コスト、合計に占める割合（%）を表示します。
-- **トークン使用量** — 合計／入力／出力トークン数と、入力：出力比率。
-- **ルーティング効率** — フォールバック数、フォールバック率、およびリクエストされたモデルのカバレッジ。
-- **月次予測** — 直近の日次平均から月末時点の支出を予測します。
-- **期間比較** — 期間の前半と後半の変化率（%）。
-- **チャート** — 日次コスト推移、プロバイダー構成比（円グラフ）、上位プロバイダー、上位モデル、API キー別コスト、アカウント別コスト、週次利用パターン、アクティビティヒートマップ。
-- **エクスポート** — 現在の期間を **CSV** または **JSON** としてダウンロードします（コストデータが 0 でない場合にボタンが表示されます）。
+- **タイルを使う**— 、_Today (1d)_、_7d_、_30d_、および選択した期間の推定支出額を示します。範囲セレクター: `7d`、 `30d`、 `90d`、 `all`。
+- **ヘッドライン指標**ウィンドウ内の—リクエスト、アクティブなプロバイダー、アクティブなモデル、リクエストあたりの平均コスト。
+- **コストエクスプローラー**—でグループ化されたsortable/filterableテーブル**プロバイダー**、**モデル**、**APIキー**、**アカウント**、 または**サービス層**、コスト、リクエスト、トークン、平均cost/request、および全体の割合 (%) を含みます。
+- **トークンの使用法**—合計/入力/出力トークンと入力:出力の比率。
+- **ルーティング効率**—フォールバック数、フォールバック率、および要求されたモデルのカバレッジ。
+- **月次予報**— 、今月のこれまでの支出に、月の残りの日ごとの最近の日次平均を加えたものです。
+- **期間比較**— % ウィンドウの前半と後半の間の変化。
+- **チャート**—日次コスト傾向、プロバイダー シェア (パイ)、トップ プロバイダー、トップ モデル、 APIキー別のコスト、アカウント別のコスト、週次の使用パターン、アクティビティ ヒートマップ。
+- **輸出**—現在のウィンドウを次のようにダウンロードします**CSV**または**JSON** (ゼロ以外のコスト データがあるとボタンが表示されます)。
 
-価格設定済みのトラフィックがない場合、行には `$0` の代わりに「Legacy / Free」ラベルが表示され、節約トラッカーモデルを反映します。
+トラフィックに料金が設定されていない場合、行は`$0`ではなく「Legacy / Free」ラベルとしてレンダリングされ、節約トラッカー モデルを反映します。
 
-### 関連する Costs サブページ
+### 関連コストのサブページ
 
-Costs エリアには、以下のページもあります（すべて `/dashboard/costs/` 配下）：
+Costs エリアには以下もホストされます (すべて`/dashboard/costs/`の下にあります)。
 
-- **Pricing**（`/dashboard/costs/pricing`）— モデルごとの価格を表示および上書きします（共有 Pricing タブをレンダリングします）。
-- **Budget**（`/dashboard/costs/budget`）— スコープごとの支出上限を設定します（共有 Budget タブをレンダリングします）。
-- **Quota Share**（`/dashboard/costs/quota-share`）— 共有クォータプールと消費率のビュー。
+- **価格設定**(`/dashboard/costs/pricing`) —モデルごとの価格を表示および上書きします (共有の「価格」タブを表示します)。
+- **予算**(`/dashboard/costs/budget`) —スコープごとの支出制限を設定します (共有予算タブを表示します)。
+- **クォータシェア**(`/dashboard/costs/quota-share`) —共有クォータ プールとバーンレート ビュー。
 
 ---
 
@@ -208,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 列: グループ、リクエスト、トークンin/out、コスト (USD)、および合計の %。総計行は最後に出力されます ( `--quiet`または`--output json`で抑制されます)。
@@ -217,10 +213,10 @@ omniroute cost --api-key <key> --limit 50
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -241,10 +237,10 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
-> `pricing defaults show` `GET /api/pricing/defaults`読みます。個々のモデルの価格を編集するには、代わりに**価格設定**ダッシュボード ページまたは`PATCH /api/pricing`。
+> `pricing defaults show` `GET /api/pricing/defaults`と読みます。個々のモデルの価格を編集するには、代わりに**価格設定**ダッシュボード ページまたは`PATCH /api/pricing`。
 
 ---
 

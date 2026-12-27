@@ -756,7 +756,7 @@ prefix: "<prefix>" is a reserved provider prefix — choose a different prefix (
 
 - `toolNameMaxLength` （整數，1–1024） —用於OpenAI聊天格式相容的連接，其網關拒絕長工具名稱。較長的名稱會作為短別名發送並在回應中恢復。 OpenAI、 Azure OpenAI、 Azure AI Foundry、 Mistral、 NVIDIA、 OpenCode Zen/Go和 Muse Code 的別名已超過 64 個字符，無需設定。連接值取代 Azure OpenAI / Azure AI Foundry 預設值（更嚴格網關後面的 Azure 連接）並設定自訂相容節點的限制； OpenAI、 Mistral、 NVIDIA、 OpenCode Zen/Go和 Muse Code 保留其註冊表限制並忽略它。
 - `quotaEndpoint` —閘道的quota/credits端點，讀取儀表板配額條和配額感知路由。適用於 OpenAI 和 Anthropic 相容連接；完整的形狀記錄在`open-sse/services/usage/openaiCompatible.ts`中。
-- `cache.cacheControlPassthrough`：將其設為`"openai-format"`以將客戶端`cache_control`標記保留在 OpenAI 格式請求中，供接受它們的上游（例如LiteLLM或 Anthropic 相容代理）使用。預設情況下它是關閉的。與 OpenAI 相容的連線也出現在儀表板中，如下所示**快取控制透傳**在「新增」和「編輯連線」對話方塊中。該選項本身還不夠。和**客戶端快取控制**自動（預設）時，僅針對Claude程式碼請求保留標記，且僅當連線也將`cache.supportsPromptCaching`設為`true`時，如下例所示。若要為每個客戶保留它們，請選擇**永遠保存**反而。 `PUT`會取代整個`cache`對象，因此發送兩個金鑰。
+- `cache.cacheControlPassthrough`：將其設為`"openai-format"`以將客戶端`cache_control`標記保留在 OpenAI 格式請求中，供接受它們的上游（例如LiteLLM或 Anthropic 相容代理）使用。預設情況下它是關閉的。與 OpenAI 相容的連線也出現在儀表板中，如下所示**快取控制透傳**在「新增」和「編輯連線」對話方塊中。該選項本身還不夠。和**客戶端快取控制**自動（預設）時，僅針對Claude程式碼請求保留標記，且僅當連線也將`cache.supportsPromptCaching`設為`true`時，如下例所示。要為每個客戶保留它們，請保持直通並設置**客戶端快取控制**到**永遠保存**。 `PUT`會取代整個`cache`對象，因此發送兩個金鑰。
 
 ```json
 {
@@ -955,7 +955,7 @@ Chain: production-fallback
 
 非常適合編碼代理（OpenCode、 Claude Code、 Cursor、 Cline）。最初路由到前緣推理模型，在配額耗盡或錯誤時回退到快速編碼模型。
 
-- **儀表板**：組合→新組合→名稱： `agent-coding` →策略： `Priority`
+- **儀表板**：連擊→新連擊→名稱： `agent-coding` →策略： `Priority`
 - **型號**:
   1. `claude/claude-sonnet-4-6` （主要編碼代理）
   2. `openai/gpt-4o` （二次高容量後備）
@@ -1021,7 +1021,7 @@ OmniRoute透過五個元件實現提供者層級彈性：
    - **基礎冷卻時間**—可重試上游故障的預設冷卻窗口
    - **使用上游重試提示**—尊重權威`Retry-After`或提供時重置提示
    - **最大退避步數**—重複失敗的最大指數退避級別
-3. **提供者斷路器**—追蹤端對端提供程式故障，將提供者標記為在配置的警告閾值處降級，並在達到配置的故障閾值時開啟斷路器：
+3. **提供者斷路器**—追蹤端對端提供者故障，將提供者標記為在配置的警告閾值處降級，並在達到配置的故障閾值時打開斷路器：
    - **退化閾值**—進入`DEGRADED`之前連續提供者失敗
    - **失敗閾值**—進入`OPEN`之前連續提供者失敗
    - **重置超時**—再次測試提供者之前的時間窗口
@@ -1084,7 +1084,7 @@ curl -X POST http://localhost:20128/api/db-backups/import \
 | ---------- | -------------------------------------------------------------------------------------------------------------- |
 | **一般的** | 系統儲存工具、預設行為、端點隧道可見性                                                                         |
 | **外貌**   | 主題控制 (light/dark/system)、側邊欄可見、 Cloudflare/Tailscale/ngrok隧道卡的面板切換                          |
-| **AI**     | 思維預算（直通/自動條帶/自訂/自適應—參見[THINKING_BUDGET](./THINKING_BUDGET.md) ），全域系統提示，表示快取統計 |
+| **AI**     | 思考預算（直通/自動條帶/自訂/自適應—參見[THINKING_BUDGET](./THINKING_BUDGET.md) ）、全域系統提示、提示快取統計 |
 | **安全**   | Login/Password設定、 IP存取控制、 `/models`的API驗證、提供者封鎖、提示注入防護                                 |
 | **路由**   | 全域路由策略（首先填充/循環/ P2C /隨機/最少使用/成本最佳化）、通配符模型別名、後備鏈、組合預設值               |
 | **彈性**   | 請求佇列、連接冷卻、提供者斷路器配置和等待冷卻行為                                                             |
@@ -1130,10 +1130,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3`是 Deepgram 的原生路由，需要 Deepgram API金鑰。如果僅配置了OpenRouter ，則使用`openrouter/deepgram/nova-3`。
+前綴選擇提供者。當該提供者沒有金鑰時，請求將發送到列出相同模型的第一個連接的提供程序，因此如果只有OpenRouter有金鑰，則`deepgram/nova-3`會通過OpenRouter 。
 
 **語音轉文字（轉錄）**提供者：
 
@@ -1181,7 +1181,7 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 
 全域組合預設值可以在**儀表板→設定→路由→組合預設值**。預設情況下，組合目標逾時繼承目前請求逾時。使用**目標超時（秒）**只有當較短的每個目標限制應觸發更快的回退時，才在組合預設值或單一組合上。
 
-零延遲組合最佳化是可選的。離開**零延遲優化**停用以防止這些延遲功能與後備目標競爭、根據TTFT歷史跳過目標或壓縮後備請求；啟用它允許配置對沖、預測TTFT跳過和主動回退壓縮，以犧牲routing/request保真度來降低尾部延遲。
+零延遲組合最佳化是可選的。離開**零延遲優化**停用以防止這些延遲功能與回退目標競爭、根據TTFT歷史跳過目標或壓縮回退請求；啟用它允許配置對沖、預測TTFT跳過和主動回退壓縮，以犧牲routing/request保真度來降低尾部延遲。
 
 停用**推理令牌緩衝區**當上游提供者需要嚴格的`max_tokens` / `maxOutputTokens`限制時。啟用後，組合路由只會為具有已知輸出上限的模型添加推理模型餘裕，並在安全緩衝值超過該上限時保持客戶端令牌限制不變。如果客戶端限制已經高於已知上限， OmniRoute在發送上游請求之前將其限製到該上限。
 
@@ -1235,19 +1235,19 @@ curl -X POST http://localhost:20128/v1/chat/completions \
 
 ---
 
-## 🔌 MCP 與 A2A 整合
+## 🔌 MCP和A2A集成
 
-OmniRoute 同時是 **MCP 伺服器**（Model Context Protocol，模型上下文協定）與 **A2A 伺服器**（Agent-to-Agent JSON-RPC 2.0）。任何與 MCP 相容的 IDE 或代理程式主機都能直接呼叫 OmniRoute 工具，無需額外的包裝層。
+OmniRoute既是**MCP伺服器**（模型上下文協定）和**A2A伺服器**（代理到代理 JSON-RPC 2.0）。任何相容於 MCP 的IDE或代理主機都可以直接呼叫OmniRoute工具—無需額外的包裝器。
 
-### MCP 傳輸方式
+### MCP運輸
 
-- **SSE**：`http://localhost:20128/api/mcp/sse`
-- **可串流 HTTP**：`http://localhost:20128/api/mcp/stream`
-- **stdio**：`omniroute --mcp`（適用於偏好 stdio 的 IDE 外掛程式）
+- **SSE**: `http://localhost:20128/api/mcp/sse`
+- **串流媒體HTTP** ： `http://localhost:20128/api/mcp/stream`
+- **標準輸入輸出**： `omniroute --mcp` （適用於偏好 stdio 的IDE插件）
 
-### 連接 Claude Desktop
+### 連接Claude桌面
 
-編輯 `~/Library/Application Support/Claude/claude_desktop_config.json`（macOS），或 Windows/Linux 上的對應檔案：
+編輯`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) 或Windows/Linux上的等效項：
 
 ```json
 {
@@ -1260,13 +1260,13 @@ OmniRoute 同時是 **MCP 伺服器**（Model Context Protocol，模型上下文
 }
 ```
 
-### 連接 Cursor / Continue / VS Code MCP
+### 連接Cursor / 繼續 / VS代碼MCP
 
-使用 SSE URL `http://localhost:20128/api/mcp/sse`，以及在**儀表板 → API 金鑰**中產生的 Bearer API 金鑰。
+使用SSE URL `http://localhost:20128/api/mcp/sse`和產生的 Bearer API鑰**儀表板→ API按鍵**。
 
-### 權限範圍
+### 範圍
 
-MCP 目前定義了 32 個具名權限範圍。每個 Bearer 金鑰都能限制為僅可存取特定權限範圍——如需具權威性的權限範圍與工具清單，請參閱 [MCP-SERVER.md](../frameworks/MCP-SERVER.md)；如需 JSON-RPC 結構描述，請參閱 [A2A-SERVER.md](../frameworks/A2A-SERVER.md)。
+MCP定義命名範圍。每個 Bearer key 都可以限制在特定範圍內， —請參閱[MCP-SERVER.md](../frameworks/MCP-SERVER.md)以了解權威範圍和工具清單，請參閱[A2A-SERVER.md](../frameworks/A2A-SERVER.md)以了解 JSON-RPC 模式。
 
 ---
 

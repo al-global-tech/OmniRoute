@@ -114,46 +114,31 @@ See on ainult edasine arvestus. Vanu OCR/embedding -kõnesid, mis pole kunagi ka
 
 ---
 
-## Juhtpaneel: kulude leht
+## Armatuurlaud: leht Kulud
 
-Leht **Kulud** asub aadressil `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Selle põhivaade on vahekaart **Kulude ülevaade**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-mis laadib kõik lõpp-punktist `GET /api/usage/analytics`.
+The** Kulud** leht elab aadressil `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Selle põhivaade on** Kulude ülevaade** vahekaart (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), mis laadib kõik alates `GET /api/usage/analytics`.
 
-Mida see kuvab:
+Mida see näitab:
 
-- **Kulude paanid** — hinnangulised kulud _täna (1d)_, _7d_, _30d_ ja valitud
-  ajavahemikus. Vahemiku valik: `7d`, `30d`, `90d`, `all`.
-- **Põhinäitajad** — päringud ajavahemikus, aktiivsed pakkujad, aktiivsed mudelid ja
-  keskmine kulu päringu kohta.
-- **Kulude analüsaator** — sorditav ja filtreeritav tabel, mis on rühmitatud **pakkuja**,
-  **mudeli**, **API võtme**, **konto** või **teenusetaseme** järgi ning sisaldab kulu,
-  päringute ja sõnede arvu, keskmist kulu päringu kohta ja osakaalu kogukulust protsentides.
-- **Sõnekasutus** — sõnede koguarv / sisendsõned / väljundsõned ja sisendi-väljundi suhe.
-- **Marsruutimise tõhusus** — varuvalikute arv, varuvaliku määr ja taotletud mudeli katvus.
-- **Kuuprognoos** — prognoosib kuu lõpu kulusid hiljutise päevase keskmise põhjal.
-- **Perioodide võrdlus** — protsentuaalne muutus ajavahemiku esimese ja teise poole vahel.
-- **Diagrammid** — päevane kulutrend, pakkujate osakaal (sektordiagramm), peamised
-  pakkujad, peamised mudelid, kulud API võtme järgi, kulud konto järgi, nädalane
-  kasutusmuster ja aktiivsuse soojuskaart.
-- **Eksport** — laadige praegune ajavahemik alla **CSV**- või **JSON**-vormingus (nupud
-  ilmuvad siis, kui kuluandmed on nullist suuremad).
+- **Kuluta plaadid** — hinnanguline kulu _Täna (1 p)_, _7p_, _30 p_ ja valitud aknas. Vahemiku valija: `7d`, `30d`, `90d`, `all`.
+- **Pealkirja mõõdikud** — päringud aknas, aktiivsed pakkujad, aktiivsed mudelid, keskmine kulu päringu kohta.
+- **Kulude uurija** — sortable/filterable tabel, mis on rühmitatud** pakkuja** ,** mudel** ,**API võti** ,** konto** , või** teenindustasand** , koos kulu, taotluste, märkide, keskmise cost/request ja osakaaluga kogusummast.
+- **Märgi kasutamine** — kogu / sisend / väljund märgid ja sisend: väljund suhe.
+- **Marsruutimise efektiivsus** — varuarv, varumäär ja taotletud mudeli katvus.
+- **Kuu prognoos** — selle kuu senised kulutused, millele lisandub iga kuust jäänud päeva viimase päeva keskmine.
+- **Perioodi võrdlus** — % muutus akna esimese ja teise poole vahel.
+- **Diagrammid** — päevane kulutrend, pakkujate osakaal (pirukas), parimad pakkujad, tippmudelid, kulu API klahvi järgi, kulu kontode järgi, iganädalane kasutusmuster ja tegevuste soojuskaart.
+- **Ekspordi** — laadige alla praegune aken kui**CSV** või**JSON** (nupud ilmuvad siis, kui on olemas nullist erinevad kuluandmed).
 
-Kui hinnastatud liiklust pole, kuvatakse ridadel `$0` asemel silt „Pärand / Tasuta”,
-mis kajastab säästujälgija mudelit.
+Kui tasulist liiklust pole, renderdatakse read `$0` asemel sildina „Pärand/tasuta”, mis kajastab säästujälgimise mudelit.
 
 ### Seotud kulude alamlehed
 
-Kulude ala sisaldab ka järgmisi lehti (kõik asuvad `/dashboard/costs/` all):
+Kulude ala sisaldab ka (kõik `/dashboard/costs/` all):
 
-- **Hinnastamine** (`/dashboard/costs/pricing`) — mudelipõhiste hindade vaatamine ja
-  alistamine (kuvab jagatud hinnastamise vahekaardi).
-- **Eelarve** (`/dashboard/costs/budget`) — ulatusepõhiste kululimiitide määramine
-  (kuvab jagatud eelarve vahekaardi).
-- **Kvoodi jagamine** (`/dashboard/costs/quota-share`) — jagatud kvootide kogumid ja
-  kulutamiskiiruse vaated.
+- **Hinnakujundus** (`/dashboard/costs/pricing`) — vaadata ja alistada mudelipõhised hinnad (renderdab jagatud vahekaardi Hinnakujundus).
+- **Eelarve** (`/dashboard/costs/budget`) — määrab ulatusepõhised kululimiidid (renderdab jagatud eelarve vahekaardi).
+- **Kvoodi jagamine** (`/dashboard/costs/quota-share`) — jagatud kvoodikogumid ja põlemissageduse vaated.
 
 ---
 
@@ -217,7 +202,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Veerud: rühm, taotlused, märgid in/out, kulu (USD) ja % kogusummast. Lõppu prinditakse suur summarida (surutakse `--quiet` või `--output json` abil).
@@ -226,10 +211,10 @@ Veerud: rühm, taotlused, märgid in/out, kulu (USD) ja % kogusummast. Lõppu pr
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -250,7 +235,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` loeb `GET /api/pricing/defaults`. Selle asemel üksikute mudelite hindade muutmiseks kasutage** Hinnakujundus** armatuurlaua leht või `PATCH /api/pricing`.

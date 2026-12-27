@@ -161,13 +161,13 @@ Protokol təfərrüatları üçün [A2A-SERVER.md](./A2A-SERVER.md) sənədinə 
 | `omni-cache`           | önbellek              | Semantik + tez keşi                    |
 | `omni-compression`     | sıxılma               | Kontekst sıxılma mühərrikləri          |
 | `omni-context-rtk`     | kontekst-rtk          | RTK sıxılma                            |
-| `omni-resilience`      | dözümlülük            | Devre açarları + cooldowns             |
+| `omni-resilience`      | möhkəmlik             | Devre açarları + cooldowns             |
 | `omni-cli-tools`       | cli alətləri          | CLI alətləri REST proxy                |
 | `omni-tunnels`         | tunellər              | Tunel idarəçiliyi                      |
 | `omni-sync-cloud`      | sinxron bulud         | Bulud sinxronizasiyası                 |
 | `omni-db-backups`      | db ehtiyat nüsxələri  | Verilənlər bazasının ehtiyat nüsxələri |
 | `omni-webhooks`        | webhooks              | Webhook hadisə dispetçeri              |
-| `omni-mcp`             | mcp                   | MCP server (110 alət, 3 nəqliyyat)     |
+| `omni-mcp`             | mcp                   | MCP server (stdio, SSE, HTTP axını)    |
 | `omni-agents-a2a`      | agents-a2a            | A2A agent protokolu                    |
 | `omni-version-manager` | versiya meneceri      | Versiya və yeniləmənin idarə edilməsi  |
 | `omni-inference`       | nəticə çıxarmaq       | Birbaşa nəticə/tamamlamalar            |

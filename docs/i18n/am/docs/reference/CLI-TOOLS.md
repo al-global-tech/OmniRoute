@@ -715,11 +715,11 @@ omniroute providers edit <id|name> --default-model <model>
 omniroute providers remove <id|name> --yes
 ```
 
-`providers add/import/auth/edit/remove` ኤፒአይ-መጀመሪያ ናቸው እና ስለዚህ ከንቁ አካባቢያዊ ወይም የርቀት አውድ ጋር ይሰራሉ። የምስክር ወረቀት `--credential-stdin` ወይም `--credential-env` መጠቀም አለበት; `--dry-run --json` ሪፖርቶች ብቻ ቀይረዋል presence/shape. `providers available` OmniRoute ካታሎግ ያነባል; `providers list/test/test-all/validate` የአካባቢያቸውን SQLite ባህሪ ይዘው ይቆያሉ እና አገልጋዩ እንዲሰራ አይፈልጉም።
+`providers add/import/auth/edit/remove` ኤፒአይ-መጀመሪያ ናቸው እና ስለዚህ ከንቁ አካባቢያዊ ወይም የርቀት አውድ ጋር ይሰራሉ። የምስክር ወረቀት `--credential-stdin` ወይም `--credential-env` መጠቀም አለበት; `--dry-run --json` ሪፖርቶች ብቻ ቀይረዋል presence/shape. `providers available` OmniRoute ካታሎግ ያነባል; `providers list/test/test-all/validate` የዚህን ማሽን ዳታቤዝ ያንብቡ እና አገልጋዩ እንዲሰራ አይፈልጉም። ለርቀት አገልጋይ፣ [በማሽንዎ ላይ የሚቆዩ ትዕዛዞችን](../guides/REMOTE-MODE.md#commands-that-stay-on-your-machine) ይመልከቱ።
 
-ለብጁ OpenAI-ተኳሃኝ ወይም አንትሮፖክ-ተኳሃኝ መስቀለኛ መንገድ፣ `omniroute keys add "$NODE_ID" --stdin` በመጠቀም ወደ መስቀለኛ `omniroute nodes add` ከተመለሰው ID ጋር ያያይዙ። ይህ ለገቢር አውድ አሂድ አገልጋይ እና የአስተዳደር ማረጋገጫ ያስፈልገዋል። CLI `POST /api/providers` ይጠቀማል፣ እሱም መስቀለኛ መንገድን የሚያረጋግጥ እና የማለቂያ ነጥብ ቅንብሮቹን ወደ ግንኙነቱ ይቀዳል። የጎደለ መስቀለኛ መንገድ፣ የፈቃድ አለመሳካት ወይም የማይገኝ አገልጋይ የአካባቢ የውድቀት ማረጋገጫ ሳይፈጥር ስሕተቱን ይመልሳል።
+ለብጁ OpenAI-ተኳሃኝ ወይም አንትሮፖክ-ተኳሃኝ መስቀለኛ መንገድ፣ `omniroute nodes add` በመጠቀም ከተመለሰ ID መስቀለኛ መንገድ ጋር ያያይዙ `omniroute keys add "$NODE_ID" --stdin` ይህ ለገቢር አውድ አሂድ አገልጋይ እና የአስተዳደር ማረጋገጫ ያስፈልገዋል። CLI `POST /api/providers` ይጠቀማል፣ እሱም መስቀለኛ መንገድን የሚያረጋግጥ እና የመጨረሻ ነጥብ ቅንብሮቹን ወደ ግንኙነቱ ይቀዳል። የጎደለ መስቀለኛ መንገድ፣ የፈቃድ አለመሳካት ወይም የማይገኝ አገልጋይ የአካባቢ የውድቀት ማረጋገጫ ሳይፈጥር ስሕተቱን ይመልሳል።
 
-`nodes add --base-url` የመስቀለኛ ጫፍን ያዘጋጃል; `OMNIROUTE_BASE_URL` ውስጥ ካለው የአገልጋይ አድራሻ የተለየ ነው። ለ OpenAPI ፋይሎች, `omniroute openapi dump --format json --out ./openapi.json` ይጠቀሙ; ዓለም አቀፋዊው `--output` የ CLI ማሳያ ቅርጸትን ይመርጣል እንጂ የመድረሻ ፋይል ስም አይደለም።
+`nodes add --base-url` የመስቀለኛ ጫፍን ያዘጋጃል; `OMNIROUTE_BASE_URL` ውስጥ ካለው የአገልጋይ አድራሻ የተለየ ነው። ለ OpenAPI ፋይሎች, `omniroute openapi dump --format json --out ./openapi.json` ይጠቀሙ; ዓለም አቀፉ `--output` CLI ማሳያ ቅርጸትን ይመርጣል እንጂ የመድረሻ ፋይል ስም አይደለም።
 
 ### መልሶ ማግኘት እና ዳግም ማስጀመር
 

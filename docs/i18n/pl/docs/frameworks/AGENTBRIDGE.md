@@ -240,7 +240,7 @@ Użyj Tabeli mapowania modelu na każdej karcie agenta, aby zdefiniować mapowan
 
 Symbol wieloznaczny `*` odwzorowuje dowolny nierozpoznany model na określony cel. Utrwalone w tabeli `agent_bridge_mappings`.
 
-> **Tip — odkryj prawdziwy model agenta IDs.** IDE może wysyłać nazwy modeli, które różnią się od jego etykiet UI i które zmieniają się pomiędzy głównymi wersjami. Na przykład**Antigravity 2** wysyła `gemini-3.1-pro-low`, `gemini-pro-agent` i `gemini-3.1-flash-lite` przez przewód — nie `gemini-2.5-pro` pokazany w starszych dokumentach. Wyślij jeden czat bez pasującego mapowania: MITM rejestruje dokładnie przychodzące `model:` i przekazuje żądanie. Zamapuj tę wartość literału, a następnie następne żądanie zostanie przechwycone i skierowane do celu.
+> **Tip — odkryj prawdziwy model agenta IDs.** IDE może wysyłać nazwy modeli, które różnią się od etykiet UI i które zmieniają się pomiędzy głównymi wersjami. Na przykład**Antigravity 2** wysyła `gemini-3.1-pro-low`, `gemini-pro-agent` i `gemini-3.1-flash-lite` przez przewód — nie `gemini-2.5-pro` pokazany w starszych dokumentach. Wyślij jeden czat bez pasującego mapowania: MITM rejestruje dokładnie przychodzące `model:` i przekazuje żądanie. Zamapuj tę wartość literału, a następnie następne żądanie zostanie przechwycone i skierowane do celu.
 
 ### 3.5 Informacja o ryzyku
 
@@ -248,7 +248,7 @@ AgentBridge przechwytuje dane uwierzytelniające (tokeny OAuth, klucze API ), kt
 
 ### 3.6 Konserwacja i diagnostyka
 
-Pulpit nawigacyjny udostępnia a** Konserwacja i diagnostyka** karta (`AgentBridgeMaintenanceCard`, w `src/app/(dashboard)/dashboard/tools/agent-bridge/components/`), która wyświetla działające trasy MITM, które wcześniej nie miały UI. Jego podtytuł: _„Samodzielnie przetestuj potok przechwytywania, cofnij pozostały stan systemu i przenieś konfigurację między komputerami.”_ Pomocnicy klienta karty mieszkają w `src/lib/inspector/agentBridgeMaintenanceApi.ts`.
+Pulpit nawigacyjny udostępnia a** Konserwacja i diagnostyka** karta (`AgentBridgeMaintenanceCard`, w `src/app/(dashboard)/dashboard/tools/agent-bridge/components/`) wyświetlająca działające trasy MITM, które wcześniej nie miały UI. Jego podtytuł: _„Samodzielnie przetestuj potok przechwytywania, cofnij pozostały stan systemu i przenieś konfigurację między komputerami.”_ Pomocnicy klienta karty mieszkają w `src/lib/inspector/agentBridgeMaintenanceApi.ts`.
 
 | Przycisk                   | Trasa                                  | Co to robi                                                                                                                                                                                                      |
 | -------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -272,7 +272,7 @@ Każda karta agenta ma również swoją własną** Przywróć domyślne** przyci
 
 **Sztandar stanu osieroconego:** gdy strona wykryje stan pozostawiony przez awarię (DNS spoof / CA / proxy systemowe), na karcie zostanie wyświetlony bursztynowy baner — _"Poprzednia sesja pozostawiła stan systemu (DNS spoof, CA lub system proxy). Uruchom naprawę, aby to wyczyścić."_ — i podświetla plik** Naprawa** przycisk. `Repair` jest odpowiednikiem flagi `--cleanup` ProxyBridge w warstwie aplikacji (deleguje do `repairMitm()` w `src/mitm/manager.ts`).
 
-> Korzeń MITM CA jest instalowany w stop/start, aby uniknąć powtarzających się monitów Sudo (tak samo zachowanie jak mitmproxy/Charles), więc usunięcie go jest jawnym** Usuń CA** działanie, a nie coś, co dzieje się automatycznie po zatrzymaniu.
+> Korzeń MITM CA jest instalowany w stop/start, aby uniknąć powtarzających się monitów sudo (tak samo zachowanie jak mitmproxy/Charles), więc usunięcie go jest jawnym** Usuń CA** działanie, a nie coś, co dzieje się automatycznie po zatrzymaniu.
 
 ### 3.7 Przenośna konfiguracja import/export
 
@@ -296,13 +296,13 @@ Eksport obejmuje dokładnie trzy elementy (wbudowane wartości domyślne są cel
 }
 ```
 
-**Importuj zachowanie** (`POST /api/tools/agent-bridge/config`): wzorce obejścia i mapowania dla poszczególnych agentów** zastąpić hurtowo** ; dodawane są niestandardowe hosty** idempotentnie** (`INSERT OR IGNORE`). W odpowiedzi podano, ile każdego z nich zostało zastosowanych:
+**Importuj zachowanie** (`POST /api/tools/agent-bridge/config`): wzorce obejścia i mapowania dla poszczególnych agentów** zastąpić hurtowo** ; dodawane są niestandardowe hosty** idempotentnie** (`INSERT OR IGNORE`). Plik, który odwzorowuje ten sam model więcej niż raz dla jednego agenta, jest odrzucany przez `400` i nic nie jest zapisywane. W odpowiedzi podano liczbę zastosowanych każdego z nich:
 
 ```jsonc
 { "ok": true, "bypassPatterns": 1, "customHosts": 1, "agents": 1 }
 ```
 
-Co jest**NOT** w konfiguracji: stan działania serwera, ścieżki certyfikatów, stan DNS dla agenta, ścieżka CA nadrzędnego i ustawienia TPROXY — są to stan host/runtime, a nie preferencje przenośne.
+Co jest**NOT** w konfiguracji: stan działania serwera, ścieżki certyfikatów, stan DNS dla agenta, ścieżka nadrzędna CA i ustawienia TPROXY — są to stan host/runtime, a nie preferencje przenośne.
 
 ---
 
@@ -455,42 +455,42 @@ Jeśli AgentBridge przechwyci, ale wszystkie żądania zawiodą:
 
 ---
 
-## §7 Dokumentacja API
+## §7 API odniesienie
 
-Wszystkie trasy są `LOCAL_ONLY` (dostępne wyłącznie przez interfejs loopback, co jest wymuszane przed uwierzytelnieniem) oraz `SPAWN_CAPABLE`. Zobacz `src/server/authz/routeGuard.ts`.
+Wszystkie trasy to `LOCAL_ONLY` (tylko pętla zwrotna, wymuszana przed uwierzytelnieniem) i `SPAWN_CAPABLE`. Zobacz `src/server/authz/routeGuard.ts`.
 
-Ścieżka bazowa: `/api/tools/agent-bridge/`
+Ścieżka podstawowa: `/api/tools/agent-bridge/`
 
-| Metoda              | Ścieżka                                        | Opis                                                                                                                                                                        |
-| ------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET                 | `/api/tools/agent-bridge/state`                | Globalny stan serwera oraz wykrywanie/status poszczególnych agentów                                                                                                         |
-| GET                 | `/api/tools/agent-bridge/agents`               | Lista zarejestrowanych agentów (identyfikator, nazwa, hosty, możliwość użycia, stan)                                                                                        |
-| GET                 | `/api/tools/agent-bridge/agents/{id}`          | Stan jednego agenta (konfiguracja docelowa, wykrywanie i zapisany stan)                                                                                                     |
-| PATCH               | `/api/tools/agent-bridge/agents/{id}`          | Aktualizacja `setup_completed` dla agenta                                                                                                                                   |
-| GET                 | `/api/tools/agent-bridge/agents/{id}/detect`   | Uruchomienie sondy wykrywającej agenta (`installed`, `version?`, `path?`)                                                                                                   |
-| POST                | `/api/tools/agent-bridge/agents/{id}/dns`      | Włączenie/wyłączenie DNS dla agenta (`{enabled: boolean}`)                                                                                                                  |
-| GET                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Mapowania modeli dla agenta                                                                                                                                                 |
-| PUT                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Zastąpienie mapowań modeli                                                                                                                                                  |
-| POST                | `/api/tools/agent-bridge/agents/{id}/reset`    | Przywrócenie ustawień domyślnych: cofnięcie podszywania się pod DNS tego agenta, wyczyszczenie jego mapowań i zresetowanie jego stanu (zob. §3.6)                           |
-| POST                | `/api/tools/agent-bridge/server`               | Uruchomienie/zatrzymanie/restart serwera (`action: "start"\|"stop"\|"restart"\|"trust-cert"\|"regenerate-cert"`)                                                            |
-| GET                 | `/api/tools/agent-bridge/cert`                 | Stan certyfikatu (`exists`, `trusted`, `path`)                                                                                                                              |
-| POST                | `/api/tools/agent-bridge/cert`                 | Uznanie (zainstalowanie) głównego urzędu certyfikacji MITM za zaufany                                                                                                       |
-| DELETE              | `/api/tools/agent-bridge/cert`                 | Cofnięcie zaufania (usunięcie) głównego urzędu certyfikacji MITM — operacja idempotentna (zob. §3.6)                                                                        |
-| POST                | `/api/tools/agent-bridge/cert/regenerate`      | Ponowne wygenerowanie aktywnego certyfikatu bez zmiany modelu certyfikatów (starszy certyfikat końcowy lub rotacja głównego urzędu certyfikacji — zob. §3.1)                |
-| GET                 | `/api/tools/agent-bridge/cert/download`        | Strumieniowe przesyłanie aktywnego certyfikatu PEM do pobrania (`ca.crt` w modelu głównego urzędu certyfikacji, `server.crt` w starszej instalacji z certyfikatem końcowym) |
-| GET                 | `/api/tools/agent-bridge/bypass`               | Lista wzorców pomijania (`default` + `user`)                                                                                                                                |
-| POST                | `/api/tools/agent-bridge/bypass`               | Całkowite zastąpienie wzorców pomijania zdefiniowanych przez użytkownika                                                                                                    |
-| DELETE              | `/api/tools/agent-bridge/bypass?pattern=...`   | Usunięcie pojedynczego wzorca pomijania zdefiniowanego przez użytkownika                                                                                                    |
-| GET                 | `/api/tools/agent-bridge/diagnose`             | Autotest potoku przechwytywania (zob. §3.6)                                                                                                                                 |
-| POST                | `/api/tools/agent-bridge/repair`               | Cofnięcie osieroconego stanu systemowego MITM (zob. §3.6)                                                                                                                   |
-| GET                 | `/api/tools/agent-bridge/config`               | Eksport przenośnej konfiguracji JSON (zob. §3.7)                                                                                                                            |
-| POST                | `/api/tools/agent-bridge/config`               | Import przenośnej konfiguracji JSON (zob. §3.7)                                                                                                                             |
-| GET                 | `/api/tools/agent-bridge/upstream-ca`          | Pobranie skonfigurowanej ścieżki nadrzędnego urzędu certyfikacji                                                                                                            |
-| POST                | `/api/tools/agent-bridge/upstream-ca`          | Walidacja i zapisanie ścieżki nadrzędnego urzędu certyfikacji                                                                                                               |
-| POST                | `/api/tools/agent-bridge/upstream-ca/test`     | Wyłącznie walidacja (przebieg próbny) ścieżki nadrzędnego urzędu certyfikacji — bez zapisywania                                                                             |
-| GET / POST / DELETE | `/api/tools/agent-bridge/tproxy`               | Tryb przechwytywania z przezroczystym odszyfrowywaniem TPROXY — zob. `docs/security/MITM-TPROXY-DECRYPT.md` (git; nie jest kompilowany do `/docs`)                          |
+| Metoda              | Ścieżka                                        | Opis                                                                                                                                           |
+| ------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET                 | `/api/tools/agent-bridge/state`                | Globalny stan serwera + na agenta detection/status                                                                                             |
+| GET                 | `/api/tools/agent-bridge/agents`               | Lista zarejestrowanych agentów (identyfikator, nazwa, hosty, żywotność, stan)                                                                  |
+| GET                 | `/api/tools/agent-bridge/agents/{id}`          | Stan jednego agenta (konfiguracja docelowa wykrywanie + stan przechowywany + )                                                                 |
+| PATCH               | `/api/tools/agent-bridge/agents/{id}`          | Zaktualizuj `setup_completed` dla agenta                                                                                                       |
+| GET                 | `/api/tools/agent-bridge/agents/{id}/detect`   | Uruchom sondę wykrywającą agenta (`installed`, `version?`, `path?`)                                                                            |
+| POST                | `/api/tools/agent-bridge/agents/{id}/dns`      | Enable/disable DNS dla agenta (`{enabled: boolean}`)                                                                                           |
+| GET                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Mapowania modelu dla agenta                                                                                                                    |
+| PUT                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Zamień mapowania modelu                                                                                                                        |
+| POST                | `/api/tools/agent-bridge/agents/{id}/reset`    | Przywróć domyślne: usuń sfałszowanie DNS tego agenta, wyczyść jego mapowania, zresetuj jego stan (patrz §3.6)                                  |
+| POST                | `/api/tools/agent-bridge/server`               | serwer Start/stop/restart (`action: "start"\|"stop"\|"restart"\|"trust-cert"\|"regenerate-cert"`)                                              |
+| GET                 | `/api/tools/agent-bridge/cert`                 | Status certyfikatu (`exists`, `trusted`, `path`)                                                                                               |
+| POST                | `/api/tools/agent-bridge/cert`                 | Zaufaj (zainstaluj) rootowi MITM CA                                                                                                            |
+| DELETE              | `/api/tools/agent-bridge/cert`                 | Nie ufaj (usuń) rootowi MITM CA — idempotent (patrz §3.6)                                                                                      |
+| POST                | `/api/tools/agent-bridge/cert/regenerate`      | Wygeneruj ponownie aktywny certyfikat bez zmiany modelu certyfikatu (starszy liść lub rotacja głównego urzędu certyfikacji — patrz §3.1)       |
+| GET                 | `/api/tools/agent-bridge/cert/download`        | Przesyłaj strumieniowo aktywny certyfikat PEM do pobrania (`ca.crt` w modelu root-CA, `server.crt` w przypadku instalacji ze starszego liścia) |
+| GET                 | `/api/tools/agent-bridge/bypass`               | Lista wzorców obejścia (`default` + `user`)                                                                                                    |
+| PUT / POST          | `/api/tools/agent-bridge/bypass`               | Hurtowa wymiana zdefiniowanych przez użytkownika wzorców obejścia; serwer czyta je po uruchomieniu                                             |
+| DELETE              | `/api/tools/agent-bridge/bypass?pattern=...`   | Usuń pojedynczy wzorzec obejścia zdefiniowany przez użytkownika                                                                                |
+| GET                 | `/api/tools/agent-bridge/diagnose`             | Autotest rurociągu wychwytującego (patrz §3.6)                                                                                                 |
+| POST                | `/api/tools/agent-bridge/repair`               | Cofnij osierocony stan systemu MITM (patrz §3.6)                                                                                               |
+| GET                 | `/api/tools/agent-bridge/config`               | Eksportuj przenośną konfigurację JSON (patrz §3.7)                                                                                             |
+| POST                | `/api/tools/agent-bridge/config`               | Importuj przenośną konfigurację JSON (patrz §3.7)                                                                                              |
+| GET                 | `/api/tools/agent-bridge/upstream-ca`          | Uzyskaj skonfigurowaną wcześniejszą ścieżkę CA                                                                                                 |
+| POST                | `/api/tools/agent-bridge/upstream-ca`          | Sprawdź, czy + utrzymuje wcześniejszą ścieżkę CA                                                                                               |
+| POST                | `/api/tools/agent-bridge/upstream-ca/test`     | Tylko zweryfikuj (próba próbna) wcześniejsza ścieżka CA — nie utrzymuje się                                                                    |
+| GET / POST / DELETE | `/api/tools/agent-bridge/tproxy`               | TPROXY tryb przechwytywania przezroczysto-deszyfrujący — patrz `docs/security/MITM-TPROXY-DECRYPT.md` (git; nie skompilowany do `/docs`)       |
 
-Pełne schematy OpenAPI: `docs/openapi.yaml` → znacznik `AgentBridge`.
+Pełne schematy OpenAPI : `docs/openapi.yaml` → tag `AgentBridge`.
 
 ---
 

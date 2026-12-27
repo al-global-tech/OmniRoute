@@ -25,7 +25,7 @@ CI和 Quality Gates 工作流程各自發出穩定的結論： `Gate / CI`和`Ga
 
 普通的PR運行快速選擇。准入策略的`full-code`通道（包工件、 Electron Smoke、 Bun SQLite、生態系統和協定用戶端）僅在 Mergify 佇列草稿或完整運行上運行： `gh workflow run ci.yml --ref <branch>`。整合套件（`test-integration`，兩個分片）於 2026 年 11 月 28 日離開這些通道，並在每個就緒程式碼PR上運行：雖然它僅在全隊列批次中運行，但破壞整合測試的PR本身是綠色的，在批次中是紅色的。
 
-瀏覽器E2E （`test-e2e`、九個分片、條件`e2e-surface`）出於同樣的原因將它們保留在 2026 年 11 月 29 日： #21442更改了儀表板模式，在其自己的CI上跳過了E2E並在全隊列批處理中失敗了規範。完整運行仍然會針對每個差異運行它，並且程式碼不僅僅是測試。當 diff 觸及E2E表面時，準備好的PR會運行它，並且`Gate / CI`需要它；其他PRs略過。表面是一個分類器輸出`e2eSurface` （ `scripts/quality/classify-pr-changes.mjs`中的`touchesE2eSurface()` ），由作業的`if`和存取條件讀取。它讀取PR在基本提示之上更改的內容：運行檢查的合併提交的文件，針對其第一個父級（`scripts/quality/pr-merge-files.mjs`，透過`--e2e-surface-from`傳遞）。其他標誌讀取`base.sha..head.sha`，並且在其基礎後面的PR上， diff 還列出了自分支點以來基礎發生的更改（#21344，後面有 103 個提交：333 個文件與 8 個文件相比）。當無法讀取合併提交的清單時， `e2eSurface`為`true`。表面：
+瀏覽器E2E （`test-e2e`、九個分片、條件`e2e-surface`）出於同樣的原因將它們保留在 2026 年 11 月 29 日： #21442更改了儀表板模式，在其自己的CI上跳過了E2E並在全隊列批處理中失敗了規範。完整運行仍然會針對每個差異運行它，並且程式碼不僅僅是測試。當 diff 觸及E2E表面時，準備好的PR會運行它，並且`Gate / CI`需要它；其他PRs略過。表面是一個分類器輸出`e2eSurface` （ `scripts/quality/classify-pr-changes.mjs`中的`touchesE2eSurface()` ），由作業的`if`和准入條件讀取。它讀取PR在基本提示之上更改的內容：運行檢查的合併提交的文件，針對其第一個父級（`scripts/quality/pr-merge-files.mjs`，透過`--e2e-surface-from`傳遞）。其他標誌讀取`base.sha..head.sha`，並且在其基礎後面的PR上， diff 還列出了自分支點以來基礎發生的更改（#21344，後面有 103 個提交：333 個文件與 8 個文件相比）。當無法讀取合併提交的清單時， `e2eSurface`為`true`。表面：
 
 - 介面： `ui`更改域（`src/app/(dashboard)/**`和`src/shared/components/**`）、沒有`src/app/api/**`且沒有路由處理程序的`src/app/**`的其餘部分（儀表板外部的頁面、佈局、 `globals.css`、錯誤頁面）以及供應的套件`packages/ui-kit/**`，在每種情況下都沒有測試和文件；
 - 每個頁面經過的條目： `src/proxy.ts`和`src/server/authz/**` （authz 管道決定對每個頁面的訪問，包括`/login`的方式）， `next.config.*`， `postcss.config.*`， `package-lock.json` （ `next`， `react`或`@playwright/test`的碰撞改變應用程式或套件自己的運行器）， `src/i18n/request.ts`和`src/i18n/routeNamespaces.generated.json`，沒有他們的測試和文件；
@@ -59,7 +59,7 @@ PRs欠`Gate / CI`之前的九個分片，因為這種情況，除了表面上的
 
 `ci.yml`、 `quality.yml`和`api-route-typecheck.yml`監聽`pull_request` `edited`事件， GitHub傳送此事件有兩個不同的目的：
 
-- **基礎變化**（重新定位，就像每次發布凍結時一樣）。活動攜帶`changes.base`.該運行在新基礎上驗證頭部，就像在共享並發組中的`synchronize`一樣，因此它取消了舊基礎上的陳舊運行。
+- **基礎變化**（重新定位，就像每次發布凍結時一樣）。活動攜帶`changes.base`.該運行使用共享並發組，因此它取消了舊基礎上的陳舊運行。與`synchronize`一樣，它測試GitHub對PR的測試合併，但重定向並不總是重建該合併：在發布凍結時GitHub保持一個小於 12 小時的時間，並且運行再次測試舊的基礎。 `scripts/release/rehome-open-prs.mjs`等待這 12 個小時，它的`--recheck`列出了CI最後在舊基地運行的PRs 。規則在`scripts/release/lib/test-merge.mjs`。
 - **標題或正文編輯**（`changes.title`或`changes.body`，無`changes.base`）。機器人針對每個拉取請求發出多個請求：Mergify 將其隊列摘要寫入其草稿， CodeRabbit其摘要寫入，Blacksmith 應用程式將其頁腳寫入。這樣的運行有自己的並發組（`-metadata-edit-<run_id>`），因此它無法取消同一頭上的實際運行，並且會跳過每個作業，包括`Merge integrity` 。運行結束`skipped`。
 
 沒有命名任何更改的`edited`事件將運行所有內容。
@@ -97,7 +97,7 @@ CLI要求`--evidence-root`驗證保留的證據。檔案解析為`<evidence-root
 
 `npm run check:forgotten-sibling-tests`作為`Fast Quality Gates`的諮詢步驟運行，並重複使用測試影響圖背後的導入解析器。對於每個變更的生產模組，當拉取請求差異中缺少候選測試時，它會報告確定性`changed module/symbol -> static consumer -> candidate sibling test`鏈。 Markdown 摘要和JSON結果將保留為`forgotten-sibling-tests`工作流程工件，以便在任何阻止推出之前進行校準。
 
-桶再導出和動態導入僅用於分辨率診斷；他們絕不會造成阻礙性的發現。在`config/quality/forgotten-sibling-allowlist.json`中查看異常。每個條目必須命名消費者和候選測試，給出具體的理由，並連結GitHub問題或拉取請求。格式錯誤的條目無法關閉。異常無法抑制已刪除的候選測試或添加`.skip`/`.todo`的差異；斷言弱化和其他屏蔽仍然由獨立阻塞的`check:test-masking`門擁有。
+桶再導出和動態導入只是分辨率診斷；他們絕不會造成阻礙性的發現。在`config/quality/forgotten-sibling-allowlist.json`中查看異常。每個條目必須命名消費者和候選測試，給出具體的理由，並連結GitHub問題或拉取請求。格式錯誤的條目無法關閉。異常無法抑制已刪除的候選測試或添加`.skip`/`.todo`的差異；斷言弱化和其他屏蔽仍然由獨立阻塞的`check:test-masking`門擁有。
 
 ### 職位： `lint`
 
@@ -115,7 +115,7 @@ CLI要求`--evidence-root`驗證保留的證據。檔案解析為`<evidence-root
 | `check:fetch-targets`             | 客戶端`src/`中的每個`fetch("/api/...")`都會解析為真正的`route.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 是的                                |
 | `check:deps`                      | 儲存庫中每個`package.json`的所有`npm install` -able依賴項都在`dependency-allowlist.json`中；新的未固定或已標記的包裹                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 是的                                |
 | `audit:deps`                      | 對所有五個獨立鎖定檔案（root、 Electron、 OpenCode插件v1/v2和提供者）進行 npm 審核。高級別和關鍵建議會阻止更改這些根的`package.json`或`package-lock.json`的拉取請求，以及每次非 PR 運行（每晚發布綠色開啟基紅色）；其他拉取請求會收到警告。 `config/quality/dependency-audit-exceptions.json`中經過審查的過期異常（與`check:vuln-ratchet`共享）可以涵蓋僅開發包的列出的非關鍵建議；請參閱下面的「依賴項建議例外」。缺失或失敗的審計是INCOMPLETE和 block。保留每個範圍的鎖哈希值和報告。                                                                                                                                                                                                      | 是的                                |
-| `check:lockfile`                  | 每個追蹤的`package-lock.json` （root、 Electron和OpenCode軟體包）的完整性— https 登錄、完整性雜湊、無主機覆蓋                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 是的                                |
+| `check:lockfile`                  | 每個追蹤的`package-lock.json` （根、 Electron和OpenCode軟體包）的完整性— https 註冊表、完整性雜湊值、與軟體包名稱相符的位址、無主機覆蓋                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 是的                                |
 | `check:licenses`                  | 生產依賴項的SPDX許可證白名單                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 是的                                |
 | `check:tracked-artifacts`         | 沒有建立工件/提交的`node_modules`符號連結（也在 husky 預提交中運行；預推送有意為輕— #6716）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 是的                                |
 | `check:ai-attribution`            | PR提交、標題或正文中沒有AI/bot `Co-Authored-By`預告片或 AI 生成頁腳—硬規則#16 （在PR→ `release/**` — `quality.yml`快速門循環#14436讀取事件負載， PRs →— `commit-msg`操作和`ci.yml` lint 中`main`人類PR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -199,7 +199,7 @@ node scripts/quality/check-quality-ratchet.mjs --only coverage. --require-tighte
 
 ### 職位： `quality-extended`
 
-混合作業，沒有作業等級`continue-on-error`：透過`--ratchet`的步驟在測量迴歸與`quality-baseline.json`上失敗。只有`check:circular-deps`和掃描器安裝步驟是建議性的（步驟等級`continue-on-error: true`）。外部掃描器透過`gh release download`安裝；當 gitleaks 不存在時， `check:secrets`會自跳過（退出 0），而`check:vuln-ratchet`、 `check:workflows`和`check:openapi-breaking`當測量缺失時會失敗關閉。
+混合作業，沒有作業等級`continue-on-error`：透過`--ratchet`的步驟在測量迴歸與`quality-baseline.json`上失敗。只有`check:circular-deps`和掃描器安裝步驟是建議性的（步驟等級`continue-on-error: true`）。外部掃描器透過`gh release download`安裝；當 gitleaks 不存在時， `check:secrets`會自我跳過（退出 0），而`check:vuln-ratchet`、 `check:workflows`和`check:openapi-breaking`當缺少測量值時會失敗關閉。
 
 | 腳本                     | 驗證                                                                                                                                                    | 阻塞                            |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
@@ -234,15 +234,15 @@ node scripts/quality/check-quality-ratchet.mjs --only coverage. --require-tighte
 
 翻譯wave（`docs/i18n-*` / `chore/i18n-*`，包括預定的`i18n-mirror-refresh.yml`）和發布刷新重寫翻譯鏡像和`.i18n-state.json`。更改根`llm.txt`的功能PRs也會提交其機械副本。鏡像閘透過`scripts/check/lib/gateMode.mjs`以以下順序解析其模式： `--mode=pr|release`、 `OMNIROUTE_GATE_MODE`，然後是 Actions 事件。本地運行預設為`release`。
 
-- `check:docs-sync`在發布模式下執行每個檢查。 PR模式檢查package.json/OpenAPI版本、根CHANGELOG標題和取代的文件。在`config/quality/derived-paths/*.json`中聲明為翻譯編寫器的頭分支嚴格執行兩個鏡像檢查。編輯`llm.txt`或其副本的PR執行嚴格的`llm.txt`檢查，編輯翻譯的CHANGELOG鏡像的PR運行嚴格的CHANGELOG檢查。兩個文件作業都使用 Actions PR合併提交的第一個父級作為 diff 基礎。當PR更改根`llm.txt`時，執行`node scripts/i18n/sync-llm-mirrors.mjs`並提交根更改的輸出。對於其他PRs一致性檢查在每個鏡像都存在時容忍繼承的`llm.txt`漂移，保留其`---`分隔符並攜帶根主體或大多數鏡像共享的主體。
+- `check:docs-sync`在發布模式下執行每個檢查。 PR模式檢查package.json/OpenAPI版本、根CHANGELOG標題和取代的文件。在`config/quality/derived-paths/*.json`中聲明為翻譯編寫器的頭分支嚴格執行這兩個鏡像檢查。編輯`llm.txt`或其副本的PR執行嚴格的`llm.txt`檢查，編輯翻譯的CHANGELOG鏡像的PR運行嚴格的CHANGELOG檢查。兩個文件作業都使用 Actions PR合併提交的第一個父級作為 diff 基礎。當PR更改根`llm.txt`時，執行`node scripts/i18n/sync-llm-mirrors.mjs`並提交根更改的輸出。對於其他PRs一致性檢查在每個鏡像都存在時容忍繼承的`llm.txt`漂移，保留其`---`分隔符並攜帶根主體或大多數鏡像共享的主體。
 - 當提交的副本與基本版本的複印機輸出（包括其區域設定標頭）相符時，`check:pr-derived-paths`允許這些機械副本與根`llm.txt`更改一起進行。其他翻譯遵循現有的派生族規則。
 - 預先提交掛鉤運行`check-docs-sync.mjs --mode=pr`因為普通本地運行預設為發布模式，其中從基礎繼承的陳舊鏡像將阻止每個後續提交，直到轉換波運行。相同的規則適用於 Husky 鉤子運行的任何模式感知門，鉤子傳遞`--mode=pr`和釋放模式運行提供嚴格的判決。
 - 鏡像內容單元測試（`tests/_helpers/mirrorFreshness.ts`： `cycle-docs-mirror-contract`、 `resilience-pre-dispatch-docs-mirrors`、 `cli-env-quality-docs-mirrors`、 `docs/*-locales`） —發布模式斷言每個區域設定。 PR模式根據`.i18n-state.json` （整個文件哈希，或測試引腳的部分記錄的部分哈希）僅斷言英文源當前的鏡像，並有理由跳過過時的鏡像。 `target_hash`來源檢查在兩種模式下針對每個區域設定運作。新鮮度是每個`## `部分，單位`run-translation.mjs`哈希值；較長的部分（該文件的門庫存大約是其中的一半）意味著其中的任何編輯都會使這些鏡像變得陳舊，並且它們的 PR 模式斷言會跳過，直到下一波。英文來源不再包含的錨點會退回到整個文件比較。
-- `i18n translation drift` —關於PRs諮詢，嚴格控制推送、夜間和發布削減，因此過時的鏡像無法在發布中發布。
+- `i18n translation drift` —關於PRs諮詢，嚴格推送、夜間和發布削減，因此過時的鏡像無法在發布中發布。
 
-`scripts/i18n/sync-llm-mirrors.mjs` （也匯出為`syncLlmMirrors()`，帶有`--dry-run`）重寫PR中的`llm.txt`鏡像，從而更改其來源。發布刷新、翻譯波和預定的`i18n-mirror-refresh.yml`也運行它。計劃的刷新通過試運行檢測繼承的漂移，並在`check:docs-all`之前同步副本。
+`scripts/i18n/sync-llm-mirrors.mjs` （也匯出為`syncLlmMirrors()`，帶有`--dry-run`）重寫PR中的`llm.txt`鏡像，從而更改其來源。發布刷新、翻譯波和預定的`i18n-mirror-refresh.yml`也運行它。計劃的刷新通過試運行檢測繼承的漂移並在`check:docs-all`之前同步副本。
 
-`docs/diagrams/`下的 12 個README SVGs已產生（`scripts/docs/gen-readme-<name>.mjs`； `npm run docs:readme-diagrams`重新產生所有這些）。每個都有一個位元組比較單元測試（`tests/unit/docs/readme-*-svg.test.ts`、 job `test-unit`），當提交的文件在發布模式下過時時，該測試會失敗；在PR中， `check:generated-artifacts`判斷PR編輯的SVG ，並且基礎的漂移留給發布刷新（請—[生成的文件和派生基線](#generated-files-and-derived-baselines-written-at-release)`<text>` — `check:docs-counts` `<text>`。 SVG規範數字檢查讀取`SVG_DIAGRAM_FILES` (`scripts/check/check-docs-counts-sync.mjs`) 中列出的檔案： `docs/diagrams/readme-hero.svg`、 `free-tier-budget.svg`、 `promise-pillars.svg`、 `comparison-table.svg`、 `cli-terminal.svg`、 `tier-cascade.svg`，以及`public/images/tier-flow-dark.svg`和`tier-flow-light.svg`；永久免費、目錄條目、循環池和評分因素聲明也為`promise-pillars.svg`、 `free-tier-budget.svg`和`strategies-grid.svg`。這些生成器繪製的計數（提供程式總數、 MCP工具、路由策略、永久免費提供者等）來自`docs/reference/derived-facts.json`到`scripts/docs/readmeFacts.mjs`的事實快照，而不是來自文字，因此在任何分支上重新產生圖表都會重現提交的檔案。 `free-tier-budget.svg`從同一快照（`code.freeTierBudget`，事實探測記錄的目錄摘要）中提取行，因此對`FREE_MODEL_BUDGETS`的更改會在下次刷新時到達卡，而不是將CI變成紅色。
+`docs/diagrams/`下的 12 個README SVGs已產生（`scripts/docs/gen-readme-<name>.mjs`； `npm run docs:readme-diagrams`重新產生所有這些）。每個都有一個位元組比較單元測試（`tests/unit/docs/readme-*-svg.test.ts`、 job `test-unit`），當提交的文件在發布模式下過時時，該測試會失敗；在PR中， `check:generated-artifacts`判斷PR編輯的SVG ，並且基礎的漂移留給發布刷新（請[參閱生成的文件和派生基線](#generated-files-and-derived-baselines-written-at-release)`<text>` — — `check:docs-counts` `<text>` SVG規範數字檢查讀取`SVG_DIAGRAM_FILES` (`scripts/check/check-docs-counts-sync.mjs`) 中列出的檔案： `docs/diagrams/readme-hero.svg`、 `free-tier-budget.svg`、 `promise-pillars.svg`、 `comparison-table.svg`、 `cli-terminal.svg`、 `tier-cascade.svg`，以及`public/images/tier-flow-dark.svg`和`tier-flow-light.svg`；永久免費、目錄條目、循環池和評分因素聲明也為`promise-pillars.svg`、 `free-tier-budget.svg`和`strategies-grid.svg`。這些生成器繪製的計數（提供程式總數、 MCP工具、路由策略、永久免費提供者等）來自`docs/reference/derived-facts.json`到`scripts/docs/readmeFacts.mjs`的事實快照，而不是來自文字，因此在任何分支上重新產生圖表都會重現提交的檔案。 `free-tier-budget.svg`從同一快照（`code.freeTierBudget`，事實探測記錄的目錄摘要）中提取行，因此對`FREE_MODEL_BUDGETS`的更改會在下次刷新時到達卡，而不是將CI變成紅色。
 
 ### 派生值： `pr`和`release`閘模式
 
@@ -295,26 +295,26 @@ npm run release:refresh-derived -- --check                       # what the rele
 
 ### 職位： `i18n-ui-coverage`
 
-| 腳本                              | 驗證                                                                                                                                                                                     | 阻塞               |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `check-ui-keys-coverage` （內聯） | UI i18n 金鑰覆蓋率為≥ 65%                                                                                                                                                                | 是（兩種模式）     |
-| `check:ui-icu`                    | 每個UI目錄的每個訊息都用`IntlMessageFormat`編譯                                                                                                                                          | 是（兩種模式）     |
-| `check-ui-value-drift` （內聯）   | 重寫的英語**價值**不留下過時的翻譯                                                                                                                                                       | 是（僅限發布模式） |
-| `check-new-key-coverage` （內聯） | 一個**新的**英文密鑰在每個語言環境中都被翻譯— `__MISSING__:`標記被拒絕                                                                                                                   | 是（僅限發布模式） |
-| `check-key-completeness` （內聯） | Every UI catalog (and, with `--catalog=cli`, every CLI catalog) carries exactly the key set of its `en.json`; in `pr` mode, each catalog the PR changed against itself at the merge base | 是（兩種模式）     |
-| `check-translation-ratio`         | 每個語言環境的實際翻譯比例（與英語相同/佔位符/允許列表之外的缺失部分）不超過`config/quality/i18n-translation-baseline.json` + slack                                                      | 是（僅限發布模式） |
+| 腳本                              | 驗證                                                                                                                                | 阻塞               |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `check-ui-keys-coverage` （內聯） | UI i18n 金鑰覆蓋率為≥ 65%                                                                                                           | 是（兩種模式）     |
+| `check:ui-icu`                    | 每個UI目錄的每個訊息都用`IntlMessageFormat`編譯                                                                                     | 是（兩種模式）     |
+| `check-ui-value-drift` （內聯）   | 重寫的英語**價值**不留下過時的翻譯                                                                                                  | 是（僅限發布模式） |
+| `check-new-key-coverage` （內聯） | 一個**新的**英文密鑰在每個語言環境中都被翻譯— `__MISSING__:`標記被拒絕                                                              | 是（僅限發布模式） |
+| `check-key-completeness` （內聯） | 每個UI目錄（以及每個`--catalog=cli`目錄） CLI準確地攜帶其`en.json`的密鑰集；在`pr`模式下， PR在合併基礎上針對自身更改的每個目錄     | 是（兩種模式）     |
+| `check-translation-ratio`         | 每個語言環境的實際翻譯比例（與英語相同/佔位符/允許列表之外的缺失部分）不超過`config/quality/i18n-translation-baseline.json` + slack | 是（僅限發布模式） |
 
 需要`fetch-depth: 0` —值漂移閘門將`en.json`與合併基礎進行比較。
 
-**兩種模式（自2026年11月13日起）。**功能PR添加或重写`en.json` （和`bin/cli/locales/en.json`）中的键，并且不涉及其他语言环境； `check:pr-derived-paths` （工作`pr-test-policy`、家庭`config/quality/derived-paths/translation.json`）无法满足PR的功能。其他语言环境在每个版本中由`release:refresh-derived`完成一次，它在`scripts/i18n/sync-ui-keys.mjs`中调用`syncUiKeys()` （添加缺失的键、修剪掉的键、用`rewrittenSinceRef`标记重写的英语的翻译、翻译），或通过翻译 Wave 完成一次。门从`scripts/check/lib/gateMode.mjs`读取模式：在`pr`模式（功能PRs、 `merge_group`、 `omni-queue/**`）中，上面的释放模式门打印`SKIP reason=pr-mode`并退出 0；在`release`模式下（发布PR，推送到`main`， `workflow_dispatch`，本地运行），它们像以前一样严格，并且在发布PR上，差异感知者得到`BASE_REF=origin/main`，因此它们判断循环添加或重写的每个键。使用`--mode=pr`在本地預覽功能 PR 判決。
+**兩種模式（自2026年11月13日起）。**功能PR新增或重寫`en.json` （和`bin/cli/locales/en.json`）中的鍵，且不涉及其他語言環境； `check:pr-derived-paths` （工作`pr-test-policy`、家庭`config/quality/derived-paths/translation.json`）無法滿足PR的功能。其他語言環境在每個版本中由`release:refresh-derived`完成一次，它在`scripts/i18n/sync-ui-keys.mjs`中呼叫`syncUiKeys()` （添加缺少的鍵、修剪掉的鍵、用`rewrittenSinceRef`標記重寫的英語的翻譯、翻譯），或通過翻譯 Wave 完成一次。門從`scripts/check/lib/gateMode.mjs`讀取模式：在`pr`模式（功能PRs、 `merge_group`、 `omni-queue/**`）中，上面的釋放模式門打印`SKIP reason=pr-mode`並退出 0；在`release`模式下（發布PR，推送到`main`， `workflow_dispatch`，本地運行），它們像以前一樣嚴格，並且在`BASE_REF=origin/main` PR在發布者身上，因此使用`--mode=pr`在本地預覽功能 PR 判決。
 
-不会跳过在`pr`模式下仍然更改语言环境目录的PR （翻译波、发布刷新、仅翻译修复）： `check-key-completeness`会根据合并基础 (`scripts/i18n/lib/touched-catalogs.mjs`) 上的同一目录来判断它更改的每个目录，并在目录丢失的键、 `en.json`缺少的键、真正的翻译变成`__MISSING__:`标记或英文文本、或者不再插入PR未触及的英文字串的placeholders/tags的值上失败。 PR中新的目錄必須攜帶整個`en.json`密鑰集。對於PR涉及的目錄，這涵蓋了比率和 CLI 奇偶校驗門將看到的內容。
+不會跳過在`pr`模式下仍然更改語言環境目錄的PR （翻譯波、發布刷新、僅翻譯修復PR ： `check-key-completeness`會根據合併基礎 (`scripts/i18n/lib/touched-catalogs.mjs`) 上的同一目錄來判斷它更改的每個目錄，並在目錄丟失的鍵、 `en.json`缺少的鍵、真正的翻譯變成`__MISSING__:`標記或英文文本、或者不再觸及字串placeholders/tags PR中新的目錄必須攜帶整個`en.json`密鑰集。對於PR涉及的目錄，這涵蓋了比率和 CLI 奇偶校驗門將看到的內容。
 
-语言环境奇偶校验单元测试（`cli-i18n-catalog`、 `i18n-pt-br`、 `i18n-vi-completeness`、 `i18n-placeholder-parity`）通过`tests/_helpers/localeParityMode.ts`遵循相同的模式：在`pr`模式下，它们跳过键奇偶校验断言，并让发布刷新其英语自合并基础以来发生变化的键的占位符奇偶校验（单元测试作业的浅签出无法读取时的每个键）。那個幫手就是**僅有的**sanctioned mode-conditional skip: `check:test-masking` counts `.skip(` and `{ skip: true }` but not the computed `{ skip: "<reason>" }` it returns, so `tests/unit/locale-parity-mode.test.ts` pins the list of tests allowed to use it — adding one is a reviewed edit to that list.
+語言環境奇偶校驗單元測試（`cli-i18n-catalog`、 `i18n-pt-br`、 `i18n-vi-completeness`、 `i18n-placeholder-parity`）透過`tests/_helpers/localeParityMode.ts`遵循相同的模式：在`pr`模式下，它們跳過鍵奇偶校驗斷言，並讓發布刷新其英語自合併基礎以來發生變化的鍵的佔位符奇偶校驗（單元測試作業作業的簽出無法讀取時的每個鍵奇偶校驗（單元測試作業的簽出無法讀取時的每個鍵奇偶校驗（單元測試作業的簽出無法讀取時的每個鍵奇偶校驗）。那個幫手就是**僅有的**已批准的模式條件跳過： `check:test-masking`計算`.skip(`和`{ skip: true }` ，但不計算它返回的計算`{ skip: "<reason>" }` ，因此`tests/unit/locale-parity-mode.test.ts`固定允許使用它的測試列表—添加一個是對該列表的審查編輯。
 
 #### `check-ui-value-drift` —陳舊翻譯門
 
-Catches the one i18n regression the other gates structurally cannot see: an English value is rewritten and the translations derived from the _previous_ English stay behind, so non-English users keep reading confidently-worded, now-wrong copy.
+捕獲其他門在結構上看不到的國際化回歸：英語值被重寫，並且從_先前_英語派生的翻譯保留下來，因此非英語用戶繼續閱讀措辭自信、現在錯誤的副本。
 
 這是真的出貨了。當Antigravity登入助手登陸（#5203）時， `oauthModal.googleOAuthWarning`被重寫；** 43 語言環境中的 39 個**保留文字告訴操作員「複製完整的URL並將其貼到下面」 —是該提供者無法完成的流程。直到#8463才注意到它，因為：
 
@@ -327,7 +327,7 @@ Catches the one i18n regression the other gates structurally cannot see: an Engl
 滿足它的方法有兩種：
 
 1. 更新受影響的翻譯，或
-2. 將它們設定為`__MISSING__:<new english>` —運行時然後提供修正的英文（`src/i18n/request.ts::deepMergeFallback`、 #7258）和用於翻譯的金鑰佇列。
+2. 將它們設定為`__MISSING__:<new english>` —運行時然後提供修正後的英文（`src/i18n/request.ts::deepMergeFallback`、 #7258）和用於翻譯的金鑰佇列。
 
 如果字串的**意義**改變了，更喜歡**重新命名密鑰**：新密鑰無法繼承過時的翻譯。這就是#8463使用的模式。
 
@@ -351,20 +351,20 @@ BASE_REF=origin/release/vX.Y.Z npm run i18n:check-value-drift
 
 僅在拉取請求上運行。
 
-| 腳本                   | 驗證                                                                                              | 阻塞 |
-| ---------------------- | ------------------------------------------------------------------------------------------------- | ---- |
-| `check:pr-test-policy` | 更改`src/`、 `open-sse/`、 `electron/`或`bin/`中的生產代碼的PRs必須包含或更新測試（硬規則#8）     | 是的 |
-| `check:test-masking`   | 更改的測試文件不會減少淨斷言計數或添加`assert.ok(true)`同義反复                                   | 是的 |
-| `check:pr-evidence`    | PR主體引用了test/VPS變更證據（透過 greping PR散文—脆弱化來機械化 Hard Rule #18 ，請參閱 Backlog） | 是的 |
+| 腳本                   | 驗證                                                                                          | 阻塞 |
+| ---------------------- | --------------------------------------------------------------------------------------------- | ---- |
+| `check:pr-test-policy` | 更改`src/`、 `open-sse/`、 `electron/`或`bin/`中的生產代碼的PRs必須包含或更新測試（硬規則#8） | 是的 |
+| `check:test-masking`   | 更改的測試文件不會減少淨斷言計數或添加`assert.ok(true)`同義反复                               | 是的 |
+| `check:pr-evidence`    | PR主體引用了test/VPS變更證據（透過 greping PR散文—脆弱性來機械化硬規則#18 ，請參閱 Backlog）  | 是的 |
 
 ### 職位： `test-vitest`
 
 在`build`之後運行。失敗時區塊合併。
 
-| 套房             | 驗證                                                     | 阻塞                                                                        |
-| ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `test:vitest`    | MCP伺服器（110 個工具）、 autoCombo、快取— vitest runner | 是的                                                                        |
-| `test:vitest:ui` | UI元件測試— vitest runner                                | **阻塞**—預先存在的故障在`vitest.config.ts`中被明確排除；新的失敗使工作失敗 |
+| 套房             | 驗證                                       | 阻塞                                                                        |
+| ---------------- | ------------------------------------------ | --------------------------------------------------------------------------- |
+| `test:vitest`    | MCP伺服器、 autoCombo、快取— vitest 運行器 | 是的                                                                        |
+| `test:vitest:ui` | UI元件測試— vitest runner                  | **阻塞**—預先存在的故障在`vitest.config.ts`中被明確排除；新的失敗使工作失敗 |
 
 ### 職位： `test-doc-pinned`
 
@@ -381,7 +381,7 @@ BASE_REF=origin/release/vX.Y.Z npm run i18n:check-value-drift
 
 測試透過路徑文字、導入（相對或透過`@/`和`@omniroute/open-sse/`別名）或透過插值模板來命名文件，其靜態目錄計數（`docs/i18n/${locale}/...`名稱`docs/i18n`）。遵循一級幫助程序： `tests/`或`scripts/`下的非測試模組，用於命名更改的文件，並固定導入它或命名其路徑的每個測試。這種選擇在運行測試方面是錯誤的。此作業沒有套件收集的文件（e2e 規格、子包的測試）會在作業摘要中列出，並且不會運行。
 
-空選擇會在安裝前結束作業。使用 diff 中的程式碼，作業會跳過：單元、 Vitest和整合作業來執行每個測試。
+空選擇會在任何安裝前結束作業。使用 diff 中的程式碼，作業會跳過：單元、 Vitest和整合作業來執行每個測試。
 
 選擇仍然看不到什麼，因此仍然僅在批次中運行：
 

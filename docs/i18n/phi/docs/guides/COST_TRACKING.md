@@ -118,42 +118,29 @@ Walang makasaysayang singil speech/image na naimbento o na-backfill. Ang pagsing
 
 ## Dashboard: ang pahina ng Mga Gastos
 
-Makikita ang pahina ng **Mga Gastos** sa `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Ang pangunahing view nito ay ang tab na **Pangkalahatang-ideya ng Gastos**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-na naglo-load ng lahat mula sa `GET /api/usage/analytics`.
+Ang** Mga gastos** nakatira ang page sa `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Ang pangunahing view nito ay ang** Pangkalahatang-ideya ng Gastos** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), na naglo-load ng lahat mula sa `GET /api/usage/analytics`.
 
-Ang ipinapakita nito:
+Ano ang ipinapakita nito:
 
-- **Mga tile ng paggastos** — tinatayang gastos para sa _Ngayong araw (1d)_, _7d_, _30d_, at sa napiling
-  saklaw. Tagapili ng saklaw: `7d`, `30d`, `90d`, `all`.
-- **Mga pangunahing sukatan** — mga request sa loob ng saklaw, mga aktibong provider, mga aktibong model, average na
-  gastos bawat request.
-- **Cost Explorer** — isang sortable/filterable na talahanayang nakapangkat ayon sa **provider**, **model**,
-  **API key**, **account**, o **service tier**, kasama ang gastos, mga request, mga token, average na
-  gastos/request, at porsiyentong bahagi ng kabuuan.
-- **Paggamit ng token** — kabuuang / input / output na mga token at ratio ng input:output.
-- **Kahusayan sa pag-route** — bilang ng fallback, rate ng fallback, at coverage ng hiniling na model.
-- **Buwanang forecast** — tinatantiya ang gastos sa katapusan ng buwan mula sa kamakailang pang-araw-araw na average.
-- **Paghahambing ng panahon** — % ng pagbabago sa pagitan ng una at ikalawang kalahati ng saklaw.
-- **Mga chart** — trend ng pang-araw-araw na gastos, bahagi ng provider (pie), mga nangungunang provider, mga nangungunang model, gastos
-  ayon sa API key, gastos ayon sa account, lingguhang pattern ng paggamit, at isang activity heatmap.
-- **Pag-export** — i-download ang kasalukuyang saklaw bilang **CSV** o **JSON** (lalabas ang mga button
-  kapag mayroon nang datos ng gastos na hindi zero).
+- **Gumastos ng mga tile** — tinantyang gastos para sa _Ngayon (1d)_, _7d_, _30d_, at sa napiling window. Tagapili ng saklaw: `7d`, `30d`, `90d`, `all`.
+- **Mga sukatan ng headline** — kahilingan sa window, aktibong provider, aktibong modelo, average na gastos sa bawat kahilingan.
+- **Gastos Explorer** — isang sortable/filterable table na nakapangkat ayon sa** provider** ,** modelo** ,**API na susi** ,** account** , o** antas ng serbisyo** , na may halaga, mga kahilingan, mga token, avg cost/request, at bahagi ng kabuuang %.
+- **Paggamit ng token** — kabuuang / input / output token at input:output ratio.
+- **Episyente sa pagruruta** — fallback na bilang, fallback rate, at hiniling na saklaw ng modelo.
+- **Buwanang pagtataya** — ang gastos ng buwang ito sa ngayon, kasama ang kamakailang pang-araw-araw na average para sa bawat araw na natitira sa buwan.
+- **Paghahambing ng panahon** — % pagbabago sa pagitan ng una at ikalawang kalahati ng window.
+- **Mga tsart** trend ng pang-araw-araw na gastos —, bahagi ng provider (pie), nangungunang provider, nangungunang modelo, gastos ayon sa API key, gastos ayon sa account, lingguhang pattern ng paggamit, at heatmap ng aktibidad.
+- **I-export** — i-download ang kasalukuyang window bilang**CSV** o**JSON** (lumalabas ang mga button kapag mayroong non-zero cost data).
 
-Kapag walang trapikong may presyo, nire-render ang mga row na may label na "Legacy / Libre" sa halip na `$0`,
-na sumasalamin sa modelo ng savings tracker.
+Kapag walang trapikong may presyo, ang mga hilera ay nagre-render bilang isang label na "Legacy / Libre" sa halip na `$0`, na sumasalamin sa modelo ng savings-tracker.
 
-### Mga kaugnay na subpage ng Mga Gastos
+### Mga sub-page ng Mga Kaugnay na Gastos
 
-Makikita rin sa bahagi ng Mga Gastos ang mga sumusunod (lahat ay nasa ilalim ng `/dashboard/costs/`):
+Nagho-host din ang Costs area (lahat sa ilalim `/dashboard/costs/`):
 
-- **Pagpepresyo** (`/dashboard/costs/pricing`) — tingnan at i-override ang mga presyo ng bawat model (nire-render
-  ang shared na tab ng Pagpepresyo).
-- **Badyet** (`/dashboard/costs/budget`) — magtakda ng mga limitasyon sa paggastos para sa bawat saklaw (nire-render ang shared
-  na tab ng Badyet).
-- **Pagbabahagi ng Quota** (`/dashboard/costs/quota-share`) — mga pool ng shared na quota at mga view ng burn rate.
+- **Pagpepresyo** (`/dashboard/costs/pricing`) — tingnan at i-override ang mga presyo ng bawat modelo (nagre-render ng nakabahaging tab na Pagpepresyo).
+- **Badyet** (`/dashboard/costs/budget`) itinakda ng — ang mga limitasyon sa paggastos sa bawat saklaw (ni-render ang tab na nakabahaging Badyet).
+- **Pagbabahagi ng Quota** (`/dashboard/costs/quota-share`) — shared-quota pool at burn-rate view.
 
 ---
 
@@ -217,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Mga Column: pangkat, mga kahilingan, mga token in/out, gastos (USD), at % ng kabuuan. Isang malaking kabuuang linya ang naka-print sa dulo (pinigilan ng `--quiet` o `--output json`).
@@ -226,10 +213,10 @@ Mga Column: pangkat, mga kahilingan, mga token in/out, gastos (USD), at % ng kab
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -250,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` nagbabasa ng `GET /api/pricing/defaults`. Upang i-edit ang mga presyo ng indibidwal na modelo sa halip, gamitin ang** Pagpepresyo** pahina ng dashboard o `PATCH /api/pricing`.

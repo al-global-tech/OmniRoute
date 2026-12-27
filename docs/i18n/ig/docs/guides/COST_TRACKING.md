@@ -116,44 +116,31 @@ Enweghị ụgwọ speech/image akụkọ ihe mere eme echepụtara ma ọ bụ 
 
 ---
 
-## Dashboard: ibe Costs
+## Dashboard: ibe ọnụ ahịa
 
-Ibe **Costs** dị na `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Nlele ya bụ isi bụ taabụ **Cost Overview**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-nke na-ebunye ihe niile site na `GET /api/usage/analytics`.
+Nke** Ọnụ ego** ibe ebi na `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Isi echiche ya bụ** Nchịkọta ọnụ ahịa** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), nke na-ebu ihe niile site na `GET /api/usage/analytics`.
 
 Ihe ọ na-egosi:
 
-- **Taịl mmefu** — ego mmefu e mere atụmatụ ya maka _Taa (1d)_, _7d_, _30d_, na
-  oge ahọpụtara. Ihe nhọpụta oke oge: `7d`, `30d`, `90d`, `all`.
-- **Metrik ndị bụ isi** — arịrịọ n'ime oge ahụ, ndị na-eweta ọrụ na-arụ ọrụ, ụdịdị na-arụ ọrụ,
-  nkezi ọnụahịa kwa arịrịọ.
-- **Cost Explorer** — tebụl enwere ike ịhazi/nzacha nke a chịkọtara dịka **onye na-eweta ọrụ**, **ụdịdị**,
-  **API key**, **akaụntụ**, ma ọ bụ **ọkwa ọrụ**, yana ọnụahịa, arịrịọ, token, nkezi
-  ọnụahịa/arịrịọ, na pasent nke oke mkpokọta.
-- **Ojiji token** — mkpokọta / token ntinye / token mmepụta na oke ntinye:mmepụta.
-- **Ịrụmọrụ routing** — ọnụọgụ fallback, ọnụego fallback, na mkpuchi ụdịdị a rịọrọ.
-- **Amụma kwa ọnwa** — na-eme atụmatụ mmefu ruo ngwụcha ọnwa site na nkezi kwa ụbọchị n'oge na-adịbeghị anya.
-- **Ntụnyere oge** — mgbanwe pasent n'etiti ọkara mbụ na ọkara nke abụọ nke oge ahụ.
-- **Chaatị** — usoro ọnụahịa kwa ụbọchị, oke onye na-eweta ọrụ (pai), ndị na-eweta ọrụ kacha elu, ụdịdị kacha elu, ọnụahịa
-  dịka API key, ọnụahịa dịka akaụntụ, ụkpụrụ ojiji kwa izu, na heatmap mmemme.
-- **Mbupụ** — budata oge dị ugbu a dịka **CSV** ma ọ bụ **JSON** (bọtịnụ ndị ahụ na-apụta
-  ozugbo enwere data ọnụahịa karịrị efu).
+- **Wepụta taịlị** — mere atụmatụ imefu maka _Taa (1d)_, _7d_, _30d_, yana windo ahọpụtara. Nhọrọ mpaghara: `7d`, `30d`, `90d`, `all`.
+- **metrik isi okwu** arịrịọ — na mpio, ndị na-enye ọrụ, ụdị arụ ọrụ, nkezi ọnụ ahịa kwa arịrịọ.
+- **Ọnụ ahịa Explorer** — a sortable/filterable okpokoro agbakọtara** onye na-eweta** ,** ihe nlereanya** ,** igodo API** ,** akaụntụ** , ma ọ bụ** ọkwa ọrụ** , na ọnụ ahịa, arịrịọ, akara ngosi, avg cost/request, na òkè nke mkpokọta %.
+- **Ojiji token** ngụkọta — / ntinye / mmepụta akara na ntinye: oke mmepụta.
+- **Ịrụ ọrụ nhazi** — ngụghachi azụ, ọnụego ndaghachi azụ, yana mkpuchi ihe nlereanya achọrọ.
+- **Amụma kwa ọnwa** — mmefu nke ọnwa a ruo ugbu a, gbakwunyere nkezi kwa ụbọchị na nso nso a maka ụbọchị ọ bụla fọdụrụ n'ọnwa ahụ.
+- **Ntụnyere oge** — % mgbanwe n'etiti nkera mbụ na nke abụọ nke windo.
+- **Chart** — na-eri ọnụ kwa ụbọchị, òkè onye na-eweta (achịcha), ndị na-eweta kacha elu, ụdị kachasị elu, ọnụ ahịa site na igodo API, ọnụ ahịa site na akaụntụ, ụkpụrụ ojiji kwa izu, na map okpomọkụ.
+- **Mbupụ** — budata windo dị ugbu a dị ka**CSV** ma ọ bụ**JSON** (bọtịnụ ndị ahụ na-apụta ozugbo enwere data ọnụ ahịa na-abụghị efu).
 
-Mgbe enweghị okporo ụzọ akwụnyere ọnụahịa, ahịrị na-egosi akara "Nke ochie / N'efu" kama `$0`,
-nke na-egosipụta ụdị savings-tracker.
+Mgbe enweghị ọnụ ahịa okporo ụzọ, ahịrị na-eme ka akara "Legacy / Free" kama `$0`, na-egosipụta ụdị nchekwa ego-tracker.
 
-### Ibe nta Costs ndị metụtara ya
+### Ọnụ ego ndị emetụtara ibe ibe
 
-Mpaghara Costs nwekwara ihe ndị a (ha niile dị n'okpuru `/dashboard/costs/`):
+Mpaghara ọnụ ahịa na-akwadokwa (niile n'okpuru `/dashboard/costs/`):
 
-- **Pricing** (`/dashboard/costs/pricing`) — lee ma gbanwee ọnụahịa kwa ụdịdị (na-egosi
-  taabụ Pricing a na-ekekọrịta).
-- **Budget** (`/dashboard/costs/budget`) — tọọ oke mmefu kwa scope (na-egosi taabụ
-  Budget a na-ekekọrịta).
-- **Quota Share** (`/dashboard/costs/quota-share`) — pool quota a na-ekekọrịta na nlele burn-rate.
+- **Ịnye ọnụ ahịa** (`/dashboard/costs/pricing`) nlele — wee wezuga ọnụahịa ụdịrị ọ bụla (na-enye taabụ ọnụahịa nkekọrịta).
+- **mmefu ego** (`/dashboard/costs/budget`) — setịpụrụ oke mmefu ego ọ bụla (na-akọwapụta taabụ Budget nkekọrịta).
+- **Oke òkè** (`/dashboard/costs/quota-share`) — ọdọ mmiri nkekọrịta oke na nlele ọnụego ọkụ.
 
 ---
 
@@ -217,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Ogidi: otu, arịrịọ, akara in/out, ọnụ ahịa (USD), na % nke mkpokọta. A na-ebipụta nnukwu ahịrị na njedebe (jiri `--quiet` ma ọ bụ `--output json` kwụsịrị).
@@ -226,10 +213,10 @@ Ogidi: otu, arịrịọ, akara in/out, ọnụ ahịa (USD), na % nke mkpokọt
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -250,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` na-agụ `GET /api/pricing/defaults`. Iji dezie ọnụ ahịa ụdị onye ọ bụla, jiri ya** Ịnye ọnụ ahịa** ibe dashboard ma ọ bụ `PATCH /api/pricing`.

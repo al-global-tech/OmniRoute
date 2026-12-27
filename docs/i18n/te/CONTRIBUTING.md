@@ -43,22 +43,22 @@ npm run test:integration
 
 అభివృద్ధి కోసం కీలక వేరియబుల్స్:
 
-| వేరియబుల్              | అభివృద్ధి డిఫాల్ట్           | వివరణ                                                                                                                                    |
-| ---------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `PORT`                 | `20128`                      | సర్వర్ పోర్ట్                                                                                                                            |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128`     | ఫ్రంటెండ్ కోసం బేస్ URL                                                                                                                  |
-| `JWT_SECRET`           | (ప్రారంభంలో రూపొందించబడింది) | JWT సంతకం రహస్యం                                                                                                                         |
-| `INITIAL_PASSWORD`     | _(సెట్ చేయనిది)_             | ఐచ్ఛిక మొదటి-బూట్ పాస్వర్డ్; ఆన్బోర్డింగ్ విజార్డ్ కోసం సెట్ చేయకుండా వదిలివేయండి (లాగ్ల ఆఫ్-లూప్బ్యాక్లో ఒక-పర్యాయ బూట్స్ట్రాప్ టోకెన్) |
-| `APP_LOG_LEVEL`        | `info`                       | లాగ్ వెర్బోసిటీ స్థాయి                                                                                                                   |
+| వేరియబుల్                 | అభివృద్ధి డిఫాల్ట్              | వివరణ                                                                                        |
+| ---------------------- | ------------------------ | ------------------------------------------------------------------------------------------- |
+| `PORT`                 | `20128`                  | సర్వర్ పోర్ట్                                                                                    |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | ఫ్రంటెండ్ కోసం బేస్ URL                                                                           |
+| `JWT_SECRET`           | (ప్రారంభంలో రూపొందించబడింది)    | JWT సంతకం రహస్యం                                                                             |
+| `INITIAL_PASSWORD`     | _(సెట్ చేయనిది)_              | ఐచ్ఛిక మొదటి-బూట్ పాస్వర్డ్; ఆన్బోర్డింగ్ విజార్డ్ కోసం సెట్ చేయకుండా వదిలివేయండి (లాగ్ల ఆఫ్-లూప్బ్యాక్లో ఒక-పర్యాయ బూట్స్ట్రాప్ టోకెన్) |
+| `APP_LOG_LEVEL`        | `info`                   | లాగ్ వెర్బోసిటీ స్థాయి                                                                                |
 
 ### డాష్బోర్డ్ సెట్టింగ్లు
 
 ఎన్విరాన్మెంట్ వేరియబుల్స్ ద్వారా కూడా కాన్ఫిగర్ చేయగల ఫీచర్ల కోసం డాష్బోర్డ్ UI టోగుల్లను అందిస్తుంది:
 
-| స్థానాన్ని సెట్ చేస్తోంది | టోగుల్ చేయండి      | వివరణ                                   |
-| ------------------------- | ------------------ | --------------------------------------- |
-| సెట్టింగులు → అధునాతన     | డీబగ్ మోడ్         | డీబగ్ అభ్యర్థన లాగ్లను ప్రారంభించు (UI) |
-| సెట్టింగులు → జనరల్       | సైడ్బార్ దృశ్యమానత | Show/hide సైడ్బార్ విభాగాలు             |
+| స్థానాన్ని సెట్ చేస్తోంది    | టోగుల్ చేయండి    | వివరణ                           |
+| ----------------- | ------------ | ------------------------------ |
+| సెట్టింగులు → అధునాతన | డీబగ్ మోడ్       | డీబగ్ అభ్యర్థన లాగ్లను ప్రారంభించు (UI) |
+| సెట్టింగులు → జనరల్   | సైడ్బార్ దృశ్యమానత | Show/hide సైడ్బార్ విభాగాలు           |
 
 ఈ సెట్టింగ్లు డేటాబేస్లో నిల్వ చేయబడతాయి మరియు పునఃప్రారంభించే అంతటా కొనసాగుతాయి, సెట్ చేసినప్పుడు env var డిఫాల్ట్లను భర్తీ చేస్తాయి.
 
@@ -86,11 +86,11 @@ PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
 
 ### అవుట్పుట్ లేఅవుట్ను రూపొందించండి
 
-| డైరెక్టరీ | కంటెంట్లు                                                                        | ట్రాక్ చేయబడింది |
-| --------- | -------------------------------------------------------------------------------- | ---------------- |
-| `src/`    | అప్లికేషన్ మూలం (TypeScript / TSX)                                               | అవును            |
-| `.build/` | మధ్యవర్తులు — `next build` అవుట్పుట్ (gitignored, `distDir = .build/next`)       | నం               |
-| `dist/`   | రవాణా చేయదగిన బండిల్ — `assembleStandalone` ద్వారా సమీకరించబడింది (జిటిగ్నోర్డ్) | నం               |
+| డైరెక్టరీ     | కంటెంట్లు                                                                | ట్రాక్ చేయబడింది |
+| --------- | ---------------------------------------------------------------------- | ---------- |
+| `src/`    | అప్లికేషన్ మూలం (TypeScript / TSX)                                         | అవును      |
+| `.build/` | మధ్యవర్తులు — `next build` అవుట్పుట్ (gitignored, `distDir = .build/next`) | నం         |
+| `dist/`   | రవాణా చేయదగిన బండిల్ — `assembleStandalone` ద్వారా సమీకరించబడింది (జిటిగ్నోర్డ్)          | నం         |
 
 బిల్డ్ పైప్లైన్ ఒకే పాస్:
 
@@ -133,14 +133,14 @@ git push -u origin feat/your-feature-name
 
 ### బ్రాంచ్ నామకరణం
 
-| ప్రిఫిక్స్  | ఉద్దేశ్యం                    |
-| ----------- | ---------------------------- |
-| `feat/`     | కొత్త ఫీచర్లు                |
-| `fix/`      | బగ్ పరిష్కారాలు              |
-| `refactor/` | కోడ్ పునర్వ్యవస్థీకరణ        |
-| `docs/`     | డాక్యుమెంటేషన్ మార్పులు      |
+| ప్రిఫిక్స్       | ఉద్దేశ్యం              |
+| ----------- | ------------------- |
+| `feat/`     | కొత్త ఫీచర్లు           |
+| `fix/`      | బగ్ పరిష్కారాలు          |
+| `refactor/` | కోడ్ పునర్వ్యవస్థీకరణ     |
+| `docs/`     | డాక్యుమెంటేషన్ మార్పులు    |
 | `test/`     | టెస్ట్ల చేర్పులు/పరిష్కారాలు |
-| `chore/`    | టూలింగ్, CI, డిపెండెన్సీలు   |
+| `chore/`    | టూలింగ్, CI, డిపెండెన్సీలు |
 
 ### కమిట్ సందేశాలు
 
@@ -165,7 +165,7 @@ refactor(db): రేట్ లిమిట్ టేబుల్లను ఏక
 npm run test:all
 
 # Single test file (Node.js native test runner — most tests use this)
-node --import tsx/esm --test tests/unit/your-file.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/your-file.test.ts
 
 # Only the unit tests impacted by your change (same TIA selector as the CI gate, #8084)
 npm run test:scoped            # changes in the last commit (or the working tree)
@@ -223,7 +223,7 @@ npm run test:combo:live:vps:failover     # adds a real cross-provider failover s
 
 PR తెరవడానికి ముందు, మీరు మార్చిన వాటి కోసం ఫోకస్డ్ లూప్ని అమలు చేయడానికి [కంట్రిబ్యూషన్ గోల్డెన్ పాత్ని](docs/ops/CONTRIBUTION_GOLDEN_PATH.md) ఉపయోగించండి. పూర్తి యూనిట్ సూట్ ( CI, [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md) చూడండి ), Vitest, కవరేజ్ ఫ్లోర్ మరియు రాట్చెట్ (పైన "కవరేజ్ నోట్స్" చూడండి), మరియు ప్రొడక్షన్ బిల్డ్ CI యొక్క బాధ్యత — వాటిని స్థానికంగా అమలు చేయడం వలన PR తనిఖీలు మీకు ఇప్పటికే ఇవ్వని సిగ్నల్ను జోడించవు మరియు చిన్న మెషీన్లపై ఇది#8084:
 
-- మీ మార్పును కవర్ చేసే పరీక్ష ఫైల్లను అమలు చేయండి: `node --import tsx/esm --test tests/unit/<file>.test.ts`
+- మీ మార్పును కవర్ చేసే పరీక్ష ఫైల్లను అమలు చేయండి: `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts`
 - `npm run lint` ని అమలు చేయండి
 - ప్రొడక్షన్ కోడ్ మారినప్పుడల్లా అదే PR లో స్వయంచాలక పరీక్షలను చేర్చండి లేదా నవీకరించండి
 - `node:test` ఫైల్లలో, మొదటి `test()` / `describe()` ముందు ప్రతి ఉన్నత-స్థాయి `await` ( `await import(...)` వంటివి) ఉంచండి: `--test-force-exit` కింద, దాని తర్వాత నమోదు చేయబడిన పరీక్షలు నిశ్శబ్దంగా ఎప్పటికీ అమలు చేయబడవు (#18045; `npm run check:test-tla-order` ద్వారా అమలు చేయబడినవి)
@@ -235,7 +235,7 @@ PR తెరవడానికి ముందు, మీరు మార్చ�
 - ప్రొవైడర్ అనువాదకులు మరియు ఫార్మాట్ మార్పిడి
 - రేటు పరిమితి, సర్క్యూట్ బ్రేకర్ మరియు స్థితిస్థాపకత
 - సెమాంటిక్ కాష్, ఐడెంపోటెన్సీ, ప్రోగ్రెస్ ట్రాకింగ్
-- డేటాబేస్ కార్యకలాపాలు మరియు స్కీమా (21 DB మాడ్యూల్స్)
+- డేటాబేస్ కార్యకలాపాలు మరియు స్కీమా
 - OAuth ప్రవాహాలు మరియు ప్రమాణీకరణ
 - API ఎండ్పాయింట్ ధ్రువీకరణ (Zod v4)
 - MCP సర్వర్ సాధనాలు మరియు స్కోప్ అమలు
@@ -287,7 +287,7 @@ src/                        # TypeScript (.ts / .tsx)
 │   ├── a2a/                # Agent-to-Agent v0.3 protocol server
 │   ├── acp/                # Agent Communication Protocol registry
 │   ├── compliance/         # Compliance policy engine
-│   ├── db/                 # SQLite domain modules + 130 migrations
+│   ├── db/                 # SQLite domain modules + migrations
 │   ├── memory/             # Persistent conversational memory
 │   ├── oauth/              # OAuth providers, services, and utilities
 │   ├── skills/             # Extensible skill framework
@@ -305,7 +305,7 @@ src/                        # TypeScript (.ts / .tsx)
 open-sse/                   # @omniroute/open-sse workspace
 ├── executors/              # 150 executor modules (executor classes + per-provider helpers)
 ├── handlers/               # 11 request handlers (chat, responses, embeddings, images, etc.)
-├── mcp-server/             # MCP server (110 unique tools, 3 transports, 33 scopes)
+├── mcp-server/             # MCP server (3 transports)
 ├── services/               # 178 top-level services (combo, autoCombo, rateLimitManager, etc.)
 ├── translator/             # Format translators (OpenAI ↔ Claude ↔ Gemini ↔ Responses ↔ Ollama)
 ├── transformer/            # Responses API transformer
@@ -397,7 +397,7 @@ docs/
 
    ```bash
    npm run check:free-catalog-evidence
-   node --import tsx/esm --test tests/unit/catalog-drift-live-manifest.test.ts
+   node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/catalog-drift-live-manifest.test.ts
    ```
 
 6. PR తెరిచి దాని వివరణకు `Closes #<issue>` జోడించండి.

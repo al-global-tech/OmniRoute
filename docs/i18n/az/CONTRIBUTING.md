@@ -166,7 +166,7 @@ refactor(db): consolidate rate limit tables
 npm run test:all
 
 # Single test file (Node.js native test runner — most tests use this)
-node --import tsx/esm --test tests/unit/your-file.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/your-file.test.ts
 
 # Only the unit tests impacted by your change (same TIA selector as the CI gate, #8084)
 npm run test:scoped            # changes in the last commit (or the working tree)
@@ -210,11 +210,11 @@ npm run test:combo:live:vps:failover     # adds a real cross-provider failover s
 
 Əhatə qeydləri:
 
-- `npm run test:coverage` `c8`-i işə salmazdan əvvəl `coverage/` təmizləyir. O, əsas vahid test paketi üçün mənbə əhatəsini ölçür, `tests/**` istisna edir və `open-sse/**` ehtiva edir.
+- `npm run test:coverage` `c8` işə salmazdan əvvəl `coverage/` təmizləyir. O, əsas vahid test paketi üçün mənbə əhatəsini ölçür, `tests/**` istisna edir və `open-sse/**` ehtiva edir.
 - Onun `--check-coverage` bayraqları 60% statements/lines/functions/branches. tətbiq edir Bu, [`AGENTS.md`](../../../AGENTS.md) -də Sərt Qayda 9-un mütləq mərtəbəsidir, çəkmə sorğusunu həll edən çubuq deyil.
 - Bloklama çubuğu əhatə dairəsidir: [`config/quality/quality-baseline.json`](../../../config/quality/quality-baseline.json) də `coverage.*` ölçüləri, CI tərəfindən qiymətləndirilib** Əhatə** yoxlayın. Cari dəyərləri sənəddən deyil, həmin fayldan oxuyun: buraxılış onları `npm run quality:ratchet -- --update` ilə sıxır. 60% mərtəbədən keçən qaçış hələ də cırcırdan çıxa bilər.
 - Tipik bir inkişaf maşınında monolit `npm run test:coverage` bitməyə bilər. Bütün komplekt onlarla gigabayt xam V8 əhatə dairəsini yazır və `c8` işin sonunda hamısını qatlayır. CI bu şəkildə işləmir. Hər bir vahid parçası öz əhatə dairəsini qatlayır və Əhatə işi parça nəticələrini bir hesabatda birləşdirir ( [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md), bölmələr "Vahidin əhatə dairəsi: hər bir parça üçün birləşdirildi" və "Əhatə dairəsi `test-coverage` ilə işləyir ").
-- Çəkmə sorğusuna qərar verən nəticəni oxumaq üçün onu açın** Əhatə** yoxlayın. İşin xülasəsi əhatə hesabatını və ratchet nəticəsini, `coverage-report` artefaktı isə `coverage-summary.json` və `coverage-report.md` ehtiva edir. İş yalnız hər vahid parçası qaçıb keçdikdə işləyir. Qaralama çəkmə sorğusunda, çəkmə sorğusunda CI kod dəyişikliyi olmayan və ya qırmızı parçadan sonra təsnif edilir,** Əhatə** xülasə və ya artefakt olmadan atlanmış kimi göstərilir. Kodu dəyişdirən və bu deponun filialından açılan qaralama olmayan çəkmə sorğusunda**PR Əhatə Şərh** iş hesabatı şərh olaraq yerləşdirir. Əhatə dairəsi işləmədikdə, bu şərh əhatə artefaktının mövcud olmadığını bildirir.
+- Çəkmə sorğusuna qərar verən nəticəni oxumaq üçün onu açın** Əhatə** yoxlayın. İşin xülasəsi əhatə dairəsi hesabatını və ratchet nəticəsini, `coverage-report` artefaktı isə `coverage-summary.json` və `coverage-report.md` ehtiva edir. İş yalnız hər vahid parçası qaçıb keçdikdə işləyir. Qaralama çəkmə sorğusunda, çəkmə sorğusunda CI kod dəyişikliyi olmayan və ya qırmızı parçadan sonra təsnif edilir,** Əhatə** xülasə və ya artefakt olmadan atlanmış kimi göstərilir. Kodu dəyişdirən və bu deponun filialından açılan qaralama olmayan çəkmə sorğusunda**PR Əhatə Şərh** iş hesabatı şərh olaraq yerləşdirir. Əhatə dairəsi işləmədikdə, bu şərh əhatə artefaktının mövcud olmadığını bildirir.
 - Əgər PR `src/`, `open-sse/`, `electron/` və ya `bin/`-də istehsal kodunu dəyişirsə, o, eyni PR də avtomatlaşdırılmış testləri əlavə etməli və ya yeniləməlidir.
 - `npm run coverage:report` ən son əhatə dairəsindən ətraflı fayl-fayl hesabatını çap edir
 - `npm run test:coverage:legacy` tarixi müqayisə üçün köhnə metrikanı saxlayır
@@ -224,7 +224,7 @@ npm run test:combo:live:vps:failover     # adds a real cross-provider failover s
 
 PR açmazdan əvvəl, dəyişdirdiyiniz şeyə yönəlmiş döngəni işə salmaq üçün [Töhfə Qızıl Yolundan](docs/ops/CONTRIBUTION_GOLDEN_PATH.md) istifadə edin. Tam bölmə dəsti ( CI ilə parçalanıb, [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md) baxın), Vitest, əhatə dairəsi və ratchet (yuxarıda "Əhatə dairəsi qeydləri"nə baxın) və istehsal quruluşu CI-nin məsuliyyətidir — onları yerli olaraq idarə etmək PR yoxlamalarının sizə artıq verməyəcəyi heç bir siqnal əlavə etmir və daha kiçik maşınlarda o, host (#8084) edə bilər:
 
-- Dəyişikliklərinizi əhatə edən test fayllarını işə salın: `node --import tsx/esm --test tests/unit/<file>.test.ts`
+- Dəyişikliklərinizi əhatə edən test fayllarını işə salın: `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts`
 - `npm run lint` çalıştırın
 - İstehsal kodu dəyişdikdə avtomatlaşdırılmış testləri eyni PR -ya daxil edin və ya yeniləyin
 - `node:test` fayllarında hər bir yüksək səviyyəli `await` (məsələn, `await import(...)`) birinci `test()` / `describe()` dən əvvəl qoyun: `--test-force-exit` altında, ondan sonra qeydə alınmış testlər heç vaxt səssizcə işləyə bilməz (#18045; `npm run check:test-tla-order` tərəfindən tətbiq edilir )
@@ -236,7 +236,7 @@ Cari test vəziyyəti:** 122 vahid test faylı** əhatə:
 - Provayder tərcüməçiləri və formatın çevrilməsi
 - Məhdudiyyət dərəcəsi, elektrik açarı və möhkəmlik
 - Semantik keş, idempotentlik, tərəqqinin izlənməsi
-- Verilənlər bazası əməliyyatları və sxemi (21 DB modulu)
+- Verilənlər bazası əməliyyatları və sxemi
 - OAuth axınları və autentifikasiya
 - API son nöqtənin doğrulanması (Zod v4)
 - MCP server alətləri və əhatə dairəsinin tətbiqi
@@ -293,7 +293,7 @@ src/                        # TypeScript (.ts / .tsx)
 │   ├── a2a/                # Agent-to-Agent v0.3 protocol server
 │   ├── acp/                # Agent Communication Protocol registry
 │   ├── compliance/         # Compliance policy engine
-│   ├── db/                 # SQLite domain modules + 130 migrations
+│   ├── db/                 # SQLite domain modules + migrations
 │   ├── memory/             # Persistent conversational memory
 │   ├── oauth/              # OAuth providers, services, and utilities
 │   ├── skills/             # Extensible skill framework
@@ -311,7 +311,7 @@ src/                        # TypeScript (.ts / .tsx)
 open-sse/                   # @omniroute/open-sse workspace
 ├── executors/              # 150 executor modules (executor classes + per-provider helpers)
 ├── handlers/               # 11 request handlers (chat, responses, embeddings, images, etc.)
-├── mcp-server/             # MCP server (110 unique tools, 3 transports, 33 scopes)
+├── mcp-server/             # MCP server (3 transports)
 ├── services/               # 178 top-level services (combo, autoCombo, rateLimitManager, etc.)
 ├── translator/             # Format translators (OpenAI ↔ Claude ↔ Gemini ↔ Responses ↔ Ollama)
 ├── transformer/            # Responses API transformer
@@ -403,7 +403,7 @@ Model təriflərini `open-sse/config/providerRegistry.ts` faylına əlavə edin.
 
    ```bash
    npm run check:free-catalog-evidence
-   node --import tsx/esm --test tests/unit/catalog-drift-live-manifest.test.ts
+   node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/catalog-drift-live-manifest.test.ts
    ```
 
 6. PR açın və onun təsvirinə `Closes #<issue>` əlavə edin.

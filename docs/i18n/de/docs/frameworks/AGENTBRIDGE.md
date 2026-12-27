@@ -313,13 +313,13 @@ Der Export umfasst genau drei Teile (integrierte Standardwerte sind absichtlich 
 }
 ```
 
-**Verhalten importieren** (`POST /api/tools/agent-bridge/config`): Umgehungsmuster und Zuordnungen pro Agent** Großhandel ersetzen** ; Benutzerdefinierte Hosts werden hinzugefügt** idempotent** (`INSERT OR IGNORE`). In der Antwort wird angegeben, wie viele davon jeweils angewendet wurden:
+**Verhalten importieren** (`POST /api/tools/agent-bridge/config`): Umgehungsmuster und Zuordnungen pro Agent** Großhandel ersetzen** ; Benutzerdefinierte Hosts werden hinzugefügt** idempotent** (`INSERT OR IGNORE`). Eine Datei, die dasselbe Modell mehr als einmal für einen Agenten abbildet, wird mit `400` abgelehnt und es wird nichts gespeichert. In der Antwort wird angegeben, wie viele davon jeweils angewendet wurden:
 
 ```jsonc
 { "ok": true, "bypassPatterns": 1, "customHosts": 1, "agents": 1 }
 ```
 
-Was ist**NOT** In der Konfiguration: Server-Ausführungsstatus, Zertifikatspfade, DNS -Status pro Agent, Upstream CA Pfad und TPROXY Einstellungen —. Dabei handelt es sich um host/runtime Status, nicht um tragbare Einstellungen.
+Was ist**NOT** In der Konfiguration: Server-Ausführungsstatus, Zertifikatspfade, DNS -Status pro Agent, Upstream CA Pfad und TPROXY Einstellungen — Dabei handelt es sich um host/runtime Status, nicht um portable Einstellungen.
 
 ---
 
@@ -472,42 +472,42 @@ Wenn AgentBridge abfängt, aber alle Anfragen fehlschlagen:
 
 ---
 
-## §7 API-Referenz
+## §7 API Referenz
 
-Alle Routen sind `LOCAL_ONLY` (nur Loopback; wird vor der Authentifizierung erzwungen) und `SPAWN_CAPABLE`. Siehe `src/server/authz/routeGuard.ts`.
+Alle Routen sind `LOCAL_ONLY` (nur Loopback, vor der Authentifizierung erzwungen) und `SPAWN_CAPABLE`. Siehe `src/server/authz/routeGuard.ts`.
 
 Basispfad: `/api/tools/agent-bridge/`
 
-| Methode             | Pfad                                           | Beschreibung                                                                                                                               |
-| ------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| GET                 | `/api/tools/agent-bridge/state`                | Globaler Serverstatus + Erkennungs-/Statusinformationen pro Agent                                                                          |
-| GET                 | `/api/tools/agent-bridge/agents`               | Registrierte Agenten auflisten (ID, Name, Hosts, Funktionsfähigkeit, Status)                                                               |
-| GET                 | `/api/tools/agent-bridge/agents/{id}`          | Status eines Agenten (Zielkonfiguration + Erkennung + gespeicherter Status)                                                                |
-| PATCH               | `/api/tools/agent-bridge/agents/{id}`          | `setup_completed` für den Agenten aktualisieren                                                                                            |
-| GET                 | `/api/tools/agent-bridge/agents/{id}/detect`   | Erkennungsprüfung für den Agenten ausführen (`installed`, `version?`, `path?`)                                                             |
-| POST                | `/api/tools/agent-bridge/agents/{id}/dns`      | DNS für den Agenten aktivieren/deaktivieren (`{enabled: boolean}`)                                                                         |
-| GET                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Modellzuordnungen für den Agenten                                                                                                          |
-| PUT                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Modellzuordnungen ersetzen                                                                                                                 |
-| POST                | `/api/tools/agent-bridge/agents/{id}/reset`    | Standard wiederherstellen: DNS-Spoofing für diesen Agenten aufheben, seine Zuordnungen löschen und seinen Status zurücksetzen (siehe §3.6) |
-| POST                | `/api/tools/agent-bridge/server`               | Server starten/stoppen/neu starten (`action: "start"\|"stop"\|"restart"\|"trust-cert"\|"regenerate-cert"`)                                 |
-| GET                 | `/api/tools/agent-bridge/cert`                 | Zertifikatsstatus (`exists`, `trusted`, `path`)                                                                                            |
-| POST                | `/api/tools/agent-bridge/cert`                 | MITM-Root-CA als vertrauenswürdig einstufen (installieren)                                                                                 |
-| DELETE              | `/api/tools/agent-bridge/cert`                 | Vertrauen in die MITM-Root-CA aufheben (entfernen) — idempotent (siehe §3.6)                                                               |
-| POST                | `/api/tools/agent-bridge/cert/regenerate`      | Aktives Zertifikat neu generieren, ohne das Zertifikatsmodell zu ändern (Legacy-Leaf oder Root-CA-Rotation — siehe §3.1)                   |
-| GET                 | `/api/tools/agent-bridge/cert/download`        | Aktives PEM-Zertifikat zum Herunterladen streamen (`ca.crt` beim Root-CA-Modell, `server.crt` bei einer Legacy-Leaf-Installation)          |
-| GET                 | `/api/tools/agent-bridge/bypass`               | Umgehungsmuster auflisten (`default` + `user`)                                                                                             |
-| POST                | `/api/tools/agent-bridge/bypass`               | Benutzerdefinierte Umgehungsmuster vollständig ersetzen                                                                                    |
-| DELETE              | `/api/tools/agent-bridge/bypass?pattern=...`   | Ein einzelnes benutzerdefiniertes Umgehungsmuster entfernen                                                                                |
-| GET                 | `/api/tools/agent-bridge/diagnose`             | Selbsttest der Erfassungspipeline (siehe §3.6)                                                                                             |
-| POST                | `/api/tools/agent-bridge/repair`               | Verwaisten MITM-Systemzustand rückgängig machen (siehe §3.6)                                                                               |
-| GET                 | `/api/tools/agent-bridge/config`               | Portable Konfiguration als JSON exportieren (siehe §3.7)                                                                                   |
-| POST                | `/api/tools/agent-bridge/config`               | Portable JSON-Konfiguration importieren (siehe §3.7)                                                                                       |
-| GET                 | `/api/tools/agent-bridge/upstream-ca`          | Konfigurierten Pfad zur Upstream-CA abrufen                                                                                                |
-| POST                | `/api/tools/agent-bridge/upstream-ca`          | Pfad zur Upstream-CA validieren + dauerhaft speichern                                                                                      |
-| POST                | `/api/tools/agent-bridge/upstream-ca/test`     | Pfad zu einer Upstream-CA nur validieren (Probelauf) — wird nicht dauerhaft gespeichert                                                    |
-| GET / POST / DELETE | `/api/tools/agent-bridge/tproxy`               | Transparenter TPROXY-Decrypt-Erfassungsmodus — siehe `docs/security/MITM-TPROXY-DECRYPT.md` (git; nicht in `/docs` kompiliert)             |
+| Verfahren           | Weg                                            | Beschreibung                                                                                                                                    |
+| ------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET                 | `/api/tools/agent-bridge/state`                | Globaler Serverstatus + pro Agent detection/status                                                                                              |
+| GET                 | `/api/tools/agent-bridge/agents`               | Registrierte Agenten auflisten (ID, Name, Hosts, Lebensfähigkeit, Status)                                                                       |
+| GET                 | `/api/tools/agent-bridge/agents/{id}`          | Status eines Agenten (gespeicherter Status der Zielkonfiguration, + -Erkennung, + )                                                             |
+| PATCH               | `/api/tools/agent-bridge/agents/{id}`          | `setup_completed` für Agent aktualisieren                                                                                                       |
+| GET                 | `/api/tools/agent-bridge/agents/{id}/detect`   | Erkennungsprobe für Agent ausführen (`installed`, `version?`, `path?`)                                                                          |
+| POST                | `/api/tools/agent-bridge/agents/{id}/dns`      | Enable/disable DNS für Agent (`{enabled: boolean}`)                                                                                             |
+| GET                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Modellzuordnungen für Agenten                                                                                                                   |
+| PUT                 | `/api/tools/agent-bridge/agents/{id}/mappings` | Modellzuordnungen ersetzen                                                                                                                      |
+| POST                | `/api/tools/agent-bridge/agents/{id}/reset`    | Standard wiederherstellen: DNS dieses Agenten entfälschen, seine Zuordnungen löschen, seinen Status zurücksetzen (siehe §3.6)                   |
+| POST                | `/api/tools/agent-bridge/server`               | Start/stop/restart Server (`action: "start"\|"stop"\|"restart"\|"trust-cert"\|"regenerate-cert"`)                                               |
+| GET                 | `/api/tools/agent-bridge/cert`                 | Zertifikatsstatus (`exists`, `trusted`, `path`)                                                                                                 |
+| POST                | `/api/tools/agent-bridge/cert`                 | Vertrauen (installieren) Sie den MITM Root CA                                                                                                   |
+| DELETE              | `/api/tools/agent-bridge/cert`                 | Vertrauen Sie der MITM Wurzel CA — idempotent nicht mehr (siehe §3.6).                                                                          |
+| POST                | `/api/tools/agent-bridge/cert/regenerate`      | Generieren Sie das aktive Zertifikat neu, ohne das Zertifikatsmodell zu ändern (Legacy-Blatt oder Root-CA-Rotation — siehe §3.1).               |
+| GET                 | `/api/tools/agent-bridge/cert/download`        | Streamen Sie das aktive PEM -Zertifikat zum Herunterladen (`ca.crt` unter dem Root-CA-Modell, `server.crt` bei einer Legacy-Leaf-Installation). |
+| GET                 | `/api/tools/agent-bridge/bypass`               | Umgehungsmuster auflisten (`default` + `user`)                                                                                                  |
+| PUT / POST          | `/api/tools/agent-bridge/bypass`               | Ersetzen Sie benutzerdefinierte Bypass-Muster im großen Stil; Der Server liest sie beim Start                                                   |
+| DELETE              | `/api/tools/agent-bridge/bypass?pattern=...`   | Entfernen Sie ein einzelnes benutzerdefiniertes Bypass-Muster                                                                                   |
+| GET                 | `/api/tools/agent-bridge/diagnose`             | Capture-Pipeline-Selbsttest (siehe §3.6)                                                                                                        |
+| POST                | `/api/tools/agent-bridge/repair`               | Verwaisten MITM -Systemstatus rückgängig machen (siehe §3.6)                                                                                    |
+| GET                 | `/api/tools/agent-bridge/config`               | Portable Konfiguration JSON exportieren (siehe §3.7)                                                                                            |
+| POST                | `/api/tools/agent-bridge/config`               | Portable Konfiguration JSON importieren (siehe §3.7)                                                                                            |
+| GET                 | `/api/tools/agent-bridge/upstream-ca`          | Erhalten Sie den konfigurierten Upstream- CA Pfad                                                                                               |
+| POST                | `/api/tools/agent-bridge/upstream-ca`          | Validieren Sie, dass + den Upstream- CA -Pfad beibehält                                                                                         |
+| POST                | `/api/tools/agent-bridge/upstream-ca/test`     | Nur validieren (Probelauf): Ein Upstream- CA Pfad — bleibt nicht bestehen                                                                       |
+| GET / POST / DELETE | `/api/tools/agent-bridge/tproxy`               | TPROXY transparent-decrypt Capture-Modus — siehe `docs/security/MITM-TPROXY-DECRYPT.md` (git; nicht in `/docs` kompiliert)                      |
 
-Vollständige OpenAPI-Schemas: `docs/openapi.yaml` → Tag `AgentBridge`.
+Vollständige OpenAPI -Schemata: `docs/openapi.yaml` → tag `AgentBridge`.
 
 ---
 

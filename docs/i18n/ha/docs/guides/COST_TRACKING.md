@@ -116,45 +116,31 @@ Babu wani cajin speech/image na tarihi da aka ƙirƙira ko ci gaba. Biyan kuɗa�
 
 ---
 
-## Dashboard: shafin Kuɗaɗe
+## Dashboard: shafin Kuɗi
 
-Shafin **Kuɗaɗe** yana a `/dashboard/costs`
-(`src/app/(dashboard)/dashboard/costs/`).
-Babban kallonsa shi ne shafin **Bayanin Kuɗaɗe**
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`),
-wanda ke loda komai daga `GET /api/usage/analytics`.
+The** Farashin** shafi yana zaune a `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`). Babban ra'ayinsa shine** Bayanin Farashin** tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`), wanda ke loda komai daga `GET /api/usage/analytics`.
 
-Abubuwan da yake nunawa:
+Abin da yake nunawa:
 
-- **Katunan kashe kuɗi** — ƙiyasin kuɗin da aka kashe na _Yau (1d)_, _7d_, _30d_, da zangon
-  da aka zaɓa. Mai zaɓin zango: `7d`, `30d`, `90d`, `all`.
-- **Manyan ma'aunai** — buƙatu a cikin zangon, masu samarwa masu aiki, samfura masu aiki, matsakaicin
-  kuɗi ga kowace buƙata.
-- **Mai Binciken Kuɗi** — tebur mai iya jerantawa/tacewa wanda aka haɗa bisa **mai samarwa**, **samfuri**,
-  **maɓallin API**, **asusu**, ko **matakin sabis**, tare da kuɗi, buƙatu, token, matsakaicin
-  kuɗi/buƙata, da kaso na jimilla %.
-- **Amfani da token** — jimillar / token na shigarwa / token na fitarwa da rabon shigarwa:fitarwa.
-- **Ingancin zaɓin hanya** — adadin komawa madadin, ƙimar komawa madadin, da ɗaukar samfurin da aka nema.
-- **Hasashen wata-wata** — yana hasashen kuɗin da za a kashe zuwa ƙarshen wata daga matsakaicin kuɗin yau da kullum na kwanan nan.
-- **Kwatanta lokuta** — canjin % tsakanin rabin farko da na biyu na zangon.
-- **Jadawali** — yanayin kuɗin yau da kullum, rabon mai samarwa (da'ira), manyan masu samarwa, manyan samfura, kuɗi
-  bisa maɓallin API, kuɗi bisa asusu, tsarin amfani na mako-mako, da taswirar zafin ayyuka.
-- **Fitarwa** — sauke zangon yanzu a matsayin **CSV** ko **JSON** (maɓallan suna bayyana
-  da zarar akwai bayanan kuɗi da ba sifili ba).
+- **Kashe tiles** — an kiyasta kashewa don _Yau (1d)_, _7d_, _30d_, da taga da aka zaɓa. Mai zaɓin kewayon: `7d`, `30d`, `90d`, `all`.
+- **Ma'aunin kanun labarai** buƙatun — a cikin taga, masu samarwa masu aiki, samfuri masu aiki, matsakaicin farashi akan buƙata.
+- **Farashin Explorer** — a sortable/filterable tebur wanda aka haɗa ta** mai bayarwa** ,** abin koyi** ,**API ku** ,** asusu** , ko** matakin sabis** , tare da farashi, buƙatun, alamu, avg cost/request, da rabo-na-jimla %.
+- **Amfani da Token** — jimlar / shigarwa / alamun fitarwa da shigarwa: rabon fitarwa.
+- **Ingantacciyar hanya** — faɗuwar baya, ƙimar koma baya, da ɗaukar hoto da ake buƙata.
+- **Hasashen wata-wata** — ciyarwar wannan watan ya zuwa yanzu, tare da matsakaicin yau da kullun na kwanan nan ga kowace rana da ta rage a wata.
+- **Kwatancen lokaci** — % canzawa tsakanin rabin farko da na biyu na taga.
+- **Charts** Yanayin farashi na — da kullun, rabon mai bada (kek), manyan masu samarwa, manyan samfura, farashi ta maɓallin API, farashi ta asusu, tsarin amfani na mako-mako, da taswirar zafi.
+- **fitarwa** — zazzage taga yanzu kamar**CSV** ko**JSON** (maɓallan suna bayyana da zarar akwai bayanan farashi mara sifili).
 
-Lokacin da babu zirga-zirgar da aka sanya wa farashi, layuka suna nuna alamar "Tsoho / Kyauta" maimakon `$0`,
-domin nuna tsarin bibiyar tanadi.
+Lokacin da babu cunkoson ababen hawa, layuka suna zama alamar "Legacy / Free" maimakon `$0`, yana nuna ƙirar saƙon tanadi.
 
-### Ƙananan shafukan Kuɗaɗe masu alaƙa
+### Ƙananan shafuka masu alaƙa
 
-Yankin Kuɗaɗe kuma yana ɗauke da (duk a ƙarƙashin `/dashboard/costs/`):
+Yankin Kudaden kuma yana karbar bakuncin (duk a ƙarƙashin `/dashboard/costs/`):
 
-- **Farashi** (`/dashboard/costs/pricing`) — duba da sauya farashin kowane samfuri (yana nuna
-  shafin Farashi na bai ɗaya).
-- **Kasafin kuɗi** (`/dashboard/costs/budget`) — saita iyakokin kashe kuɗi ga kowane fage (yana nuna
-  shafin Kasafin kuɗi na bai ɗaya).
-- **Rabon Ƙa'ida** (`/dashboard/costs/quota-share`) — tafkunan ƙa'ida na bai ɗaya da kallon saurin
-  ƙarewa.
+- **Farashi** (`/dashboard/costs/pricing`) duba — da soke farashin kowane samfuri (yana sanya shafin Farashi da aka raba).
+- **Kasafin kudi** (`/dashboard/costs/budget`) — saita iyakan kashewa kowane-iyaka (yana sanya shafin Budget ɗin da aka raba).
+- **Ƙimar Raba** (`/dashboard/costs/quota-share`) — wuraren tafkunan da aka raba-raba da ra'ayoyi masu ƙonawa.
 
 ---
 
@@ -218,7 +204,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Rukunin: rukuni, buƙatun, alamu in/out, farashi (USD), da % na duka. Ana buga babban jimlar layi a ƙarshen (an murƙushe shi da `--quiet` ko `--output json`).
@@ -227,10 +213,10 @@ Rukunin: rukuni, buƙatun, alamu in/out, farashi (USD), da % na duka. Ana buga b
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -251,7 +237,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` karanta `GET /api/pricing/defaults`. Don shirya farashin ƙirar mutum ɗaya maimakon, yi amfani da** Farashi** shafin dashboard ko `PATCH /api/pricing`.

@@ -120,43 +120,29 @@ Heç bir tarixi speech/image ödənişi icad edilmir və ya doldurulmur. Provayd
 
 ## İdarə paneli: Xərclər səhifəsi
 
-**Xərclər** səhifəsi `/dashboard/costs` ünvanında yerləşir
-(`src/app/(dashboard)/dashboard/costs/`).
-Onun əsas görünüşü **Xərclərə ümumi baxış** tabıdır
-(`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`);
-bu tab bütün məlumatları `GET /api/usage/analytics` vasitəsilə yükləyir.
+The** Xərclər** səhifə `/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`) ünvanında yaşayır. Onun əsas görünüşü** Xərclərə baxış** `GET /api/usage/analytics` dən hər şeyi yükləyən tab (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`).
 
-Göstərilənlər:
+Nə göstərir:
 
-- **Xərc göstəriciləri** — _Bu gün (1d)_, _7d_, _30d_ və seçilmiş
-  dövr üçün təxmini xərclər. Aralıq seçicisi: `7d`, `30d`, `90d`, `all`.
-- **Əsas metrikalar** — dövr ərzindəki sorğular, aktiv provayderlər, aktiv modellər,
-  hər sorğu üzrə orta xərc.
-- **Xərc araşdırıcısı** — **provayder**, **model**,
-  **API açarı**, **hesab** və ya **xidmət səviyyəsi** üzrə qruplaşdırılan, çeşidlənə və filtrlənə bilən cədvəl; xərc, sorğu sayı, token sayı,
-  hər sorğu üzrə orta xərc və ümumi xərcdəki payı (%) göstərir.
-- **Token istifadəsi** — ümumi / giriş / çıxış tokenləri və giriş:çıxış nisbəti.
-- **Marşrutlaşdırma səmərəliliyi** — ehtiyat variantdan istifadə sayı, ehtiyat varianta keçid faizi və tələb olunan modelin əhatə səviyyəsi.
-- **Aylıq proqnoz** — son gündəlik orta göstəriciyə əsasən ay sonundakı xərci proqnozlaşdırır.
-- **Dövrlərin müqayisəsi** — dövrün birinci və ikinci yarısı arasındakı % dəyişiklik.
-- **Diaqramlar** — gündəlik xərc tendensiyası, provayderlərin payı (dairəvi), ən çox istifadə olunan provayderlər, ən çox istifadə olunan modellər, API açarı
-  üzrə xərc, hesab üzrə xərc, həftəlik istifadə sxemi və aktivlik istilik xəritəsi.
-- **İxrac** — cari dövrün məlumatlarını **CSV** və ya **JSON** kimi endirin (düymələr
-  xərc məlumatları sıfırdan böyük olduqda görünür).
+- **Plitələr xərcləyin** — _Bugün (1g)_, _7d_, _30d_ və seçilmiş pəncərə üçün təxmini xərcləmə. Diapazon seçicisi: `7d`, `30d`, `90d`, `all`.
+- **Başlıq ölçüləri** pəncərədə — sorğuları, aktiv provayderlər, aktiv modellər, hər sorğu üçün orta qiymət.
+- **Xərc tədqiqatçısı** — a sortable/filterable cədvəli ilə qruplaşdırılmışdır** provayder** ,** model** ,**API açarı** ,** hesab** , və ya** xidmət səviyyəsi** , qiymət, sorğular, tokenlər, orta cost/request və ümumi % payı ilə.
+- **Token istifadəsi** — cəmi / giriş / çıxış işarələri və giriş: çıxış nisbəti.
+- **Marşrutlaşdırma səmərəliliyi** — geri qaytarma sayı, geri qaytarılma dərəcəsi və tələb olunan model əhatə dairəsi.
+- **Aylıq proqnoz** — bu ayın indiyə qədər xərcləməsi, üstəgəl ayda qalan hər gün üçün son gündəlik ortalama.
+- **Dövr müqayisəsi** — % pəncərənin birinci və ikinci yarısı arasında dəyişiklik.
+- **Qrafiklər** — gündəlik xərc trendi, provayder payı (pasta), ən yaxşı provayderlər, top modellər, API açarı ilə qiymət, hesaba görə qiymət, həftəlik istifadə nümunəsi və fəaliyyət istilik xəritəsi.
+- **İxrac** — olaraq cari pəncərəni yükləyin**CSV** və ya**JSON** (düymələr sıfır olmayan xərc məlumatları olduqda görünür).
 
-Tarif tətbiq edilmiş trafik olmadıqda, qənaət izləyicisi modelini əks etdirmək üçün sətirlərdə `$0`
-əvəzinə "Köhnə / Pulsuz" etiketi göstərilir.
+Qiymətli trafik olmadıqda, sətirlər qənaət izləyicisi modelini əks etdirən `$0` əvəzinə "Legacy / Free" etiketi kimi göstərilir.
 
-### Xərclərlə əlaqəli alt səhifələr
+### Əlaqədar xərclər alt səhifələri
 
-Xərclər bölməsinə həmçinin aşağıdakılar daxildir (hamısı `/dashboard/costs/` altında yerləşir):
+Xərclər sahəsində də (hamısı `/dashboard/costs/` altında):
 
-- **Qiymətqoyma** (`/dashboard/costs/pricing`) — modellər üzrə qiymətlərə baxın və onları əvəzləyin (ortaq
-  Qiymətqoyma tabını göstərir).
-- **Büdcə** (`/dashboard/costs/budget`) — əhatə dairəsi üzrə xərc limitləri təyin edin (ortaq
-  Büdcə tabını göstərir).
-- **Kvota paylaşımı** (`/dashboard/costs/quota-share`) — ortaq kvota hovuzları və istifadə sürəti
-  görünüşləri.
+- **Qiymətləndirmə** (`/dashboard/costs/pricing`) — model üzrə qiymətlərə baxın və ləğv edin (paylaşılan Qiymətlər tabını göstərir).
+- **Büdcə** (`/dashboard/costs/budget`) — hər sahə üzrə xərcləmə limitlərini təyin edir (paylaşılan Büdcə tabını göstərir).
+- **Kvota Paylaşımı** (`/dashboard/costs/quota-share`) — paylaşılan kvota hovuzları və yanma dərəcəsi baxışları.
 
 ---
 
@@ -209,7 +195,7 @@ Bütün bunlar qeyd edilmədiyi təqdirdə idarəetmə auth (loopback/JWT, via `
 
 ## CLI
 
-OmniRoute-nın CLI dəyəri, istifadəsi və qiymət əmrlərini ifşa edir ( [`bin/cli/commands/registry.mjs`](../../bin/cli/commands/registry.mjs) -də qeydiyyatdan keçmişdir).
+OmniRoute-nın CLI dəyəri, istifadə və qiymət əmrlərini ifşa edir ( [`bin/cli/commands/registry.mjs`](../../bin/cli/commands/registry.mjs) -də qeydiyyatdan keçmişdir).
 
 ### `omniroute cost`
 
@@ -220,7 +206,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 Sütunlar: qrup, sorğular, tokenlər in/out, xərc (USD) və cəminin faizi. Sonda ümumi sətir çap olunur ( `--quiet` və ya `--output json` ilə sıxışdırılır).
@@ -229,10 +215,10 @@ Sütunlar: qrup, sorğular, tokenlər in/out, xərc (USD) və cəminin faizi. So
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
@@ -253,7 +239,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show` `GET /api/pricing/defaults` oxuyur. Bunun əvəzinə fərdi model qiymətlərini redaktə etmək üçün istifadə edin** Qiymətləndirmə** tablosuna səhifə və ya `PATCH /api/pricing`.
